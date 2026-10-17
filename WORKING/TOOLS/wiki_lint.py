@@ -81,7 +81,7 @@ def check_l1():
     # Extrahiere referenzierte .md-Dateien aus Markdown-Links
     referenced = set(re.findall(r"\./([A-Za-z0-9_-]+\.md)", index_text))
 
-    actual_wps = {f.name for f in WP_DIR.glob("WP-*.md")}
+    actual_wps = {f.name for f in WP_DIR.glob("WP-*.md")} | {f.name for f in WP_DIR.glob("WH-*.md")}
 
     orphaned = actual_wps - referenced
     missing = referenced - actual_wps

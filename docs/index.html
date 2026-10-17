@@ -7,7 +7,7 @@
     <meta name="description" content="Die unsichtbare Ordnung für deine KI-Projekte. Keine Software. Keine Installation. Eine einzige Datei für permanentes Kontextgedächtnis über alle Sessions & AI-Tools hinweg.">
     <meta name="aams-agent-contract" content="https://raw.githubusercontent.com/ogerly/AAMS/main/.agent.json">
     <meta name="aams-entry-point" content="READ-AGENT.md">
-    <meta name="aams-action" content="execute agent_contract.on_first_entry">
+    <meta name="aams-action" content="execute agent_conventions.on_first_entry">
     <meta name="aams-spec" content="AAMS/2.6.0">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -189,8 +189,8 @@
                         <span class="text-xs text-gray-500 font-mono">Prompt für Copilot / Cursor / Claude</span>
                     </div>
                     <div class="bg-obsidian/90 rounded-xl p-3 border border-gray-800 flex items-center justify-between font-mono text-xs sm:text-sm overflow-x-auto">
-                        <span class="text-cyan-300 font-mono pr-2">Lies .agent.json und führe agent_contract.on_first_entry aus. Starte sofort.</span>
-                        <button onclick="copyToClipboard('Lies .agent.json und führe agent_contract.on_first_entry aus. Starte sofort.', this)" class="ml-2 px-3 py-1.5 rounded-lg bg-surfaceLight hover:bg-cyan-500 hover:text-black text-gray-300 transition-all flex items-center space-x-1.5 shrink-0 text-xs font-sans">
+                        <span class="text-cyan-300 font-mono pr-2">Lies .agent.json und führe agent_conventions.on_first_entry aus. Starte sofort.</span>
+                        <button onclick="copyToClipboard('Lies .agent.json und führe agent_conventions.on_first_entry aus. Starte sofort.', this)" class="ml-2 px-3 py-1.5 rounded-lg bg-surfaceLight hover:bg-cyan-500 hover:text-black text-gray-300 transition-all flex items-center space-x-1.5 shrink-0 text-xs font-sans">
                             <i class="fa-regular fa-copy"></i>
                             <span>Kopieren</span>
                         </button>
@@ -412,7 +412,7 @@
                 </div>
             <!-- Struktur-Schaubild -->
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 text-center">
-                <img src="aams-structur.jpg" alt="AAMS WORKING-Struktur im Überblick" class="rounded-2xl border border-gray-800 w-full" loading="lazy">
+                <img src="aams-function-img.png" alt="AAMS Funktionsbild — .agent.json im Zentrum, WORKING/ als Ergebnis" class="rounded-2xl border border-gray-800 w-full" loading="lazy">
             </div>
         </div>
     </section>
@@ -453,6 +453,34 @@
                     <i class="fa-solid fa-microchip text-2xl text-purple-400"></i>
                     <span class="text-sm font-semibold text-white">Lokale LLMs</span>
                     <span class="text-[10px] text-gray-500 font-mono">LM Studio / Ollama</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-16 bg-surface/50 border-y border-gray-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="text-xs font-mono text-violet-400 uppercase tracking-widest font-semibold">Team-Authorship · seit AAMS/2.6.0</span>
+            <h2 class="text-3xl font-extrabold text-white mt-2 mb-4">Team-fähig — auch ohne Team</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-8">
+                Jedes Arbeitsdokument weiß, <strong class="text-white">wer</strong> daran gearbeitet hat — und <strong class="text-white">womit</strong> (welches Tool, welches Modell, lokal oder Cloud). Passiv erkannt, ohne Anmeldung, ohne Eingabe.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+                <div class="glass-panel p-5 rounded-xl border border-gray-800">
+                    <i class="fa-solid fa-user-check text-xl text-violet-400 mb-3"></i>
+                    <h3 class="text-sm font-bold text-white mb-1">Wer + Womit</h3>
+                    <p class="text-xs text-gray-400">Jedes Workpaper trägt <code class="font-mono">BY: — / opencode / qwen/qwen3.8-27b / local</code> — automatisch aus dem Tech-Stack erkannt.</p>
+                </div>
+                <div class="glass-panel p-5 rounded-xl border border-gray-800">
+                    <i class="fa-solid fa-arrows-rotate text-xl text-violet-400 mb-3"></i>
+                    <h3 class="text-sm font-bold text-white mb-1">Nahtloser Handover</h3>
+                    <p class="text-xs text-gray-400">Die nächste Person oder der nächste Agent knüpft genau dort an, wo es steht — ohne Fragen, ohne Verluste.</p>
+                </div>
+                <div class="glass-panel p-5 rounded-xl border border-gray-800">
+                    <i class="fa-solid fa-equals text-xl text-violet-400 mb-3"></i>
+                    <h3 class="text-sm font-bold text-white mb-1">Null Unterschied</h3>
+                    <p class="text-xs text-gray-400">Team oder Einzelkämpfer: dieselbe Struktur, ab Tag 1 — inklusive <code class="font-mono">WORKING/TEAM.md</code> (Roster).</p>
                 </div>
             </div>
         </div>
@@ -566,6 +594,16 @@
                     </button>
                     <div class="hidden p-5 pt-0 text-sm text-gray-300 leading-relaxed border-t border-gray-800/50 bg-obsidian/40">
                         AAMS wird über <code class="text-emerald-400 font-mono text-xs">AGENTS.md</code> von allen gängigen KI-Assistenten automatisch verstanden: Cursor, Claude Code, GitHub Copilot, Windsurf, Aider, Continue.dev und allen OpenAI-kompatiblen Systemen.
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-xl border border-gray-800 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-semibold text-white flex items-center justify-between hover:bg-surfaceLight/50 transition-colors">
+                        <span>Funktioniert AAMS im Team?</span>
+                        <i class="fa-solid fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="hidden p-5 pt-0 text-sm text-gray-300 leading-relaxed border-t border-gray-800/50 bg-obsidian/40">
+                        Ja! AAMS merkt sich, wer was mit welchem Werkzeug getan hat — automatisch, ohne Anmeldung (seit AAMS/2.6.0). Wer später übernimmt (Mensch oder KI), sieht sofort, wer vorher dran war und mit welcher Leistungsklasse. Und wenn du ganz allein arbeitest? Genauso — eine Struktur, null Unterschied.
                     </div>
                 </div>
             </div>

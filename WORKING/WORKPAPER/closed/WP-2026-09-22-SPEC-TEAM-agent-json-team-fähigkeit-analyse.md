@@ -1,6 +1,6 @@
 # WP-2026-09-22-SPEC-TEAM-agent-json-team-fähigkeit-analyse
 
-**Status:** open
+**Status:** closed (2026-09-24)
 **Datum:** 2026-09-22
 **TOPIC/SUBTOPIC:** SPEC/TEAM
 **Session-Ziel:** Analyse: Wie wird die AAMS-Spezifikation (`.agent.json` + `reference/AGENT.json` + `AGENT_SCHEMA.json`) **team-fähig**? User-Idee: „Fast alles bleibt so. Nur bei Workpapers, MEMORY/LTM und Diary kommt die Komponente dazu, dass ein **anderer Mensch/Agent daran arbeitet oder weiterarbeitet**." — inkl. wer, womit (Tool + Modell), was er arbeitet. Whitepaper: **bleibt author-frei** (Wahrheit-in-Zeit).
@@ -389,4 +389,25 @@ curl -sO https://raw.githubusercontent.com/ogerly/AAMS/main/.agent.json
 4. ✅ **Erledigt (2026-09-23):** **Release-Reihenfolge (D12) ausgeführt** — Commits `7697938` (Session-Close) + `9d4f17f` (AAMS 2.6.0), Tag `v2.6.0`, Push main + Tag, GitHub-Releases **v2.4.0 → v2.5.0 → v2.6.0** (via GitHub-API, §10.4-2). **v2.6.0 = Latest** ✅ (API-Check). Offene Reste: §10.4-3 (Assets/Bundle) + D10-Adoption.
 5. **Später (D10):** Adoption in diesem Repo über den **standardisierten Upgrade-Pfad** (`curl .agent.json` → `on_update` → legt `./WORKING/TEAM.md` an) + WH-011-Test (Upgrade-System wird dabei mitgetestet).
 6. Optional: `WORKING/TOOLS/wiki_lint.py` um L8 „Team-Authorship" (prüft `BY`/Header-Konsistenz, optional — nach Adoption).
-7. Close: D2/D3/D7/D8 promote → **WH-012 Team-Authorship** (stabile Wahrheit inkl. Invarianz-Prinzip + Detection-Modell), LTM-Ingest, `docs/aams-arbeitsgrundstruktur-argumente.md` um „Team-Authorship" ergänzen.
+7. ✅ **Erledigt (2026-09-24):** Close — D2/D3/D7/D8 + Invarianz + Detection-Modell + Guard `authorship_present` promoted → **WH-012 Team-Authorship** (erstellt + in WHITEPAPER/INDEX.md eingetragen). LTM-Ingest via WP-017 (Session 2026-09-24). Rest: `docs/aams-arbeitsgrundstruktur-argumente.md` um „Team-Authorship" ergänzen (optional, eigene Session).
+
+---
+
+## 12. Session-Close (2026-09-24)
+
+**Decision-Promotion (Read-AGENT.md-Checklist):**
+
+| Decision | Promotion | Ziel | Status |
+|---|---|---|---|
+| D1 (team-Sektion, 2.6.0) | Release + Spec-Dateien | `.agent.json`, `reference/AGENT.json`, `AGENT_SCHEMA.json`, CHANGELOG [2.6.0] | ✅ released |
+| D2 (Whitepaper author-frei) | ✅ promoted | **WH-012** §Kern-Prinzipien 3 | ✅ |
+| D3 (Authorship + Handover) | ✅ promoted | **WH-012** §2 + §4 | ✅ |
+| D7 (Roster dynamisch) | ✅ promoted | **WH-012** §1 | ✅ |
+| D8 (Detection statt Frage) | ✅ promoted | **WH-012** §3 | ✅ |
+| D9-WP (Guard authorship_present) | ✅ promoted | **WH-012** §5 | ✅ |
+| D10 (kein Pilot) | ✅ promoted | **WH-012** §Kern-Prinzipien 5 | ✅ |
+| D11/D12 (Release-Ausführung) | ✅ ausgeführt | GitHub-Releases v2.4.0/v2.5.0/v2.6.0 (v2.6.0 = Latest) | ✅ |
+
+**Offene Restpunkte (nicht close-blockierend):** §10.4-3 (Release-Assets/Bundle), §11.5 (D10-Adoption), §11.6 (wiki_lint L8), §11.7-Rest (Argumente-Doku ergänzen).
+
+**Close-Bedingungen erfüllt:** keine ungelösten `[PROMOTE→...]`-Tags, WH-012 erstellt, LTM über WP-017 ingestiert, WP → `closed/`.

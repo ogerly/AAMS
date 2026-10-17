@@ -20,6 +20,7 @@
 | WH-009 | [WH-009-guard-pattern.md](./WH-009-guard-pattern.md) | Guard-Pattern — Zwei-Ebenen-Modell: AAMS beschreibt Pattern (WHAT), Implementierung ist local_adaptation (HOW) | 2026-07-06 | Aktiv |
 | WH-010 | [WH-010-skills.md](./WH-010-skills.md) | Skills — Kristallisiertes Wissen, Tool-Erkennung, Skill-Baukasten, Issue-Vorschlag, Absolute Neutralität, Lokale LLMs (LM Studio + qwen/qwen3.6-35b-a3b) | 2026-07-07 | Aktiv |
 | WH-011 | [WH-011-upgrade-system.md](./WH-011-upgrade-system.md) | Upgrade-System — 4-Schichten-Modell: Versions-Detection, Migration, Backup+Merge, Feedback-Loop | 2026-07-08 | Aktiv |
+| WH-012 | [WH-012-team-authorship.md](./WH-012-team-authorship.md) | Team-Authorship — wer + womit (BY-Header, Detection statt Frage), Handover (continued_from, Single-Writer), Struktur-Invarianz (Team/Solo = null Unterschied), Whitepaper author-frei | 2026-09-24 | Aktiv |
 
 ---
 
@@ -29,13 +30,16 @@
 WH-001 ←→ WH-003: Feldberichte → Bootstrap/Discovery-Lücken → WORKSPACE-Discovery
 WH-001 ←→ WH-004: Vier-Schichten → LHR-Scaffolding
 WH-002 ←→ WH-003: Related Work → Field Discourse (externe vs. interne Bewertung)
+WH-012 ←→ WH-005: Team-Authorship → observe/ (Handover-Wartezustand)
+WH-012 ←→ WH-009: Guard-Check authorship_present → Zwei-Ebenen-Modell
+WH-012 ←→ WH-011: Adoption via Upgrade-Pfad (curl .agent.json → on_update)
 ```
 
 ### Offene Widersprüche / Pending Decisions
 
 | Bereich | Status | Tracking |
 |---|---|---|
-| "Spezifikation" → "Agent Manifest" | ✅ **Phase 1 + Phase 2 RFCT abgeschlossen:** `.agent.json` + AGENT_SCHEMA.json + AGENT.json + CHANGELOG.md + READ-AGENT.md + INDEX.md + MIGRATION.md + CONTRACT.md + SPEC.md (Stub) + AGENTS.md + copilot-instructions.md. **WP-001, WP-002, WP-003, WP-004 aktualisiert — "Agent Manifest" überall.** | [STRAT](./2026-04-10-AAMS-STRAT-reorientation-spec-vs-contract.md) + [RFCT](../WORKPAPER/2026-04-10-AAMS-RFCT-spec-to-contract-refactor-plan.md), Issue #43 |
+| "Spezifikation" → "Agent Manifest" | ✅ **Phase 1 + Phase 2 RFCT abgeschlossen:** `.agent.json` + AGENT_SCHEMA.json + AGENT.json + CHANGELOG.md + READ-AGENT.md + INDEX.md + MIGRATION.md + CONTRACT.md + SPEC.md (Stub) + AGENTS.md + copilot-instructions.md. **WP-001, WP-002, WP-003, WP-004 aktualisiert — "Agent Manifest" überall.** | [STRAT](../WORKPAPER/closed/2026-04-10-AAMS-STRAT-reorientation-spec-vs-contract.md) + [RFCT](../WORKPAPER/closed/2026-04-10-AAMS-RFCT-spec-to-contract-refactor-plan.md), Issue #43 |
 | Versioning / CHANGELOG | ⚠️ CHANGELOG.md ✅, `.aams-version` ❌, Tags ❌, MIGRATION.md ✅ | Issue #49 |
 | Decision-Promotion | ✅ Checklist in READ-AGENT.md ✅, wiki_lint.py L4b ✅ | Issue #48 |
 | Manifest-Prinzip (D9) | ✅ **AAMS beschreibt, es schreibt kein Verhalten vor.** Imperative "MUST"-Sprache entfernt. | Workpaper `2026-04-29-projekt-analyse.md` |
@@ -45,4 +49,4 @@ WH-002 ←→ WH-003: Related Work → Field Discourse (externe vs. interne Bewe
 
 ---
 
-> Letztes Update: 2026-07-07 — WH-010 Skills (Kristallisiertes Wissen, Tool-Erkennung, Skill-Baukasten, Lokale LLMs). 10 Whitepapers (WH-001..WH-010). AAMS ist neutral und standardlos. Lokale LLMs voll unterstützt (LM Studio + qwen/qwen3.6-35b-a3b). Mitmachen für alle Tools erwünscht. Guard nur als Vorschlag.
+> Letztes Update: 2026-09-24 — WH-012 Team-Authorship (wer + womit, Handover, Struktur-Invarianz) + WH-007 wiederhergestellt. 12 Whitepapers (WH-001..WH-012). AAMS ist neutral und standardlos. Lokale LLMs voll unterstützt. Team oder Solo: gleiche Struktur, null Unterschied.

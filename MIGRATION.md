@@ -1,4 +1,19 @@
-# AAMS Migration Guide — v1.x → v2.0
+# AAMS Migration Guide
+
+## v2.1 → v2.6: keine Migration nötig
+
+**Keine Breaking Changes.** Alle Versionen von v2.1.0 bis v2.6.0 sind **additive** (CHANGELOG: „Breaking changes: Keine" in jeder Sektion):
+
+- v2.1.0 — `observe/`-Zustand, `topic_registry`, 12 Guidelines
+- v2.2.0 — Naming Schema (WH-*/WP-*), Health-Score
+- v2.3.x — Skill-Baukasten, Passive Tool Detection, Update-Detection-Fixes
+- v2.4.0 — Upgrade-Sicherheit (Backup + Merge), anonymisierter Upgrade-Report, UPGRADE.md
+- v2.5.0 — INDEX.md-Pflege, Max-5-Regel
+- v2.6.0 — Team-Authorship (optional): Roster, BY-Header, passive Detection, Handover
+
+Alles optional bzw. beschreibend — bestehende Repos bleiben 1:1 gültig. Für den Upgrade-Pfad (wie man eine neue Version bekommt): **[UPGRADE.md](UPGRADE.md)**.
+
+## v1.x → v2.0
 
 ## Ist das ein Breaking Change?
 
@@ -48,6 +63,6 @@ curl -sO https://raw.githubusercontent.com/ogerly/AAMS/main/.agent.json
 
 ---
 
-> **AAMS/2.0 — Agent Manifest (not Specification)**
+> **AAMS/2.6.0 — Agent Manifest (not Specification)**
 > AAMS describes. It does not prescribe.
 > [Learn more](https://github.com/ogerly/AAMS)

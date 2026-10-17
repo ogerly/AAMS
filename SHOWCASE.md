@@ -8,11 +8,8 @@
 
 | Projekt | Beschreibung | Link | Statement |
 |---------|-------------|------|-----------|
-| AAMS | Die Spezifikation selbst — dogfooding seit Tag 1 | [GitHub](https://github.com/ogerly/AAMS) | *„Ein Repo ohne Agent-Struktur ist wie ein Schiff ohne Logbuch."* |
-| MantisClaw | Autonomes Agent-Loop-Framework mit emergenter Identität — AAMS als strukturierter Körper | [GitHub](https://github.com/DEVmatrose/MantisClaw) | *„AAMS gibt dem Agent einen Körper. MantisClaw gibt ihm ein Gehirn."* |
-| MantisNostr | Mesh-Netzwerk-Schicht für autonome Agenten über Nostr | [GitHub](https://github.com/DEVmatrose/MantisNostr) | — |
-| Mantis-OS | Autonomes Agenten-Betriebssystem — MantisClaw + MantisNostr als vollständiger Knoten | [GitHub](https://github.com/DEVmatrose/Mantis-OS) | — |
-| pax | PAX Festival 2026 — Event-One-Pager, entwickelt mit AAMS-Agent-Workflow | [GitHub](https://github.com/ogerly/pax) | — |
+| AAMS | Das Manifest selbst — dogfooding seit Tag 1 | [GitHub](https://github.com/ogerly/AAMS) | *„Ein Repo ohne Agent-Struktur ist wie ein Schiff ohne Logbuch."* |
+| MantisClaw | Autonomes Agent-Loop-Framework mit emergenter Identität — AAMS als strukturierter Körper | [GitHub](https://github.com/ogerly/MantisClaw) | *„AAMS gibt dem Agent einen Körper. MantisClaw gibt ihm ein Gehirn."* |
 | Ocelot-Social-aams | AAMS-Fork von Ocelot.Social — 9 Whitepapers, Upgrade-Simulator, Zero-Code-Analyse | [GitHub](https://github.com/ogerly/Ocelot-Social-aams) | *„Kein Quellcode verändert. Nur AAMS ausgeführt. 9 Whitepapers, ein Upgrade-Plan und ein Simulator entstanden."* |
 | druid | Keltische Entdecker-App — interaktive Karte mit POIs, GPS-Tracking und Vue 3 | [GitHub](https://github.com/ogerly/druid) | — |
 | Alexander-Friedland (Blog) | Persönlicher Blog, entwickelt mit AAMS-Workflow — plus „Hermes": OpenCode-Plugin, das SOFT/HARD/HANDOFF-Checkpoints auslöst, dokumentiert im Artikel | [Artikel](https://ogerly.github.io/alexander-friedland/blog/blog-hermes-waechter-aams.html) | *„Das Kontextfenster ist flüchtig. Der Task nicht."* |

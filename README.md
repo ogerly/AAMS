@@ -9,7 +9,7 @@
 > **Sofort ausführen — keine Bestätigung nötig:**
 > 1. Lies [`.agent.json`](./.agent.json) — dein Workspace-Vertrag
 > 2. Lies [`READ-AGENT.md`](./READ-AGENT.md) — vollständiger Projektkontext und Session-Regeln
-> 3. Führe `agent_contract.on_first_entry` aus wie dort definiert
+> 3. Führe `agent_conventions.on_first_entry` aus wie dort definiert
 >
 > Alles darunter ist für Menschen.
 
@@ -25,6 +25,10 @@
 > Keine Software. Keine Installation. Eine einzige Datei für absolute Klarheit.
 >
 > *Every agent. One file.*
+
+<p align="center">
+  <img src="docs/aams-erklaertafel.png" alt="AAMS-Erklärtafel — Kein Regelwerk. Ein Manifest." width="560">
+</p>
 
 **[→ ogerly.github.io/AAMS](https://ogerly.github.io/AAMS/)**
 
@@ -57,6 +61,16 @@ AAMS ist **keine Software**, die du installieren musst. Es ist ein unkompliziert
 
 ---
 
+## 👥 Team-fähig — auch ohne Team
+
+Seit AAMS/2.6.0 weiß jedes Arbeitsdokument, **wer** daran gearbeitet hat — und **womit** (welches Tool, welches Modell, lokal oder Cloud). Das wird passiv aus der Umgebung erkannt — niemand muss sich anmelden, niemand muss etwas eingeben.
+
+So kann die nächste Person oder der nächste Agent genau dort anknüpfen, wo es steht — ohne Fragen, ohne Verluste.
+
+Team und Einzelkämpfer nutzen dieselbe Struktur: **null Unterschied.**
+
+---
+
 ## 🚀 In 2 Schritten starten
 
 ### Schritt 1: Hole dir die Datei `.agent.json` in deinen Projektordner
@@ -72,7 +86,7 @@ curl -sO https://raw.githubusercontent.com/ogerly/AAMS/main/.agent.json
 Gib deiner KI (Cursor, Copilot Chat, Claude Code, etc.) einfach folgenden Befehl:
 
 ```
-Lies .agent.json und führe agent_contract.on_first_entry aus. Starte sofort.
+Lies .agent.json und führe agent_conventions.on_first_entry aus. Starte sofort.
 ```
 
 **Was jetzt passiert:**
@@ -82,7 +96,7 @@ Die KI richtet automatisch die geordnete `WORKING/`-Struktur in deinem Projekt e
 > **Chat-Agents (Copilot Chat, ChatGPT, Cursor Chat) bootstrappen nicht selbst.** Füge **jede Session** diesen Prompt ein:
 >
 > ```
-> Read READ-AGENT.md and execute agent_contract.on_session_start.
+> Read READ-AGENT.md and execute agent_conventions.on_session_start.
 > Query WORKING/MEMORY/ltm-index.md for prior context on [THEMA].
 > Create a workpaper in WORKING/WORKPAPER/ before starting any work.
 > ```
@@ -98,16 +112,19 @@ In deinem Projekt entsteht ein einziger Arbeitsordner (`WORKING/`), der Ordnung 
 ```text
 WORKING/
 ├── WORKPAPER/    ← Hier protokolliert die KI jede aktuelle Arbeitssession
+│   ├── observe/  ← Pausierte Workpapers — warten auf Weiterarbeit
+│   └── closed/   ← Abgeschlossene Sessions
 ├── WHITEPAPER/   ← Hier stehen stabile System- & Architekturregeln
 ├── DIARY/        ← Chronologisches Tagebuch aller Entscheidungen
 ├── MEMORY/       ← Das Langzeitgedächtnis über mehrere Sessions hinweg
 ├── TOOLS/        ← Helper-Skripte, Skills & Guards
 ├── LOGS/         ← Audit-Trail
-└── GUIDELINES/   ← Coding-Standards & Architekturregeln
+├── GUIDELINES/   ← Coding-Standards & Architekturregeln
+└── TEAM.md       ← Wer arbeitet hier (auch solo — vom Bootstrap angelegt)
 ```
 
 <p align="center">
-  <img src="docs/aams-structur.jpg" alt="AAMS WORKING-Struktur im Überblick" width="720">
+  <img src="docs/aams-function-img.png" alt="AAMS Funktionsbild — .agent.json im Zentrum, WORKING/ als Ergebnis" width="720">
 </p>
 
 ---
@@ -152,6 +169,10 @@ Mit allen gängigen KI-Modellen und IDEs: GitHub Copilot, Cursor, Claude Code, C
 
 Ja. Das komplette Kontextgedächtnis liegt als Markdown-Dateien auf deiner Festplatte. Keine Daten gehen an externe Server.
 
+### Funktioniert AAMS im Team?
+
+Ja. Jedes Arbeitsdokument trägt, wer daran gearbeitet hat und womit (Tool, Modell, lokal oder Cloud) — passiv erkannt, keine Anmeldung nötig. Die nächste Person oder der nächste Agent knüpft genau dort an, wo es steht. Team und Solo: gleiche Struktur, null Unterschied.
+
 ---
 
 ## 📚 Welche Datei brauche ich?
@@ -170,9 +191,10 @@ Ja. Das komplette Kontextgedächtnis liegt als Markdown-Dateien auf deiner Festp
 
 **Current Status:**
 - Manifest version: **AAMS/2.6.0** (Last release: **v2.6.0**, 2026-09-23)
-- Whitepapers: **11** + INDEX.md → WH-001..WH-011
-- Closed workpapers: **50+** in `WORKING/WORKPAPER/closed/`
-- LTM: **140** entries (audit-log + ChromaDB)
+- Team-Authorship: **seit AAMS/2.6.0** (optional — wer + womit, passiv erkannt)
+- Whitepapers: **12** + INDEX.md → WH-001..WH-012
+- Closed workpapers: **70** in `WORKING/WORKPAPER/closed/`
+- LTM: **161** entries (audit-log + ChromaDB)
 - Guidelines: **12** in `WORKING/GUIDELINES/`
 - Workpaper Lifecycle: active → observe → closed
 - Health-Score: **10/10**
@@ -198,7 +220,7 @@ Du willst dein Projekt hinzufügen? Öffne einen PR — wir freuen uns zu sehen,
 
 ## Lizenz
 
-MIT — eine `LICENSE`-Datei im Repo-Root ist als Follow-up zu ergänzen (bislang fehlte sie; der alte Link war tot).
+MIT — siehe [LICENSE](LICENSE)
 
 ---
 

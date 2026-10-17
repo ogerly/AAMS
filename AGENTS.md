@@ -11,8 +11,8 @@ This repository uses **AAMS — an agent-contract standard for autonomous work**
 1. Read [`.agent.json`](./.agent.json) — your workspace contract
 2. Read [`READ-AGENT.md`](./READ-AGENT.md) — full project context and session rules  
 3. **Check state before executing:**
-   - IF `WORKING/WORKPAPER/` does not exist or is empty → Execute `agent_contract.on_first_entry`
-   - IF `WORKING/WORKPAPER/` exists and contains workpapers → Execute `agent_contract.on_session_start`
+    - IF `WORKING/WORKPAPER/` does not exist or is empty → Execute `agent_conventions.on_first_entry`
+    - IF `WORKING/WORKPAPER/` exists and contains workpapers → Execute `agent_conventions.on_session_start`
 
 ---
 
@@ -70,4 +70,4 @@ WORKING/
 
 ---
 
-*AAMS/1.0 — One file. Every repo. No more starting from zero.*
+*AAMS/2.6.0 — One file. Every repo. No more starting from zero.*

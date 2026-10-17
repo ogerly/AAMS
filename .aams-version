@@ -1,9 +1,9 @@
 {
-  "installed_version": "AAMS/2.4.0",
-  "installed_date": "2026-07-08",
+  "installed_version": "AAMS/2.6.0",
+  "installed_date": "2026-09-23",
   "workspace_root": "./WORKING",
   "workspace_container": null,
-  "last_update": "2026-07-08",
+  "last_update": "2026-09-24",
   "install_type": "local_tag",
   "_schema": "1"
 }

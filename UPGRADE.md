@@ -14,24 +14,24 @@ Upgrade AAMS in diesem Repo. Führe folgende Schritte aus:
    a. **Backup:** Kopiere `.agent.json` nach `.agent.json.bak`
    b. **Lade Remote:** `curl -sO https://raw.githubusercontent.com/ogerly/AAMS/main/.agent.json`
    c. **Merge:** Vergleiche `.agent.json.bak` mit neuer `.agent.json` — behalte lokale Anpassungen (z.B. identity, runtime, permissions)
-   d. Lies CHANGELOG.md von AAMS (Remote: `https://raw.githubusercontent.com/ogerly/AAMS/main/CHANGELOG.md`)
-   c. Finde den Abschnitt für die neue Version
-   d. Parse "Added" und "Changed" Sektionen für neue workspace.structure-Pfade
-   e. MIGRATE: Erstelle alle neuen Pfade in WORKING/ z.B. `WORKING/TOOLS/skills/`, `WORKING/WORKPAPER/observe/`
-   f. MIGRATE: Wende neue Konventionen an (Skills-Struktur, tool_detection, etc.)
-   g. MIGRATE: Prüfe ob "Removed" Dateien im lokalen Repo existieren — flagge zur Review (kein Auto-Delete)
-   h. Aktualisiere `.aams-version`:
-      - `installed_version` = neue `_contract` aus `.agent.json`
-      - `installed_date` = heute (YYYY-MM-DD)
-      - `last_update` = heute
-   i. Aktualisiere `_version_date` in `.agent.json` = heute (YYYY-MM-DD)
-   j. Schreibe Migration-Log in `DIARY/{YYYY-MM-DD}.md`
-   k. **FEEDBACK:** Erstelle anonymisierten Upgrade-Report als GitHub Issue an `ogerly/AAMS` (wenn `GITHUB_TOKEN` in `.env` vorhanden):
-      - Titel: `AAMS Upgrade Report — {OLD_VERSION} → {NEW_VERSION}`
-      - Body: Version, Datum, migrierte Pfade, angewendete Konventionen, geflaggte Removed-Dateien, Probleme
-      - **Anonymisiert:** Kein Repo-Name, keine Secrets, keine Tokens, keine persönlichen Daten
-      - Maskierung: `ghp_*`, `gho_*`, `ghs_*`, `*.key`, `*.pem` → `[REDACTED]`
-   l. Lösche `.agent.json.bak` nach erfolgreichem Merge
+    d. Lies CHANGELOG.md von AAMS (Remote: `https://raw.githubusercontent.com/ogerly/AAMS/main/CHANGELOG.md`)
+    e. Finde den Abschnitt für die neue Version
+    f. Parse "Added" und "Changed" Sektionen für neue workspace.structure-Pfade
+    g. MIGRATE: Erstelle alle neuen Pfade in WORKING/ z.B. `WORKING/TOOLS/skills/`, `WORKING/WORKPAPER/observe/`, `WORKING/WHITEPAPER/INDEX.md`, `WORKING/WORKPAPER/INDEX.md`, `WORKING/TEAM.md`
+    h. MIGRATE: Wende neue Konventionen an (Skills-Struktur, tool_detection, INDEX-Pflege, Max-5, Team-Authorship, etc.)
+    i. MIGRATE: Prüfe ob "Removed" Dateien im lokalen Repo existieren — flagge zur Review (kein Auto-Delete)
+    j. Aktualisiere `.aams-version`:
+       - `installed_version` = neue `_contract` aus `.agent.json`
+       - `installed_date` = heute (YYYY-MM-DD)
+       - `last_update` = heute
+    k. Aktualisiere `_version_date` in `.agent.json` = heute (YYYY-MM-DD)
+    l. Schreibe Migration-Log in `DIARY/{YYYY-MM-DD}.md`
+    m. **FEEDBACK:** Erstelle anonymisierten Upgrade-Report als GitHub Issue an `ogerly/AAMS` (wenn `GITHUB_TOKEN` in `.env` vorhanden):
+       - Titel: `AAMS Upgrade Report — {OLD_VERSION} → {NEW_VERSION}`
+       - Body: Version, Datum, migrierte Pfade, angewendete Konventionen, geflaggte Removed-Dateien, Probleme
+       - **Anonymisiert:** Kein Repo-Name, keine Secrets, keine Tokens, keine persönlichen Daten
+       - Maskierung: `ghp_*`, `gho_*`, `ghs_*`, `*.key`, `*.pem` → `[REDACTED]`
+    n. Lösche `.agent.json.bak` nach erfolgreichem Merge
 3. WENN keine neue Version: nichts tun
 
 Berichte was passiert ist.
@@ -57,8 +57,14 @@ curl -sO https://raw.githubusercontent.com/ogerly/AAMS/main/.agent.json
 curl -s https://raw.githubusercontent.com/ogerly/AAMS/main/CHANGELOG.md | head -100
 
 # 5. Neue Pfade manuell erstellen falls nötig
+#    (Pfade je nach Version — Details im CHANGELOG "Added"/"Changed")
+#    v2.3.0:  WORKING/TOOLS/skills/
+#    v2.1.0:  WORKING/WORKPAPER/observe/
+#    v2.5.0:  WORKING/WHITEPAPER/INDEX.md, WORKING/WORKPAPER/INDEX.md
+#    v2.6.0:  WORKING/TEAM.md
 mkdir -p WORKING/TOOLS/skills
 mkdir -p WORKING/WORKPAPER/observe
+[ -f WORKING/TEAM.md ] || echo "# Team-Roster — Wer arbeitet hier? (Team oder Solo: gleiche Struktur, null Unterschied)" > WORKING/TEAM.md
 
 # 6. .aams-version aktualisieren
 # installed_version → neue Version aus .agent.json

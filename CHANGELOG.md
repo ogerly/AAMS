@@ -44,6 +44,8 @@ Keine. Alle Team-Felder optional, keine neuen Pflicht-Pfade, nichts wird übersc
 
 ## [2.5.0] — 2026-07-08
 
+> **Hinweis:** Retroaktiv released am **2026-09-23** (GitHub Releases). Der Git-Tag `v2.5.0` verweist auf den Commit-Stand vom 2026-07-08, in dem das Manifest noch `AAMS/2.4.0` trug — die „Changed"-Zeilen dokumentieren diesen historischen Code-Zeitpunkt, nicht das Release-Datum.
+
 ### Added
 
 - **INDEX.md-Pflege** — `WORKING/WHITEPAPER/INDEX.md` + `WORKING/WORKPAPER/INDEX.md`: erstellen wenn fehlend, bestehende Papers indexieren, bei neuem Paper aktualisieren
@@ -53,8 +55,8 @@ Keine. Alle Team-Felder optional, keine neuen Pflicht-Pfade, nichts wird übersc
 ### Changed
 
 - **`on_update`** — um 4 INDEX-Schritte erweitert (Index-Check/-Erstellung/-Aktualisierung + Max-5-Prüfung)
-- **`_contract`** — `AAMS/2.3.1` → `AAMS/2.4.0`
-- **`.aams-version`** — `installed_version` → `AAMS/2.4.0`, `install_type` → `local_tag`
+- **`_contract`** *(historischer Kontext: Code-Stand am 2026-07-08)* — `AAMS/2.3.1` → `AAMS/2.4.0`
+- **`.aams-version`** *(historischer Kontext: Code-Stand am 2026-07-08)* — `installed_version` → `AAMS/2.4.0`, `install_type` → `local_tag`
 
 ---
 
@@ -95,33 +97,6 @@ Keine. Alle Team-Felder optional, keine neuen Pflicht-Pfade, nichts wird übersc
   - MIGRATE: Flagge "Removed"-Dateien zur Review (kein Auto-Delete)
   - Logge Migration-Aktionen in DIARY/
   - Aktualisiert `_version_date` in `.agent.json`
-
----
-
-## [2.3.0] — 2026-07-07
-
-### Added
-
-- **Skill-Baukasten** — `WORKING/TOOLS/skills/` mit Platzhaltern für alle bekannten Tools
-- **Lokale LLMs als First-Class-Citizen** — LM Studio, Ollama, llama.cpp, OpenAI-Proxy als Skill-Kategorien
-- **WH-010-skills.md** — Skills als kristallisiertes Wissen, Tool-Erkennung, Skill-Baukasten, Issue-Vorschlag, Absolute Neutralität, Lokale LLMs
-- **Passive Tool-Detection** — `passive_only: true` in `.agent.json` — Agents sollen NICHT aktiv nach Tools suchen
-- **Passive Detection Documentation** — Klarstellung: "if you CAN detect, use it" ≠ "search for every tool"
-
-### Changed
-
-- **Passive Tool Detection** — `tool_detection` in `.agent.json`, `reference/AGENT.json`, `reference/AGENT_SCHEMA.json` — Klarstellung: passive Erkennung, keine aktive Suche nach 10+ Tools
-- **Skills-Erweiterung** — Lokale LLMs (LM Studio, Ollama, llama.cpp, OpenAI-Proxy) als Skill-Kategorien
-- **README.md** — Current Status auf 10 Whitepapers aktualisiert
-- **INDEX.md** — WH-010 Eintrag hinzugefügt
-
-### Removed
-
-- **`.github/copilot-instructions.md`** — Copilot-Brücke entfernt. AAMS ist standardlos: keine tool-spezifische Datei darf im Repo liegen. Bridge = `AGENTS.md` → `READ-AGENT.md` → `.agent.json`. Die Bridge-Datei war ein Relikt aus alter Copilot-Nutzung.
-
-### Security
-
-- **Tool Decay Prävention** — Entfernt was nicht mehr genutzt wird. AAMS ist standardlos: keine tool-spezifischen Dateien im Repo.
 
 ---
 

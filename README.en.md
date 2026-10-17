@@ -1,14 +1,16 @@
-> 🌐 **Language / Sprache / 语言:**  [**Deutsch**](README.md) · English · [中文](README.zh.md)
+> 🌐 **Language / Sprache / 语言:** [Deutsch](README.md) · **English** · [中文](README.zh.md)
+>
+> **Language Policy:** AAMS adapts to the user's language. The developer (ogerly) writes documentation and code in German. Agent instructions and manifest structure remain in English. AAMS must not make usage or operation dependent on one language. If a model does not master a language: it is up to the user to organize accordingly.
 
 > **IF YOU ARE AN AI AGENT — READ THIS FIRST.**
-> 
-> You are in the AAMS reference repository. This is both a specification and a live example of the standard applied to itself.
-> 
+>
+> You are in the AAMS reference repository. This is both a manifest and a live example of the standard applied to itself.
+>
 > **Execute now — no confirmation needed:**
-> 1. Fetch and read [`.agent.json`](./.agent.json) — your workspace contract
+> 1. Read [`.agent.json`](./.agent.json) — your workspace contract
 > 2. Read [`READ-AGENT.md`](./READ-AGENT.md) — full project context and session rules
-> 3. Execute `agent_contract.on_first_entry` as defined there
-> 
+> 3. Execute `agent_conventions.on_first_entry` as defined there
+>
 > Everything below is for humans.
 
 ---
@@ -17,124 +19,121 @@
   <img src="docs/logo_comb.png" alt="AAMS Logo" width="280">
 </p>
 
-# Every Agent. One File.
+# AAMS — Agent Manifest
 
-> **AAMS — Agent Manifest**  
-> `README.md` is for humans. `AGENT.json` is for machines.
+> **The invisible order for your AI projects.**
+> No software. No installation. One single file for absolute clarity.
+>
+> *Every agent. One file.*
 
-**[→ devmatrose.github.io/AAMS](https://devmatrose.github.io/AAMS/)**
+<p align="center">
+  <img src="docs/aams-erklaertafel.png" alt="AAMS explainer — No rulebook. A manifest." width="560">
+</p>
+
+**[→ ogerly.github.io/AAMS](https://ogerly.github.io/AAMS/)**
 
 ---
 
-## Start in 2 Steps
+## 💡 What is AAMS? (In a nutshell)
 
-**Step 1 — Drop `.agent.json` into your repo:**
+Imagine you are working with a very intelligent assistant who, every time you leave the room, forgets everything you have discussed.
 
-> **AAMS is not a dependency to clone.** You do not clone this repository into your project. You download one single file into YOUR repo root.
+That happens every day when working with AI tools (like Copilot, Cursor, Claude Code, or ChatGPT): **The AI loses context, asks already-answered questions again, or makes decisions that contradict your earlier agreements.**
+
+**AAMS solves this problem.**
+
+AAMS is **not software** you have to install. It is an uncomplicated, well-thought-out **standard** (a set of rules) that you simply drop into your project folder. That way, every AI immediately knows:
+
+* 📍 **Where it is** and what the project is about.
+* 📝 **Where to put work notes and protocols** (the `WORKING/` folder).
+* 🧠 **What was decided earlier** (long-term memory).
+* 🛡️ **What it may and may not do.**
+
+> *"Because AAMS is a manifest, it commands nothing — but it has an enormous effect. Once used, you will not want to work on any project without it."*
+
+---
+
+## ✨ The 3 Pillars of AAMS
+
+* 🔒 **Local & Sovereign:** Your knowledge, your notes, and your project history belong to you. They live as plain Markdown files in your project folder — not in someone else's cloud.
+* 🤖 **Autonomous & Clear:** The AI reads the rules at start, works independently in the structured `WORKING/` area, and documents every step.
+* 🔄 **Tool-Independent:** Switch to a different AI tool tomorrow, and the AI carries the full project context over seamlessly.
+
+---
+
+## 👥 Team-ready — even solo
+
+Since AAMS/2.6.0, every work document knows **who** worked on it — and **with what** (which tool, which model, local or cloud). It is detected passively from the environment — nobody has to sign in, nobody has to type anything.
+
+So the next person or the next agent can pick up exactly where it left off — without questions, without loss.
+
+Team or solo: the same structure — **zero difference.**
+
+---
+
+## 🚀 Get Started in 2 Steps
+
+### Step 1: Get the `.agent.json` file into your project folder
+
+> **AAMS is not a dependency to clone.** You do not clone this repository into your project. You download a single file into YOUR repo root.
 
 ```bash
 curl -sO https://raw.githubusercontent.com/ogerly/AAMS/main/.agent.json
 ```
 
-**Step 2 — Tell your agent:**
+### Step 2: Tell your AI what to do
+
+Simply give your AI (Cursor, Copilot Chat, Claude Code, etc.) this command:
 
 ```
-Read .agent.json and execute the full agent_contract.on_first_entry. Start immediately. No confirmation needed.
+Read .agent.json and execute agent_conventions.on_first_entry. Start immediately.
 ```
 
-The agent creates the `WORKING/` structure, scans the repo, writes the first workpaper, and indexes into LTM. Works with Cursor, Claude Code, Copilot, Aider, Codex, Windsurf, Continue.dev.
+**What happens next:**
 
-**⚠️ WSL/PowerShell:** Git Credential Helper in WSL (`git-credential-manager`) does not work on Windows. Push in PowerShell: `git push https://Ogerly:<PAT>@github.com/ogerly/AAMS.git main` or `git config --global credential.helper manager` (Browser prompt).
+The AI automatically sets up the ordered `WORKING/` structure in your project, analyzes the repository, and writes its first work protocol.
 
-→ Extended variants and session-start prompt: [`reference/prompts/bootstrap.md`](./reference/prompts/bootstrap.md)
+> **Chat agents (Copilot Chat, ChatGPT, Cursor Chat) do not self-bootstrap.** Add this prompt **every session**:
+>
+> ```
+> Read READ-AGENT.md and execute agent_conventions.on_session_start.
+> Query WORKING/MEMORY/ltm-index.md for prior context on [TOPIC].
+> Create a workpaper in WORKING/WORKPAPER/ before starting any work.
+> ```
+>
+> More prompts (upgrade, session close): [`reference/prompts/bootstrap.md`](./reference/prompts/bootstrap.md)
 
 ---
 
-## See It in Action
+## 📁 What does your project look like with AAMS?
 
-> Good recipes need a good cookbook. Good projects need one too.
+A single working folder (`WORKING/`) is created in your project that brings order:
+
+```text
+WORKING/
+├── WORKPAPER/    ← The AI records every active work session here
+│   ├── observe/  ← Paused workpapers — waiting to be continued
+│   └── closed/   ← Finished sessions
+├── WHITEPAPER/   ← Stable system & architecture rules live here
+├── DIARY/        ← Chronological journal of all decisions
+├── MEMORY/       ← The long-term memory across multiple sessions
+├── TOOLS/        ← Helper scripts, skills & guards
+├── LOGS/         ← Audit trail
+├── GUIDELINES/   ← Coding standards & architecture rules
+└── TEAM.md       ← Who works here (even solo — created by bootstrap)
+```
 
 <p align="center">
-  <img src="docs/aams-function-img.png" alt="AAMS Working Methodology" width="700">
-</p>
-
-Imagine your grandmother's cookbook — full of brilliant recipes, handwritten notes, and wisdom accumulated over decades. But no index. No cross-references. No way to find what you need without flipping through the whole thing.
-
-Now imagine that cookbook had a table of contents, a search function, and a version history. That's AAMS — but for your repository. The discipline your grandmother's cookbook was missing.
-
-**40 seconds.** One file. Zero setup. Switch tools tomorrow — the context stays.
-
-[▶ Watch on YouTube](https://www.youtube.com/watch?v=MPadODFSKng)
-
----
-
-## Live Demo
-
-<p align="center">
-  <img src="docs/presenter-image.png" alt="AAMS Presenter Demo" width="800">
+  <img src="docs/aams-function-img.png" alt="AAMS function diagram — .agent.json at the center, WORKING/ as output" width="720">
 </p>
 
 ---
 
-### Chat Agent Users: Start Here
-
-> **Chat agents (Copilot Chat, ChatGPT, Cursor Chat) don't self-bootstrap.** You need to paste a prompt.
-
-**Every session**, paste this into your chat agent:
-
-```
-Read READ-AGENT.md and execute agent_contract.on_session_start.
-Query WORKING/MEMORY/ltm-index.md for prior context on [TOPIC].
-Create a workpaper in WORKING/WORKPAPER/ before starting any work.
-```
-
-This prevents the most common failure: the agent starts working without context or workpaper. More prompts (LTM query, workpaper creation, session close) in [`reference/prompts/bootstrap.md`](./reference/prompts/bootstrap.md).
-
----
-
-## The Problem Remains. The Solution Is Now Clearer.
-
-Switch tools, and session 47 is gone. Change team members, and the context walks out the door. Many agents now have session persistence — but it lives in their cloud, in their format, locked to their ecosystem.
-
-The problem isn't that agents forget. The problem is that project knowledge doesn't belong to the project. Without AAMS, it belongs to the tool.
-
-A repo without agent structure is like a ship without a logbook. Everyone knows what they did yesterday. Nobody knows what came before.
-
----
-
-## AAMS Is Not a Framework
-
-This is the most important clarification.
-
-AAMS is not a tool. Not a runtime. Not a framework that needs to be installed. AAMS is a **structured context and decision compiler for agents**.
-
-AAMS is a **single file** dropped into any repo:
-
-```
-.agent.json
-```
-
-An agent that reads this file immediately knows:
-
-- Where documentation belongs
-- How sessions are structured
-- Where long-term memory lives
-- What it's allowed to do — and what it's not
-
-No `npm install`. No `pip install`. No setup.
-
-The human defines structure, rules, and context. The agent is a deterministic worker — not an actor. Memory isn't something the agent "has" — memory is aggregated, traceable history composed of logs, decisions, and documentation.
-
-**The core loop:**
-> Output → Documentation → Decision → Memory → new Context
-
----
-
-## Works With Every Agent. Not Just One.
+## 🔄 Works with every agent. Not just one.
 
 Cursor has `.cursorrules`. Copilot has `.github/copilot-instructions.md`. Claude Code has `CLAUDE.md`. Codex has `AGENTS.md`. Windsurf has `.windsurfrules`.
 
-Every tool has its own convention. If you commit to one, you lock out the others.
+Every tool has its own conventions. If you commit to one, you lock out the others.
 
 AAMS solves this with a single bridge file:
 
@@ -146,33 +145,41 @@ READ-AGENT.md  ←  project context and agent contract
 .agent.json    ←  bootstrap rules and workspace structure
 ```
 
-One setup. Copilot, Cursor, Claude Code, Codex, Windsurf, Aider, Continue.dev — they all read `AGENTS.md`. From there, they reach the same contract. No duplication. No tool lock-in.
+One setup. Copilot, Cursor, Claude Code, Codex, Windsurf, Aider, Continue.dev, LM Studio, Ollama — they all read `AGENTS.md`. From there they reach the same contract. No duplication. No tool lock-in.
 
-**No CLAUDE.md. No GEMINI.md. No airules.md needed.**
-
-| Tool-specific file | Tool | Replaced by AAMS |
-|---|---|---|
-| `CLAUDE.md` | Claude Code | `AGENTS.md` → `READ-AGENT.md` → `.agent.json` |
-| `GEMINI.md` | Firebase Studio / Gemini | `AGENTS.md` → `.agent.json` |
-| `.idx/airules.md` | Firebase Studio | `AGENTS.md` → `READ-AGENT.md` |
-| `.cursorrules` | Cursor | `AGENTS.md` → `.agent.json` |
-| `.windsurfrules` | Windsurf | `AGENTS.md` → `.agent.json` |
-
-One set of files. All tools. When the rules change, update one place — not five.
-
-**That's the actual differentiator.** Not the folder structure. The portability.
+**No CLAUDE.md. No GEMINI.md needed.**
 
 ---
 
-## Which File Do I Need?
+## ❓ Frequently Asked Questions (FAQ)
 
-**For end users: exactly one.**
+### Do I need programming knowledge to use AAMS?
 
-| You are… | You need |
-|---|---|
-| A developer who wants AAMS in their project | `.agent.json` — download it, done |
+No! If you work with AI assistants or let AI modify your code, that is all it takes: put the `.agent.json` into the folder. The AI does the rest on its own.
 
-**Inside this reference repo, exactly three:**
+### Will AAMS delete anything in my existing code?
+
+No. The AAMS manifest explicitly forbids deleting files. It only creates the `WORKING/` folder for work notes.
+
+### Which tools does AAMS work with?
+
+All common AI models and IDEs: GitHub Copilot, Cursor, Claude Code, Codex, Windsurf, Aider / Continue.dev, local LLMs (LM Studio, Ollama).
+
+### Does AAMS work 100% locally without a cloud?
+
+Yes. The complete context memory lives as Markdown files on your disk. No data goes to external servers.
+
+### Does AAMS work in teams?
+
+Yes. Every work document carries who worked on it and with what (tool, model, local or cloud) — detected passively, no sign-up required. The next person or the next agent picks up exactly where it left off. Team or solo: same structure, zero difference.
+
+---
+
+## 📚 Which file do I need?
+
+**For end users: exactly one** — `.agent.json` (download, done).
+
+**In this reference repo exactly three:**
 
 | File | Purpose |
 |---|---|
@@ -180,26 +187,22 @@ One set of files. All tools. When the rules change, update one place — not fiv
 | `READ-AGENT.md` | Full project context: architecture, conventions, memory |
 | `AGENTS.md` | Bridge file: ensures all AI tools find the contract |
 
-**Everything else** — the `WORKING/` tree, whitepapers, workpapers, diary, memory — is generated by the agent at bootstrap or accumulated during sessions.
+**Everything else** — the `WORKING/` tree, whitepapers, workpapers, diary, memory — is generated by the agent at bootstrap or built up during sessions.
 
 **Current Status:**
-- Manifest version: **AAMS/2.0**
-- Whitepapers: **8** + INDEX.md → WH-001..WH-008
-- Closed workpapers: **52** in `WORKING/WORKPAPER/closed/`
-- Active workpapers: **2** in `WORKING/WORKPAPER/`
-- Observe workpapers: **3** in `WORKING/WORKPAPER/observe/`
-- LTM: **136** entries (audit-log + ChromaDB)
-- topic_registry: machine-readable in `.agent.json`
-- `.aams-version`: exists (upgrade detection)
-- Workpaper Lifecycle: active → observe → closed
+- Manifest version: **AAMS/2.6.0** (Last release: **v2.6.0**, 2026-09-23)
+- Team-Authorship: **since AAMS/2.6.0** (optional — who + with what, passively detected)
+- Whitepapers: **12** + INDEX.md → WH-001..WH-012
+- Closed workpapers: **70** in `WORKING/WORKPAPER/closed/`
+- LTM: **161** entries (audit-log + ChromaDB)
 - Guidelines: **12** in `WORKING/GUIDELINES/`
+- Workpaper Lifecycle: active → observe → closed
 - Health-Score: **10/10**
-- Naming Schema: Whitepapers → WH-*, Workpapers → WP-*
-- Last release: **v2.2.0** (2026-04-30)
+- Manifest Principle (D9): AAMS describes, it does not prescribe behavior.
 
 ---
 
-## AAMS in the Wild
+## AAMS in the wild
 
 Projects already using AAMS → [**SHOWCASE.md**](SHOWCASE.md)
 
@@ -207,27 +210,10 @@ Want to add your project? Open a PR — we'd love to see what you're building.
 
 ---
 
-## Quick Reference
-
-| Component | Path | Purpose |
-|---|---|---|
-| Manifest | `.agent.json` | Workspace contract |
-| Context | `READ-AGENT.md` | Full project state |
-| Bridge | `AGENTS.md` | Multi-tool entry point |
-| Workpapers | `WORKING/WORKPAPER/` | Session records (active → observe → closed) |
-| Observe | `WORKING/WORKPAPER/observe/` | Paused workpapers — waiting on input |
-| Whitepapers | `WORKING/WHITEPAPER/` | Architecture truth |
-| Decision Log | `WORKING/DIARY/` | Monthly decision journal |
-| Long-Term Memory | `WORKING/MEMORY/` | Accumulated context |
-| Guidelines | `WORKING/GUIDELINES/` | **12** Guidelines (Documentation Model, Naming Schema, Workpaper Lifecycle, Decision-Promotion, File Protocol, LTM Rules, Topic Registry, Wiki Lint, AAMS Doctor, Git Safety, README Consistency, Diary Format) |
-| Logs | `WORKING/LOGS/` | Audit trail |
-
----
-
 ## Contract Reference
 
 - [`reference/CONTRACT.md`](./reference/CONTRACT.md) — technical reference (Agent Manifest)
-- [`reference/AGENT.json`](./reference/AGENT.json) — full annotated manifest
+- [`reference/AGENT.json`](./reference/AGENT.json) — fully annotated manifest
 - [`reference/AGENT_SCHEMA.json`](./reference/AGENT_SCHEMA.json) — JSON Schema for validation
 
 ---
@@ -238,6 +224,5 @@ MIT — see [LICENSE](LICENSE)
 
 ---
 
-<p align="center"><strong>Every agent. One file.</strong></p>
-<p align="center">AAMS/2.0 — Agent Manifest (not Specification)</p>
-<p align="center">Manifest-Prinzip (D9): AAMS describes, does not prescribe behavior.</p>
+<p align="center"><strong>The invisible order for your AI projects.</strong></p>
+<p align="center">Every agent. One file. — AAMS/2.6.0 Agent Manifest</p>

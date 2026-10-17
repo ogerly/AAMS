@@ -203,9 +203,9 @@ Berichte was passiert ist.
 - [x] Anonymisierter Feedback-Loop implementiert
 - [x] UPGRADE.md für Consumer-Repos erstellt
 - [x] README.md Upgrade-Prompt aktualisiert
-- [ ] Consumer-Repos testen mit neuem Upgrade-Prompt
+- [x] Consumer-Repos testen mit neuem Upgrade-Prompt — **Selbst-Adoption AAMS-Repo ✅ (2026-09-24, WP-018):** `WORKING/TEAM.md` via Upgrade-Pfad (`on_update` → MIGRATE, `create_if_missing`) angelegt = erster Consumer-Fall; externe Consumer-Repos noch offen
 - [ ] Feedback-Issues sammeln von Consumer-Repos
 
 ---
 
-> Letztes Update: 2026-07-08 — WH-011 Upgrade-System: 4-Schichten-Modell (Detection, Migration, Backup+Merge, Feedback). AAMS ist standardlos, beschreibt aber wie Consumer-Repos upgraden müssen. Semver: nie runter.
+> Letztes Update: 2026-09-24 — WH-011 Upgrade-System: 4-Schichten-Modell (Detection, Migration, Backup+Merge, Feedback). AAMS ist standardlos, beschreibt aber wie Consumer-Repos upgraden müssen. Semver: nie runter. **Selbst-Adoption AAMS-Repo ✅ (WP-018, D10): `WORKING/TEAM.md` via Upgrade-Pfad angelegt = erster Consumer-Test.**

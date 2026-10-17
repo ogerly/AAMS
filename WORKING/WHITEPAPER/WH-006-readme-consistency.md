@@ -8,7 +8,7 @@
 
 ### Stand
 
-2026-04-30
+2026-09-24
 
 ### Status
 
@@ -23,6 +23,15 @@ README.md, README.en.md, README.zh.md veraltete Informationen. Reality Check zei
 ## Entscheidung
 
 Alle READMEs, READ-AGENT.md, INDEX.md, CHANGELOG.md aktualisieren.
+
+## Sprachquelle (DE = Quelle, EN/ZH = Übersetzung)
+
+Entscheidung (WP-017 D5, User-Regel bindend 2026-09-24):
+
+- **`README.md` (DE) ist die Quelle der Wahrheit.**
+- `README.en.md` und `README.zh.md` sind **vollständige Übersetzungen** der DE-README — keine eigenständigen Dokumente.
+- Jede Änderung geht zuerst in `README.md` ein und wird anschließend als Übersetzung in EN/ZH mitgenommen.
+- Struktur, Abschnittsreihenfolge und Status-Zahlen müssen in allen drei READMEs identisch sein.
 
 ## Kriterien für README-Aktualisierung
 

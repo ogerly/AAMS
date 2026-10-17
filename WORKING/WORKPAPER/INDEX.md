@@ -12,13 +12,12 @@
 
 | # | Datei | Datum | TOPIC | Thema | Status | Nächstes |
 |---|---|---|---|---|---|---|
-| WP-007 | [WP-2026-07-08-index-dateien.md](./WP-2026-07-08-index-dateien.md) | 2026-07-08 | SPEC | INDEX-Dateien für Whitepaper/Workpaper | offen | Schritte 4-8 |
 | WP-012 | [WP-2026-09-22-SPEC-NOTE-hermes-namensabgrenzung-nous-vs-local.md](./WP-2026-09-22-SPEC-NOTE-hermes-namensabgrenzung-nous-vs-local.md) | 2026-09-22 | SPEC | Hermes-Namensabgrenzung: Hermes-Local (Session-Guard) ≠ Hermes-Nous (Runtime) | offen | Review → D1/D3 nach WH-002 promote → Close |
 | WP-014 | [WP-2026-09-22-GOV-SYNC-dump-auflösung-status-sync.md](./WP-2026-09-22-GOV-SYNC-dump-auflösung-status-sync.md) | 2026-09-22 | GOV | Total-AAMS-Check + Chat-Dumps → saubere WPs + Status-Sync | offen | Session-Ende → closed/ |
 | WP-015 | [WP-2026-09-22-GOV-GRP-aams-arbeitsgrundstruktur-gruppenprozesse.md](./WP-2026-09-22-GOV-GRP-aams-arbeitsgrundstruktur-gruppenprozesse.md) | 2026-09-22 | GOV | AAMS als Arbeitsgrundstruktur für autonome Gruppenprozesse (Souveränität, keine verlorenen Decisions) | offen | Artefakt-Inhalt einpflegen → §4 befüllen → D1 bestätigen |
-| WP-016 | [WP-2026-09-22-SPEC-TEAM-agent-json-team-fähigkeit-analyse.md](./WP-2026-09-22-SPEC-TEAM-agent-json-team-fähigkeit-analyse.md) | 2026-09-22 (v2) | SPEC | AAMS-Spec team-fähig: `team`-Sektion (dynamisches Roster TEAM.md, **Detection-Authorship** BY: tool/model/capability, Handover `continued_from`, Guard `authorship_present`), Whitepaper author-frei, **Struktur-Invarianz** | Design final ✅ → 2.6.0-Implementierung + **Release v2.6.0 anlegen/beschreiben** (§10; Push/Release = User) |
-
-**Anzahl offen: 5 (Max-5-Grenze erreicht — bei neuem WP: erst alte WP auf observe/ oder close setzen.)**
+| WP-019 | [WP-2026-10-17-PHI-PUB-philosophie-aussendarstellung.md](./WP-2026-10-17-PHI-PUB-philosophie-aussendarstellung.md) | 2026-10-17 | PHI | AAMS-Philosophie P1–P7 (aus `gedanken-zu-AAMS.md`) + Außendarstellung: Befunde B1–B5 (B1 🔴 Asset-Fix ✅), Maßnahmen M1–M6, **DE zuerst, EN/ZH 1:1** | offen | D1 (Anker) + D2 (Scope) → M2 README-DE → M3/M4 EN/ZH + Website |
+| WP-020 | [WP-2026-10-17-MKT-PUB-huggingface-deploy.md](./WP-2026-10-17-MKT-PUB-huggingface-deploy.md) | 2026-10-17 | MKT | HuggingFace-Deploy: **EN-first**, Info-Quelle wie GitHub Pages (Optionen A Repo / B Space / C beide — empfohlen) | offen | D1 (A/B/C) + D2 (User/Org) + D3 (Inhalt) → EN-README → HF-Publikation (Push-Session) |
+**Anzahl offen: 5 (Max-5-Grenze **erreicht** — neues WP erst nach Close/Observe eines Bestehenden.)**
 
 ---
 
@@ -39,6 +38,10 @@
 
 | # | Datei | Datum | TOPIC | Thema | Geschlossen |
 |---|---|---|---|---|---|
+| WP-018 | [closed/WP-2026-09-24-SPEC-TEAM-d10-adoption-team-md-wh011.md](./closed/WP-2026-09-24-SPEC-TEAM-d10-adoption-team-md-wh011.md) | 2026-09-24 | SPEC | **D10-Adoption (WP-016):** AAMS-Repo selbst via Upgrade-Pfad → `WORKING/TEAM.md` angelegt (v2.6.0-Bootstrap) + WH-011-Test (Selbst-Adoption = erster Consumer) | 2026-09-24 (D10 ✅, Roster ✅, WH-011-Status ✅) |
+| WP-017 | [closed/WP-2026-09-24-MKT-PUB-public-pages-wahrheitscheck-analyse.md](./closed/WP-2026-09-24-MKT-PUB-public-pages-wahrheitscheck-analyse.md) | 2026-09-24 (v3) | MKT | Public-Page-Wahrheitscheck nach v2.6.0: 15 Befunde (F1–F15) + Umsetzung M1–M13 + Q1–Q6 + **F14-Cleanup (v3)** (opencode.json untrack, Logos committen, README.old.md entfernt) | 2026-09-24 (v3: Commit-Präparation + Session-Close) |
+| WP-016 | [closed/WP-2026-09-22-SPEC-TEAM-agent-json-team-fähigkeit-analyse.md](./closed/WP-2026-09-22-SPEC-TEAM-agent-json-team-fähigkeit-analyse.md) | 2026-09-22 (v5) | SPEC | AAMS-Spec team-fähig: `team`-Sektion (dynamisches Roster TEAM.md, **Detection-Authorship** BY: tool/model/capability, Handover `continued_from`, Guard `authorship_present`), Whitepaper author-frei, **Struktur-Invarianz** | 2026-09-24 (Release ✅ v2.4.0/v2.5.0/v2.6.0 = Latest; **WH-012 promoted** — D2/D3/D7/D8/D9-WP/D10) |
+| WP-007 | [closed/WP-2026-07-08-index-dateien.md](./closed/WP-2026-07-08-index-dateien.md) | 2026-07-08 | SPEC | INDEX-Dateien für Whitepaper/Workpaper (Basis für v2.5.0) | 2026-09-24 (via WP-017 D2 — alle 8 Schritte ✅) |
 | WP-011 | [closed/WP-2026-09-16-MKT-DOC-readme-website-analyse.md](./closed/WP-2026-09-16-MKT-DOC-readme-website-analyse.md) | 2026-09-16 | MKT | README + Webseite: Ist→Soll-Analyse + Umsetzung (M1–M3, Archiv, Relaunch) | 2026-09-16 |
 | WP-010 | [closed/WP-2026-09-16-SPEC-QUEST-hermes-sidecar-stellungnahme.md](./closed/WP-2026-09-16-SPEC-QUEST-hermes-sidecar-stellungnahme.md) | 2026-09-16 | SPEC | Hermes-Sidecar-Stellungnahme (Q1–Q5 + Pattern-Entwurf), Issue #53 | 2026-09-16 |
 | WP-006 | [closed/WP-2026-07-07-skills-guard-agent-erkennung.md](./closed/WP-2026-07-07-skills-guard-agent-erkennung.md) | 2026-07-07 | ARCH | Skills, Guard & Agent-Erkennung | 2026-07-08 |
@@ -47,7 +50,7 @@
 | WP-002 | [closed/2026-07-06-session-start-analyse.md](./closed/2026-07-06-session-start-analyse.md) | 2026-07-06 | ISS | Post-Migration Status-Check | 2026-07-08 |
 | WP-001 | [closed/2026-04-29-skill-konzept.md](./closed/2026-04-29-skill-konzept.md) | 2026-04-29 | ARCH | Skill-Konzept — Issue #51 | 2026-07-08 |
 
-> **Hinweis:** Vollständige Liste (64 Dateien inkl. 2 archivierter Roh-Dumps vom 2026-09-22) in `WORKING/WORKPAPER/closed/`.
+> **Hinweis:** Vollständige Liste (70 Dateien inkl. 4 archivierter Roh-Dumps/Backups) in `WORKING/WORKPAPER/closed/`.
 
 ---
 
@@ -73,4 +76,4 @@
 
 ---
 
-> Letztes Update: 2026-09-22 — neu: WP-012 (Hermes-NOTE), WP-013 (Open-Jev, observe), WP-015 (Arbeitsgrundstruktur), **WP-016 (Spec: Team-Fähigkeit)**; WP-010/WP-011 in closed-Sektion; WP-009 reklassifiziert (Skill); WP-004 + WP-008 → observe/ (Max-5-Freigaben); 2 Roh-Dumps + Artefakt-Rohquelle → closed/; 5 offen (Max-5-Grenze).
+> Letztes Update: 2026-10-17 — **WP-019 (PHI/PUB) + WP-020 (MKT/PUB) → offen** (Philosophie/Außendarstellung + HuggingFace-Deploy); **5 offen = Max-5 erreicht**, 6 observe, 70 closed. Vorher (2026-09-24): WP-018 → closed/ (D10-Adoption), WP-017 → closed/ (v3), WP-016 → closed/ (WH-012 promoted), WP-007 → closed/.

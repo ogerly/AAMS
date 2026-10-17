@@ -354,17 +354,18 @@ This pattern applies to any agent with native planning behaviours. AAMS is the a
 - Manifest version: **AAMS/2.6.0**
 - Last release: **v2.6.0** (2026-09-23) — Team-Authorship (optional): Roster, BY-Header, passive Detection, Handover
 - Workspace: initialized, all folders present
-- LTM: 145 entries → `WORKING/MEMORY/ltm-index.md` (Audit-Log) + `WORKING/AGENT-MEMORY/` (ChromaDB)
-- Whitepapers: 10 + INDEX.md → WH-001 AAMS Overview, WH-002 Related Work, WH-003 Field Discourse, WH-004 Long-Horizon Reasoning, WH-005 Workpaper Lifecycle States, WH-006 README Consistency, (WH-007 SPEC/CONTRACT Stub: **in INDEX gelistet, Datei fehlt** — wiederherstellen oder INDEX korrigieren), WH-008 Health-Score 10/10, WH-009 Guard-Pattern, WH-010 Skills, WH-011 Upgrade-System
-- Offene Workpapers: 5 (Max-5-Grenze): WP-004, WP-007, WP-008, WP-012 Hermes-Namensabgrenzung, WP-014 GOV-SYNC · Observe: 4 (inkl. WP-013 Open-Jev)
-- Closed workpapers: 64 in `WORKING/WORKPAPER/closed/` (inkl. WP-011 MKT-DOC + WP-010 SPEC-QUEST vom 2026-09-16 + 2 Roh-Dumps vom 2026-09-22)
+- LTM: 161 entries → `WORKING/MEMORY/ltm-index.md` (Audit-Log) + `WORKING/AGENT-MEMORY/` (ChromaDB)
+- Whitepapers: **12** + INDEX.md → WH-001 AAMS Overview, WH-002 Related Work, WH-003 Field Discourse, WH-004 Long-Horizon Reasoning, WH-005 Workpaper Lifecycle States, WH-006 README Consistency, **WH-007 Spec/Contract-Stub (wiederhergestellt 2026-09-24)**, WH-008 Health-Score 10/10, WH-009 Guard-Pattern, WH-010 Skills, WH-011 Upgrade-System, **WH-012 Team-Authorship (2026-09-24)**
+- Offene Workpapers: **5 (Max-5 erreicht)**: WP-012 Hermes-Namensabgrenzung, WP-014 GOV-SYNC, WP-015 GOV-GRP, **WP-019 PHI/PUB Philosophie + Außendarstellung (2026-10-17, D1/D2 offen)**, **WP-020 MKT/PUB HuggingFace-Deploy (2026-10-17, D1–D3 offen)** · Observe: 6 (inkl. WP-004, WP-008, WP-013 Open-Jev)
+- Closed workpapers: **70** in `WORKING/WORKPAPER/closed/` (inkl. WP-018 SPEC/TEAM D10-Adoption (2026-09-24), WP-017 MKT-PUB (2026-09-24), WP-016 SPEC-TEAM (2026-09-24), WP-007 (2026-09-24), WP-011 MKT-DOC + WP-010 SPEC-QUEST vom 2026-09-16, 4 Roh-Dumps/Backups)
+- **README×3:** DE = Quelle, EN/ZH = vollständige Übersetzungen (WP-017 D5, 2026-09-24); Status: AAMS/2.6.0, v2.6.0 = Latest (2026-09-23), **LICENSE (MIT)** vorhanden, Team-Authorship-Sektion in allen 3 + Website×3
 - READMEs: DE ✅ · EN ✅
 - LTM architecture: dual-layer (audit-log + vector store) ✅
-- GitHub Issues: #1–6 closed · #36–#40 closed · #45 (duplikat) · #43 RFC (open) · #41 MantisClaw (open) · #48 Decision-Leck (open) · #49 Upgrade-Transparenz (open) · #47 Tool Decay (open) · #46 Root-Ordner (open) · #26 Security (open) · #50 File Safety (new) · #51 Skill-Konzept (new)
+- GitHub Issues (Triage 2026-10-17, 11 offen): **Close-Kandidaten (nach Push):** #55 (LICENSE — Fix im 09-24-Commit), #53 (Hermes-Sidecar — Stellungnahme abgegeben), #52 (Upgrade-Report, acknowledged), #51 (Skill-Denkprozesse — WP-001), #50 (Feld-Report), #49 (Upgrade-Transparenz — via #52/UPGRADE.md), #46 (Root-Ordner — Regel in AGENTS.md), #41 (Feldbericht v1.0→v1.3) · **Weiter offen:** #26 (Security-Signals), #47 (Tool Decay), #48 (Decision-Leck) · Details: WP-019 §8
 - CHANGELOG.md: **exists** (2026-04-24) — [Unreleased] needs update
 - `.agent.json`: `_contract: AAMS/2.6.0` + deprecated `_spec` + `topic_registry` + `on_update` + `version_detection` + `workpapers_observe` + **guard** (+ `authorship_present`) + skills + tool_detection + file_safety + security + **team**
 - Decision-Promotion: **in READ-AGENT.md** (session-end checklist)
-- wiki_lint.py: **7 Checks + L4b Orphaned Decisions** (Stand 2026-09-22: 12 ERROR + 28 WARN, alle pre-existing: L1-Pfad-Bug, L3-Altnamen, L4b orphane Decisions, L6 LTM-Lücke)
+- wiki_lint.py: **7 Checks + L4b Orphaned Decisions** (Stand 2026-09-24: **0 ERROR** + 34 WARN — L1-Pfad-Bug fixiert (WH-* vs. WP-* Glob), STRAT/RFCT-Links in WHITEPAPER/INDEX.md repariert; verbleibend: L3-Naming-Heuristik, L4b Orphan-Decisions (offene WPs), L6 LTM-Lücke 109–115)
 - validate_tools.py: **D1-D4 AAMS Doctor** (Tool-Integrität)
 - Diary Layer: **reformed** — pointer-only temporal index (v1.3.0)
 - Documentation model: 4 layers (Workpaper, Whitepaper, Diary, Memory) + RFL consistency check + **Decision-Promotion** (session-end) + **Workpaper Lifecycle** (active → observe → closed) + **Naming Schema** (Whitepapers → WH-*, Workpapers → WP-*)

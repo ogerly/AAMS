@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2200" viewBox="0 0 1600 2200">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset=".55" stop-color="#101d31"/><stop offset="1" stop-color="#080f1c"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fffe9"/><stop offset="1" stop-color="#43a9ff"/></linearGradient>
+ <linearGradient id="orange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffca78"/><stop offset="1" stop-color="#ff795e"/></linearGradient>
+ <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#6ba2c7" stroke-opacity=".08" stroke-width="1"/></pattern>
+ <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1600" height="2200" fill="url(#bg)"/><rect width="1600" height="2200" fill="url(#grid)"/>
+<circle cx="1280" cy="250" r="240" fill="#40d9e8" opacity=".045"/><circle cx="1280" cy="250" r="170" fill="none" stroke="#5ce7ed" stroke-opacity=".13" stroke-width="2"/>
+<path d="M80 95H250 M80 95V265 M1520 1935V2105H1350" fill="none" stroke="#5ce7ed" stroke-width="3" opacity=".55"/>
+<text x="100" y="130" fill="#6fffe9" font-family="Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="7">AAMS / AGENT MANIFEST</text>
+<text x="95" y="250" fill="#f4f8ff" font-family="Arial,sans-serif" font-size="112" font-weight="800" letter-spacing="-3">KEIN REGELWERK.</text>
+<text x="95" y="365" fill="url(#cyan)" font-family="Arial,sans-serif" font-size="112" font-weight="800" letter-spacing="-3">EIN MANIFEST.</text>
+<text x="102" y="425" fill="#c2d0e2" font-family="Arial,sans-serif" font-size="31">Die gemeinsame Arbeitsgrundlage für Mensch und KI-Agent.</text>
+<path d="M100 475H1500" stroke="#4e7897" stroke-width="2" opacity=".65"/>
+<!-- Main thesis -->
+<rect x="100" y="520" width="1400" height="220" rx="28" fill="#10283a" stroke="#4bd9d2" stroke-width="2"/>
+<text x="145" y="585" fill="#6fffe9" font-family="Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="4">DAS KERNPRINZIP</text>
+<text x="145" y="650" fill="#f5f8fc" font-family="Arial,sans-serif" font-size="39" font-weight="700">AAMS beschreibt, wie Projektkontext organisiert ist.</text>
+<text x="145" y="700" fill="#c2d0e2" font-family="Arial,sans-serif" font-size="29">Es schreibt dem Agenten kein Verhalten vor und erzwingt keine Disziplin.</text>
+<!-- architecture flow -->
+<text x="100" y="815" fill="#f5f8fc" font-family="Arial,sans-serif" font-size="37" font-weight="700">EIN PROJEKT. EIN GETEILTER KONTEXT.</text>
+<text x="100" y="858" fill="#9eb4ca" font-family="Arial,sans-serif" font-size="24">Der Anker ist das Projektverzeichnis – nicht das Modell, nicht die Plattform.</text>
+<!-- center project container -->
+<rect x="100" y="900" width="1400" height="540" rx="30" fill="#0b1727" stroke="#2e536f" stroke-width="2"/>
+<rect x="130" y="930" width="1340" height="88" rx="18" fill="#132b40" stroke="#4eb8d1" stroke-width="1.5"/>
+<text x="170" y="984" fill="#6fffe9" font-family="monospace" font-size="30" font-weight="700">PROJEKT-ROOT</text>
+<text x="530" y="984" fill="#f4f8ff" font-family="monospace" font-size="28">.agent.json  ·  AGENTS.md  ·  READ-AGENT.md</text>
+<path d="M800 1018V1060 M800 1060H350V1090 M800 1060H800V1090 M800 1060H1250V1090" fill="none" stroke="#55d8d5" stroke-width="3"/>
+<!-- three cards -->
+<rect x="130" y="1090" width="430" height="265" rx="20" fill="#102235" stroke="#2d7187" stroke-width="2"/>
+<text x="165" y="1140" fill="#6fffe9" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="2">WORKPAPER</text>
+<text x="165" y="1190" fill="#f4f8ff" font-family="Arial,sans-serif" font-size="30" font-weight="700">Arbeit &amp; Verlauf</text>
+<text x="165" y="1240" fill="#b9c9da" font-family="Arial,sans-serif" font-size="24">Aktuelle Aufgaben,</text><text x="165" y="1275" fill="#b9c9da" font-family="Arial,sans-serif" font-size="24">Session-Notizen, Übergaben.</text>
+<path d="M165 1310H510" stroke="#2d7187" stroke-width="2"/>
+<text x="165" y="1340" fill="#76a6c6" font-family="Arial,sans-serif" font-size="19">WAS GERADE GESCHIEHT</text>
+<rect x="585" y="1090" width="430" height="265" rx="20" fill="#102235" stroke="#2d7187" stroke-width="2"/>
+<text x="620" y="1140" fill="#6fffe9" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="2">WHITEPAPER</text>
+<text x="620" y="1190" fill="#f4f8ff" font-family="Arial,sans-serif" font-size="30" font-weight="700">Stabiles Wissen</text>
+<text x="620" y="1240" fill="#b9c9da" font-family="Arial,sans-serif" font-size="24">Architektur, Entscheidungen,</text><text x="620" y="1275" fill="#b9c9da" font-family="Arial,sans-serif" font-size="24">dauerhafte Zusammenhänge.</text>
+<path d="M620 1310H965" stroke="#2d7187" stroke-width="2"/>
+<text x="620" y="1340" fill="#76a6c6" font-family="Arial,sans-serif" font-size="19">WAS GÜLTIG BLEIBEN SOLL</text>
+<rect x="1040" y="1090" width="430" height="265" rx="20" fill="#102235" stroke="#2d7187" stroke-width="2"/>
+<text x="1075" y="1140" fill="#6fffe9" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="2">MEMORY · DIARY</text>
+<text x="1075" y="1190" fill="#f4f8ff" font-family="Arial,sans-serif" font-size="30" font-weight="700">Kontinuität</text>
+<text x="1075" y="1240" fill="#b9c9da" font-family="Arial,sans-serif" font-size="24">Vergangene Erkenntnisse,</text><text x="1075" y="1275" fill="#b9c9da" font-family="Arial,sans-serif" font-size="24">Historie und Wiederaufnahme.</text>
+<path d="M1075 1310H1420" stroke="#2d7187" stroke-width="2"/>
+<text x="1075" y="1340" fill="#76a6c6" font-family="Arial,sans-serif" font-size="19">WAS NICHT VERLOREN GEHT</text>
+<text x="145" y="1400" fill="#91a8bf" font-family="Arial,sans-serif" font-size="22">Optional ergänzbar: Guidelines · Tools · Logs · LTM-Backend</text>
+<!-- bridge section -->
+<text x="100" y="1510" fill="#f5f8fc" font-family="Arial,sans-serif" font-size="37" font-weight="700">DIE BRÜCKE ZWISCHEN MENSCH UND MASCHINE</text>
+<rect x="100" y="1550" width="650" height="190" rx="24" fill="#142338" stroke="#507a9b" stroke-width="2"/>
+<circle cx="165" cy="1615" r="27" fill="none" stroke="#ffb978" stroke-width="4"/><path d="M145 1660Q165 1630 185 1660" fill="none" stroke="#ffb978" stroke-width="4"/>
+<text x="215" y="1615" fill="#ffca78" font-family="Arial,sans-serif" font-size="28" font-weight="700">MENSCH</text>
+<text x="145" y="1680" fill="#e1e9f2" font-family="Arial,sans-serif" font-size="25">versteht · prüft · entscheidet</text>
+<rect x="850" y="1550" width="650" height="190" rx="24" fill="#142338" stroke="#507a9b" stroke-width="2"/>
+<circle cx="915" cy="1610" r="27" fill="none" stroke="#6fffe9" stroke-width="4"/><path d="M892 1610H938 M915 1587V1633" stroke="#6fffe9" stroke-width="3"/>
+<text x="965" y="1615" fill="#6fffe9" font-family="Arial,sans-serif" font-size="28" font-weight="700">KI-AGENT</text>
+<text x="895" y="1680" fill="#e1e9f2" font-family="Arial,sans-serif" font-size="25">liest · arbeitet · dokumentiert</text>
+<path d="M750 1645H850" stroke="url(#cyan)" stroke-width="5"/><path d="M785 1628L810 1645L785 1662 M815 1628L840 1645L815 1662" fill="none" stroke="#6fffe9" stroke-width="3"/>
+<text x="800" y="1785" text-anchor="middle" fill="#9eb4ca" font-family="Arial,sans-serif" font-size="23">Gemeinsame Dateien. Gemeinsame Wahrheit. Mensch bleibt im Loop.</text>
+<!-- distinctions -->
+<text x="100" y="1860" fill="#f5f8fc" font-family="Arial,sans-serif" font-size="37" font-weight="700">WAS AAMS IST – UND WAS NICHT</text>
+<rect x="100" y="1900" width="670" height="200" rx="22" fill="#0f2c2c" stroke="#4fc8b8" stroke-width="2"/>
+<text x="140" y="1950" fill="#6fffe9" font-family="Arial,sans-serif" font-size="26" font-weight="700">AAMS IST</text>
+<text x="140" y="1995" fill="#e5f6f4" font-family="Arial,sans-serif" font-size="24">• projektbezogen und portabel</text>
+<text x="140" y="2032" fill="#e5f6f4" font-family="Arial,sans-serif" font-size="24">• werkzeug- und modellunabhängig</text>
+<text x="140" y="2069" fill="#e5f6f4" font-family="Arial,sans-serif" font-size="24">• beschreibende Struktur für Kontinuität</text>
+<rect x="830" y="1900" width="670" height="200" rx="22" fill="#2a1c25" stroke="#d98577" stroke-width="2"/>
+<text x="870" y="1950" fill="#ffab93" font-family="Arial,sans-serif" font-size="26" font-weight="700">AAMS IST NICHT</text>
+<text x="870" y="1995" fill="#f6e7e4" font-family="Arial,sans-serif" font-size="24">• kein Agent und keine Runtime</text>
+<text x="870" y="2032" fill="#f6e7e4" font-family="Arial,sans-serif" font-size="24">• keine Memory-Engine an sich</text>
+<text x="870" y="2069" fill="#f6e7e4" font-family="Arial,sans-serif" font-size="24">• kein Zwang, keine autonome Kontrolle</text>
+<path d="M100 2130H1500" stroke="#4e7897" stroke-width="2"/>
+<text x="100" y="2170" fill="#6fffe9" font-family="Arial,sans-serif" font-size="25" font-weight="700">AAMS — DIE UNSICHTBARE ORDNUNG FÜR DEINE KI-PROJEKTE.</text>
+<text x="1500" y="2170" text-anchor="end" fill="#a8bbce" font-family="Arial,sans-serif" font-size="21">EVERY AGENT. ONE FILE.</text>
+</svg>
