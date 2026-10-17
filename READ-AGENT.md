@@ -17,7 +17,7 @@ Start immediately. No confirmation needed.
 
 ## What this project is
 
-**AAMS — Agent Manifest**  
+**AAMS — Autonomous Agent Manifest Specification**  
 A portable workspace and documentation standard for AI agents working in any repository.
 
 Core idea:  
@@ -354,9 +354,10 @@ This pattern applies to any agent with native planning behaviours. AAMS is the a
 - Manifest version: **AAMS/2.6.0**
 - Last release: **v2.6.0** (2026-09-23) — Team-Authorship (optional): Roster, BY-Header, passive Detection, Handover
 - Workspace: initialized, all folders present
-- LTM: 161 entries → `WORKING/MEMORY/ltm-index.md` (Audit-Log) + `WORKING/AGENT-MEMORY/` (ChromaDB)
+- LTM: 162 entries → `WORKING/MEMORY/ltm-index.md` (Audit-Log) + `WORKING/AGENT-MEMORY/` (ChromaDB)
 - Whitepapers: **12** + INDEX.md → WH-001 AAMS Overview, WH-002 Related Work, WH-003 Field Discourse, WH-004 Long-Horizon Reasoning, WH-005 Workpaper Lifecycle States, WH-006 README Consistency, **WH-007 Spec/Contract-Stub (wiederhergestellt 2026-09-24)**, WH-008 Health-Score 10/10, WH-009 Guard-Pattern, WH-010 Skills, WH-011 Upgrade-System, **WH-012 Team-Authorship (2026-09-24)**
-- Offene Workpapers: **5 (Max-5 erreicht)**: WP-012 Hermes-Namensabgrenzung, WP-014 GOV-SYNC, WP-015 GOV-GRP, **WP-019 PHI/PUB Philosophie + Außendarstellung (2026-10-17, D1/D2 offen)**, **WP-020 MKT/PUB HuggingFace-Deploy (2026-10-17, D1–D3 offen)** · Observe: 6 (inkl. WP-004, WP-008, WP-013 Open-Jev)
+- Offene Workpapers: **5 (Max-5 erreicht)**: WP-012 Hermes-Namensabgrenzung, WP-015 GOV-GRP, **WP-019 PHI/PUB Philosophie + Außendarstellung (2026-10-17, D1/D2 offen)**, **WP-020 MKT/PUB HuggingFace-Deploy (2026-10-17, D1–D3 offen)**, **WP-021 MKT/PUB Naming- & Positionierungs-Audit (2026-10-17, N1–N4 bindend, D1–D11 offen)** · Observe: 7 (inkl. WP-004, WP-008, WP-013 Open-Jev, **WP-014 GOV-SYNC seit 2026-10-17**)
+- **Naming (bindend, 2026-10-17, WP-021 N1–N4):** AAMS = **„Autonomous Agent Manifest Specification"** (immer diese Ausdehnung) · Kontext immer **Spezifikation** (nie Framework/Regelwerk) · **Devmatrose = veraltet** (GitHub = @ogerly) · Wahrheit gilt auch für öffentlichen Auftritt
 - Closed workpapers: **70** in `WORKING/WORKPAPER/closed/` (inkl. WP-018 SPEC/TEAM D10-Adoption (2026-09-24), WP-017 MKT-PUB (2026-09-24), WP-016 SPEC-TEAM (2026-09-24), WP-007 (2026-09-24), WP-011 MKT-DOC + WP-010 SPEC-QUEST vom 2026-09-16, 4 Roh-Dumps/Backups)
 - **README×3:** DE = Quelle, EN/ZH = vollständige Übersetzungen (WP-017 D5, 2026-09-24); Status: AAMS/2.6.0, v2.6.0 = Latest (2026-09-23), **LICENSE (MIT)** vorhanden, Team-Authorship-Sektion in allen 3 + Website×3
 - READMEs: DE ✅ · EN ✅

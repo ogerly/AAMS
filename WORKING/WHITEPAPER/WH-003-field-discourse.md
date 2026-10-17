@@ -1,6 +1,6 @@
 # WP-003 — Field Discourse: AAMS im Dialog mit KI-Agenten, Projekten und Industrie
 
-**WHITEPAPER — AAMS / Agent Manifest**
+**WHITEPAPER — AAMS / Autonomous Agent Manifest Specification**
 **Status:** Active
 **Version:** 1.0
 **Created:** 2026-03-27

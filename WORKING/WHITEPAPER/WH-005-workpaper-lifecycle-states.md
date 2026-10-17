@@ -1,6 +1,6 @@
 # WP-005 — Workpaper Lifecycle States
 
-## AAMS — Agent Manifest
+## AAMS — Autonomous Agent Manifest Specification
 
 > Stabile Architektur-Entscheidung. Nicht für tägliche Arbeit.
 

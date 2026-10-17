@@ -1,10 +1,8 @@
-# AAMS — Agent Manifest
+# AAMS — Autonomous Agent Manifest Specification
 
-> **⚠️ Redirect:** Diese Datei wurde umbenannt von `SPEC.md` → `CONTRACT.md` als Teil der AAMS/2.0 Spec→Contract Reorientation.
+> **⚠️ Redirect:** `reference/CONTRACT.md` ist ein Kompatibilitäts-Stub. Die vollständige Spezifikation steht in [`reference/SPEC.md`](./SPEC.md).
 >
-> **Content:** Der Inhalt bleibt identisch — nur die Selbstbeschreibung ändert sich von "Specification" zu "Agent Manifest".
->
-> **Legacy-Link:** `reference/SPEC.md` bleibt als Stub mit Redirect auf `CONTRACT.md`.
+> **Naming (2026-10-17, bindend):** AAMS = **Autonomous Agent Manifest Specification** — eine Spezifikation zwischen Mensch und Maschine. Kein Framework, kein Regelwerk, keine Runtime.
 
 ---
 
@@ -12,7 +10,7 @@
 
 ---
 
-> **AAMS/2.0 — Agent Manifest (nicht Specification)**
+> **AAMS/2.6.0 — Autonomous Agent Manifest Specification**
 > AAMS beschreibt Workspace- und Dokumentationskonventionen. Es schreibt Agenten kein Verhalten vor.
 > Includes optional `file_safety` guidance for safe file deletion outside WORKING/ (Issue #50).
 > Includes optional `skills` guidance for community knowledge reuse (Issue #51).

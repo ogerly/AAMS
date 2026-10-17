@@ -2,7 +2,7 @@
 
 > **This file is read automatically by GitHub Copilot, Cursor, Claude Code, OpenAI Codex, Windsurf, Aider, Continue.dev, and most other AI coding agents.**
 
-This repository uses **AAMS — an agent-contract standard for autonomous work**.
+This repository uses **AAMS — Autonomous Agent Manifest Specification** (a descriptive specification for autonomous agent work).
 
 ---
 

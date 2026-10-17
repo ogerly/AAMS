@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ogerly/AAMS/schema/v2.6.0/AGENT_SCHEMA.json",
-  "title": "AAMS — Agent Manifest",
+  "title": "AAMS — Autonomous Agent Manifest Specification",
   "description": "JSON Schema for validating AGENT.json files (Version 2.6.0, local-first).",
   "version": "2.6.0",
   "type": "object",

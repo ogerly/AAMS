@@ -17,14 +17,14 @@
 ### Prompt für OpenCode
 
 ```
-Lies .agent.json und führe agent_contract.on_first_entry aus.
+Lies .agent.json und führe agent_conventions.on_first_entry aus.
 Erstelle die WORKING/ Struktur, scanne das Repo, schreibe das erste Workpaper und indiziere ins LTM.
 ```
 
 ### Prompt für bestehende Projekte (on_session_start)
 
 ```
-Lies .agent.json und führe agent_contract.on_session_start aus.
+Lies .agent.json und führe agent_conventions.on_session_start aus.
 Prüfe die Version. Query WORKING/MEMORY/ltm-index.md für Kontext.
 Erstelle ein Workpaper in WORKING/WORKPAPER/ bevor du arbeitest.
 ```
@@ -47,7 +47,7 @@ OpenCode kann diesen Prompt direkt im Chat verwenden.
 **Für Chat-Agents (die nicht bootstrapen):**
 
 ```
-Lies READ-AGENT.md und führe agent_contract.on_session_start aus.
+Lies READ-AGENT.md und führe agent_conventions.on_session_start aus.
 Query WORKING/MEMORY/ltm-index.md für Kontext zu [THEMA].
 Erstelle ein Workpaper in WORKING/WORKPAPER/ bevor du arbeitest.
 ```

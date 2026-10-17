@@ -19,7 +19,7 @@
   <img src="docs/logo_comb.png" alt="AAMS Logo" width="280">
 </p>
 
-# AAMS — Agent Manifest
+# AAMS — Autonomous Agent Manifest Specification
 
 > **Die unsichtbare Ordnung für deine KI-Projekte.**
 > Keine Software. Keine Installation. Eine einzige Datei für absolute Klarheit.
@@ -42,7 +42,7 @@ Genau das passiert täglich bei der Arbeit mit KI-Tools (wie Copilot, Cursor, Cl
 
 **AAMS löst dieses Problem.**
 
-AAMS ist **keine Software**, die du installieren musst. Es ist ein unkomplizierter, durchdachter **Standard** (ein Regelwerk), den du einfach in deinen Projektordner legst. Dadurch weiß jede KI sofort:
+AAMS ist **keine Software**, die du installieren musst. Es ist eine unkomplizierte, durchdachte **Spezifikation** (Autonomous Agent Manifest Specification), die du einfach in deinen Projektordner legst. Dadurch weiß jede KI sofort:
 
 * 📍 **Wo sie sich befindet** und worum es im Projekt geht.
 * 📝 **Wo sie Arbeitsnotizen und Protokolle ablegen soll** (`WORKING/`-Ordner).
@@ -194,7 +194,7 @@ Ja. Jedes Arbeitsdokument trägt, wer daran gearbeitet hat und womit (Tool, Mode
 - Team-Authorship: **seit AAMS/2.6.0** (optional — wer + womit, passiv erkannt)
 - Whitepapers: **12** + INDEX.md → WH-001..WH-012
 - Closed workpapers: **70** in `WORKING/WORKPAPER/closed/`
-- LTM: **161** entries (audit-log + ChromaDB)
+- LTM: **162** entries (audit-log + ChromaDB)
 - Guidelines: **12** in `WORKING/GUIDELINES/`
 - Workpaper Lifecycle: active → observe → closed
 - Health-Score: **10/10**
@@ -212,7 +212,7 @@ Du willst dein Projekt hinzufügen? Öffne einen PR — wir freuen uns zu sehen,
 
 ## Contract Reference
 
-- [`reference/CONTRACT.md`](./reference/CONTRACT.md) — Technische Referenz (Agent Manifest)
+- [`reference/CONTRACT.md`](./reference/CONTRACT.md) — Technische Referenz (Autonomous Agent Manifest Specification)
 - [`reference/AGENT.json`](./reference/AGENT.json) — Vollständig annotiertes Manifest
 - [`reference/AGENT_SCHEMA.json`](./reference/AGENT_SCHEMA.json) — JSON Schema zur Validierung
 
@@ -225,4 +225,4 @@ MIT — siehe [LICENSE](LICENSE)
 ---
 
 <p align="center"><strong>Die unsichtbare Ordnung für deine KI-Projekte.</strong></p>
-<p align="center">Every agent. One file. — AAMS/2.6.0 Agent Manifest</p>
+<p align="center">Every agent. One file. — AAMS/2.6.0 · Autonomous Agent Manifest Specification</p>

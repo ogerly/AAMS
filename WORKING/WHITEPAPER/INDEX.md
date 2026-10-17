@@ -1,5 +1,5 @@
 # Whitepaper Index
-## AAMS — Agent Manifest
+## AAMS — Autonomous Agent Manifest Specification
 
 > Dieser Index listet alle Whitepapers dieses Projekts.
 > Whitepapers sind stabile Dokumente. Sie werden nicht gelöscht.

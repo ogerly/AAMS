@@ -1,6 +1,6 @@
 # WP-004 — Long-Horizon-Reasoning für reale Codebases
 
-**WHITEPAPER — AAMS / Agent Manifest**  
+**WHITEPAPER — AAMS / Autonomous Agent Manifest Specification**  
 **Status:** Active  
 **Version:** 1.0  
 **Created:** 2026-03-27  

@@ -19,7 +19,7 @@
   <img src="docs/logo_comb.png" alt="AAMS Logo" width="280">
 </p>
 
-# AAMS — Agent Manifest
+# AAMS — Autonomous Agent Manifest Specification
 
 > **The invisible order for your AI projects.**
 > No software. No installation. One single file for absolute clarity.
@@ -194,7 +194,7 @@ Yes. Every work document carries who worked on it and with what (tool, model, lo
 - Team-Authorship: **since AAMS/2.6.0** (optional — who + with what, passively detected)
 - Whitepapers: **12** + INDEX.md → WH-001..WH-012
 - Closed workpapers: **70** in `WORKING/WORKPAPER/closed/`
-- LTM: **161** entries (audit-log + ChromaDB)
+- LTM: **162** entries (audit-log + ChromaDB)
 - Guidelines: **12** in `WORKING/GUIDELINES/`
 - Workpaper Lifecycle: active → observe → closed
 - Health-Score: **10/10**
@@ -212,7 +212,7 @@ Want to add your project? Open a PR — we'd love to see what you're building.
 
 ## Contract Reference
 
-- [`reference/CONTRACT.md`](./reference/CONTRACT.md) — technical reference (Agent Manifest)
+- [`reference/CONTRACT.md`](./reference/CONTRACT.md) — technical reference (Autonomous Agent Manifest Specification)
 - [`reference/AGENT.json`](./reference/AGENT.json) — fully annotated manifest
 - [`reference/AGENT_SCHEMA.json`](./reference/AGENT_SCHEMA.json) — JSON Schema for validation
 
@@ -225,4 +225,4 @@ MIT — see [LICENSE](LICENSE)
 ---
 
 <p align="center"><strong>The invisible order for your AI projects.</strong></p>
-<p align="center">Every agent. One file. — AAMS/2.6.0 Agent Manifest</p>
+<p align="center">Every agent. One file. — AAMS/2.6.0 · Autonomous Agent Manifest Specification</p>

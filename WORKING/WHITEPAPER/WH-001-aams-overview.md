@@ -11,7 +11,7 @@
 
 ## 1. Was ist dieses Projekt?
 
-**AAMS** ist ein Agent Manifest — keine Software, keine Runtime, kein Framework.
+**AAMS** ist eine Spezifikation (Autonomous Agent Manifest Specification) — keine Software, keine Runtime, kein Framework, kein Regelwerk.
 
 Es ist ein **deklarativer Manifest** in Form einer JSON-Datei, die in jedes Repository gelegt werden kann und beschreibt, wie ein KI-Agent in diesem Projekt arbeitet.
 
@@ -194,7 +194,7 @@ Langfristiges Ziel: AAMS wird zu einem **de-facto Standard** den jedes Agenten-F
 
 ## 8. Versioning & Upgrade-Transparenz
 
-> ⚠️ **Konzipiert, teilweise implementiert.** Versioning-System (SemVer + CHANGELOG.md + Git Tags) wurde in [Workpaper 2026-03-27](../WORKPAPER/closed/2026-03-27-versioning-system.md) designed und in [AAMS-UPD](../WORKPAPER/closed/2026-04-10-AAMS-UPD-update-install-detection-protocol.md) weiter ausgearbeitet (Update-Detection-Protocol, MIGRATION.md). CHANGELOG.md + MIGRATION.md existieren. `.aams-version` + Git-Tags ausstehend. Tracking: Issue [#49](https://github.com/DEVmatrose/AAMS/issues/49).
+> ⚠️ **Konzipiert, teilweise implementiert.** Versioning-System (SemVer + CHANGELOG.md + Git Tags) wurde in [Workpaper 2026-03-27](../WORKPAPER/closed/2026-03-27-versioning-system.md) designed und in [AAMS-UPD](../WORKPAPER/closed/2026-04-10-AAMS-UPD-update-install-detection-protocol.md) weiter ausgearbeitet (Update-Detection-Protocol, MIGRATION.md). CHANGELOG.md + MIGRATION.md existieren. `.aams-version` + Git-Tags ausstehend. Tracking: Issue [#49](https://github.com/ogerly/AAMS/issues/49).
 
 **Geplant:**
 - `CHANGELOG.md` im Repo-Root
@@ -219,7 +219,7 @@ Kritischer Gap entdeckt: Architektur-Entscheidungen aus Workpapers sickern nicht
 2. Session-Close prüft: Alle PROMOTE-Tags aufgelöst?
 3. Nicht-promotete Decisions werden als `⚠️ PENDING PROMOTION` im Diary markiert
 
-**Tracking:** Issue [#48](https://github.com/DEVmatrose/AAMS/issues/48)  
+**Tracking:** Issue [#48](https://github.com/ogerly/AAMS/issues/48)  
 **Guideline:** [WORKING/GUIDELINES/theoretical-stress-testing.md](../GUIDELINES/theoretical-stress-testing.md)
 
 ---
@@ -256,7 +256,7 @@ Kritischer Gap entdeckt: Architektur-Entscheidungen aus Workpapers sickern nicht
 | GitHub Issues #45 | ✅geschlossen (Duplikat von #43) |
 | GitHub Issues #48-#49 | #48 Decision-Leck (teilweise gefixt), #49 Upgrade-Transparenz (teilweise gefixt) |
 | GitHub Issues #50-#51 | #50 File Safety (neu), #51 Skill-Konzept (neu) |
-| GitHub Pages | Live — devmatrose.github.io/AAMS |
+| GitHub Pages | Live — ogerly.github.io/AAMS |
 | Field Reports | 5+ unabhängige Berichte |
 | AAMS-MINI | ltm_mode markdown (Track A) + vector (Track B) |
 | GUIDELINES/ | **12 Guidelines** (Documentation Model, Naming Schema, Workpaper Lifecycle, Decision-Promotion, File Protocol, LTM Rules, Topic Registry, Wiki Lint, AAMS Doctor, Git Safety, README Consistency, Diary Format) |

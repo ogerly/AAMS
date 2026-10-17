@@ -1,6 +1,6 @@
 # WP-002 — Related Work: AAMS in Context
 
-**WHITEPAPER — AAMS / Agent Manifest**
+**WHITEPAPER — AAMS / Autonomous Agent Manifest Specification**
 **Status:** Active
 **Version:** 1.1
 **Created:** 2026-02-22

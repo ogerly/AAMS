@@ -1,8 +1,8 @@
-# WH-007: SPEC.md / CONTRACT.md — Referenzstruktur und Circular-Stub-Problem
+# WH-007: SPEC.md / CONTRACT.md — Referenzstruktur (Circular-Banner gelöst 2026-10-17)
 
-**Datum:** 2026-04-30 (wiederhergestellt 2026-09-24)
+**Datum:** 2026-04-30 (wiederhergestellt 2026-09-24, Circular-Banner gelöst 2026-10-17)
 **Status:** Aktiv
-**Referenz:** WP-007 (closed), LTM #131, AAMS/2.0-Reorientation (2026-04-29)
+**Referenz:** WP-007 (closed), LTM #131, AAMS/2.0-Reorientation (2026-04-29), **WP-021 (Naming-Audit 2026-10-17, N-M)**
 
 ---
 
@@ -14,28 +14,29 @@ Bei der AAMS/2.0-Reorientation (Spec→Contract, 2026-04-29) wurde `SPEC.md` zu 
 
 | Datei | Rolle | Inhalt |
 |---|---|---|
-| `reference/SPEC.md` | **Vollständige Spezifikation (kanonisch)** | 900+ Zeilen: Philosophy, Sections (`identity`, `runtime`, `permissions`, `memory`, `session`, `tools`, `workspace`), Compliance, Integration Patterns, LTM-Regeln. Trägt oben ein Legacy-Rename-Banner. |
+| `reference/SPEC.md` | **Vollständige Spezifikation (kanonisch)** | 900+ Zeilen: Philosophy, Sections (`identity`, `runtime`, `permissions`, `memory`, `session`, `tools`, `workspace`), Compliance, Integration Patterns, LTM-Regeln. Trägt oben Canonical- + Naming-Banner (2026-10-17). |
 | `reference/CONTRACT.md` | **Redirect-Stub (Eintrittspunkt)** | 21 Zeilen: Umbenennungs-Banner + Verweis auf `reference/SPEC.md` + AAMS-Footer. |
 | `README.md` / `AGENTS.md` | Referenz | Verweisen auf `reference/CONTRACT.md` (neuer Name). |
 
-## Bekannte Problematik: Circular-Stub-Problem (WP-007)
+## Bekannte Problematik: Circular-Stub-Problem (WP-007) — **GELÖST (2026-10-17, WP-021 N-M)**
 
 - `CONTRACT.md` verweist auf `SPEC.md` („Die vollständige AAMS-Spezifikation finden Sie unter `reference/SPEC.md`").
-- `SPEC.md` trägt ein Banner „umbenannt von `SPEC.md` → `CONTRACT.md`" und verweist auf `CONTRACT.md`.
-- Beide Banner zeigen aufeinander — für einen Leser entsteht der Eindruck, beide Dateien seien leere Stubs.
+- `SPEC.md` trug ein Banner „umbenannt von `SPEC.md` → `CONTRACT.md`" und verwies auf `CONTRACT.md`.
+- Beide Banner zeigten aufeinander — für einen Leser entstand der Eindruck, beide Dateien seien leere Stubs.
+- **Auflösung 2026-10-17:** Zirkuläres Banner entfernt. `SPEC.md` = kanonisch (Canonical- + Naming-Banner), `CONTRACT.md` = sauberer Kompatibilitäts-Stub mit eindeutigem Verweis auf `SPEC.md`.
 
 **Fakt:** `SPEC.md` enthält den vollen Inhalt. `CONTRACT.md` ist der bewusst leere Umbenennungs-Stub. Die Banner sind ein kosmetisches Relikt der 2.0-Reorientation, kein Funktionsproblem.
 
 ## Decisions
 
 - **SPEC.md = kanonische Voll-Spezifikation** — der Inhalt lebt dort.
-- **CONTRACT.md = Redirect-Stub** — Einstiegspunkt für das neue Naming („Agent Manifest"), verweist auf `SPEC.md`.
-- **README/AGENTS verweisen auf CONTRACT.md** (neuer Name).
-- **Banner bleiben** als Historie der Umbenennung (bekanntes kosmetisches Problem, dokumentiert in WP-007).
+- **CONTRACT.md = Redirect-Stub** — Kompatibilitäts-Einstiegspunkt, verweist eindeutig auf `SPEC.md`.
+- **README/AGENTS verweisen auf CONTRACT.md** (Kompatibilitäts-Pfad; kanonisch ist SPEC.md).
+- **Banner gelöst (2026-10-17, WP-021)** — zirkuläres Stub-Problem behoben (siehe „Bekannte Problematik"); Naming seit 2026-10-17 bindend: „Autonomous Agent Manifest Specification".
 
 ## Pending (offen)
 
-- Vollständige Konsolidierung (einheitlicher Dateiname + ein Banner) — künftiges Release.
+- Vollständige Konsolidierung (einheitlicher Dateiname) — Banner-Frage gelöst 2026-10-17; Dateinamen-Konsolidierung künftiges Release.
 - `reference/SPEC.md` Philosophy-Block enthält noch `AGENT.json` / `_spec`-Terminologie aus der 1.x-Ära (Doku-Drift, nicht blocking).
 
 ## Cross-Referenzen

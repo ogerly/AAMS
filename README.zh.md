@@ -19,7 +19,7 @@
   <img src="docs/logo_comb.png" alt="AAMS Logo" width="280">
 </p>
 
-# AAMS — Agent Manifest
+# AAMS — Autonomous Agent Manifest Specification
 
 > **你 AI 项目的隐形秩序。**
 > 不是软件。无需安装。一个文件带来绝对的清晰。
@@ -194,7 +194,7 @@ READ-AGENT.md  ←  项目上下文和代理合约
 - 团队署名: **自 AAMS/2.6.0**（可选 — 谁 + 用什么，被动识别）
 - 白皮书: **12** + INDEX.md → WH-001..WH-012
 - 已关闭工作简报: **70** 份，位于 `WORKING/WORKPAPER/closed/`
-- LTM: **161** 条（审计日志 + ChromaDB）
+- LTM: **162** 条（审计日志 + ChromaDB）
 - 指南: **12** 份，位于 `WORKING/GUIDELINES/`
 - 工作简报生命周期: active → observe → closed
 - 健康评分: **10/10**
@@ -212,7 +212,7 @@ READ-AGENT.md  ←  项目上下文和代理合约
 
 ## 合约参考
 
-- [`reference/CONTRACT.md`](./reference/CONTRACT.md) — 技术参考（Agent Manifest）
+- [`reference/CONTRACT.md`](./reference/CONTRACT.md) — 技术参考（Autonomous Agent Manifest Specification）
 - [`reference/AGENT.json`](./reference/AGENT.json) — 完整注释清单
 - [`reference/AGENT_SCHEMA.json`](./reference/AGENT_SCHEMA.json) — 用于验证的 JSON Schema
 
@@ -225,4 +225,4 @@ MIT — 参见 [LICENSE](LICENSE)
 ---
 
 <p align="center"><strong>你 AI 项目的隐形秩序。</strong></p>
-<p align="center">每个代理。一个文件。 — AAMS/2.6.0 Agent Manifest</p>
+<p align="center">每个代理。一个文件。 — AAMS/2.6.0 · Autonomous Agent Manifest Specification</p>

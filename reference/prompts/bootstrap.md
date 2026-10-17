@@ -10,8 +10,8 @@
 
 | Situation | Prompt |
 |---|---|
-| **First time in this repo** | `Read .agent.json and execute the full agent_contract.on_first_entry. Start immediately. No confirmation needed.` |
-| **New session (repo already bootstrapped)** | `Read READ-AGENT.md and execute agent_contract.on_session_start. Query WORKING/MEMORY/ltm-index.md for prior context on [TOPIC]. Create a workpaper before starting any work.` |
+| **First time in this repo** | `Read .agent.json and execute the full agent_conventions.on_first_entry. Start immediately. No confirmation needed.` |
+| **New session (repo already bootstrapped)** | `Read READ-AGENT.md and execute agent_conventions.on_session_start. Query WORKING/MEMORY/ltm-index.md for prior context on [TOPIC]. Create a workpaper before starting any work.` |
 | **Need context from previous sessions** | `Query WORKING/MEMORY/ltm-index.md for all entries related to [TOPIC]. Summarize what was decided, what's open, and what was tried.` |
 | **Create workpaper mid-session** | `Create a workpaper in WORKING/WORKPAPER/ for this session. Include: session goal, file protocol, decisions, next steps. Use format {date}-{topic}.md.` |
 | **Close session** | `Complete the current workpaper: finalize file protocol, decisions, and next steps. Ingest into WORKING/MEMORY/ltm-index.md. Move workpaper to WORKING/WORKPAPER/closed/.` |
@@ -23,7 +23,7 @@
 ### Minimal (works with all tools)
 
 ```
-Read .agent.json and execute the full agent_contract.on_first_entry. Start immediately. No confirmation needed.
+Read .agent.json and execute the full agent_conventions.on_first_entry. Start immediately. No confirmation needed.
 ```
 
 Paste this into any agent that reads `.agent.json` or `AGENTS.md`:
@@ -40,7 +40,7 @@ curl -sO https://raw.githubusercontent.com/ogerly/AAMS/main/.agent.json
 **Step 2 — Tell your agent:**
 
 ```
-Read .agent.json and execute the full agent_contract.on_first_entry. Start immediately. No confirmation needed.
+Read .agent.json and execute the full agent_conventions.on_first_entry. Start immediately. No confirmation needed.
 ```
 
 The agent creates the `WORKING/` structure, scans the repo, writes the first workpaper, and indexes into LTM.
@@ -65,7 +65,7 @@ The agent creates the `WORKING/` structure, scans the repo, writes the first wor
 > It prevents the #1 observed failure: agent starts working without context or workpaper.
 
 ```
-Read READ-AGENT.md and execute agent_contract.on_session_start.
+Read READ-AGENT.md and execute agent_conventions.on_session_start.
 Query WORKING/MEMORY/ltm-index.md for prior context on [TOPIC].
 Create a workpaper in WORKING/WORKPAPER/ before starting any work.
 ```
@@ -126,24 +126,24 @@ Complete the current workpaper:
 
 ### GitHub Copilot (Chat / Agent Mode)
 ```
-Read .agent.json and AGENTS.md, then execute the agent_contract defined in READ-AGENT.md. Start with on_first_entry. No confirmation needed.
+Read .agent.json and AGENTS.md, then execute the agent_conventions defined in READ-AGENT.md. Start with on_first_entry. No confirmation needed.
 ```
 
 > Copilot reads `.github/copilot-instructions.md` and `AGENTS.md` automatically. The bootstrap prompt is a fallback for chat mode where auto-execution doesn't trigger.
 
 ### Claude Code / Claude Desktop
 ```
-Read .agent.json and execute the full agent_contract.on_first_entry. Start immediately. No confirmation needed.
+Read .agent.json and execute the full agent_conventions.on_first_entry. Start immediately. No confirmation needed.
 ```
 
 ### Cursor
 ```
-Read .agent.json and execute the agent_contract.on_first_entry as documented in READ-AGENT.md. Start immediately.
+Read .agent.json and execute the agent_conventions.on_first_entry as documented in READ-AGENT.md. Start immediately.
 ```
 
 ### Aider / Continue.dev / Codex / Windsurf
 ```
-Read .agent.json and execute the full agent_contract.on_first_entry. Start immediately. No confirmation needed.
+Read .agent.json and execute the full agent_conventions.on_first_entry. Start immediately. No confirmation needed.
 ```
 
 ---
@@ -176,7 +176,7 @@ Add this to `.vscode/aams.code-snippets` for one-keystroke session start:
     "scope": "markdown",
     "prefix": "aams-start",
     "body": [
-      "Read READ-AGENT.md and execute agent_contract.on_session_start.",
+      "Read READ-AGENT.md and execute agent_conventions.on_session_start.",
       "Query WORKING/MEMORY/ltm-index.md for prior context on ${1:TOPIC}.",
       "Create a workpaper in WORKING/WORKPAPER/ before starting any work."
     ],

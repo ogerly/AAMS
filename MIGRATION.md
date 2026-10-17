@@ -49,7 +49,7 @@ Bestehende `./WORKING/`-Repos funktionieren weiterhin. Der curl-Befehl bleibt id
 
 ## Was sich konzeptionell ändert
 
-AAMS ist jetzt ein **Agent Manifest**, keine **Specification**.
+AAMS ist eine **Spezifikation** (Autonomous Agent Manifest Specification) — keine Software, kein Framework, kein Regelwerk.
 
 - Beschreibt Workspace- und Dokumentationskonventionen
 - Schreibt Agenten kein Verhalten vor
@@ -63,6 +63,6 @@ curl -sO https://raw.githubusercontent.com/ogerly/AAMS/main/.agent.json
 
 ---
 
-> **AAMS/2.6.0 — Agent Manifest (not Specification)**
+> **AAMS/2.6.0 — Autonomous Agent Manifest Specification**
 > AAMS describes. It does not prescribe.
 > [Learn more](https://github.com/ogerly/AAMS)

@@ -1,6 +1,6 @@
 # WP-008 — Health-Score 10/10
 
-## AAMS — Agent Manifest
+## AAMS — Autonomous Agent Manifest Specification
 
 > Stabile Architektur-Entscheidung. Nicht für tägliche Arbeit.
 

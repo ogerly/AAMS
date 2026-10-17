@@ -1,6 +1,6 @@
 # WP-006 — README Consistency
 
-## AAMS — Agent Manifest
+## AAMS — Autonomous Agent Manifest Specification
 
 > Stabile Architektur-Entscheidung. Nicht für tägliche Arbeit.
 
@@ -100,16 +100,16 @@ WORKING/
 
 ### Manifest Version
 
-AAMS/2.0 — "Agent Manifest" (nicht "Specification")
+AAMS/2.6.0 — "Autonomous Agent Manifest Specification"
 
 ### Manifest-Prinzip (D9)
 
 AAMS describes, es schreibt kein Verhalten vor.
 
-### Contract Reference
+### Specification Reference
 
-- `reference/CONTRACT.md` — Hauptdoc (Agent Manifest)
-- `reference/SPEC.md` — Stub (redirect auf CONTRACT.md)
+- `reference/SPEC.md` — Hauptdoc (Autonomous Agent Manifest Specification)
+- `reference/CONTRACT.md` — Kompatibilitäts-Stub (verweist auf SPEC.md)
 
 ### Whitepapers
 
