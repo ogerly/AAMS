@@ -74,7 +74,7 @@
 | **B2** | 🟡 | `docs/aams-function-img.png`: „DIARY" doppelt im WORKING-Stack (WORKPAPERS/DIARY/DIARY/MEMORY) | bekannt, kosmetisch akzeptiert — Neurender optional (M5) |
 | **B3** | 🟡 | Philosophie-Kern (P1–P7) ist **nirgends** in der öffentlichen Darstellung systematisch ausgedrückt — README×3 + Website×3 sind feature-/how-to-orientiert; „Warum AAMS?" fehlt als eigene Sektion | offen → M2/M4 |
 | **B4** | 🟢 | Neue öffentliche Fläche: **HuggingFace** (internationales AI-Publikum, EN-first) | offen → **WP-020** |
-| **B5** | 🔴 | `docs/aams-structur.jpg` + `aams-structur_mobil.jpg` trugen beide die **falsche AAMS-Bezeichnung** („Autonomous Agent **Mesh** System", mobile Version bestätigt 2026-10-17) | ✅ **ENTFERNT (diese Session, User-Instruction „die müssen raus"):** `git rm` beider Dateien — keine Live-Referenzen mehr; Inhalt bleibt in Git-History. **Befund (offen):** `docs/aams-das-kochbuch-fuer-dein-repro.jpg` = alter Stand mit **falschem Handle `github.com/DEVmatrose/AAMS`** (unreferenziert) — Löschung empfohlen, User-Entscheidung |
+| **B5** | 🔴 | `docs/aams-structur.jpg` + `aams-structur_mobil.jpg` trugen beide die **falsche AAMS-Bezeichnung** („Autonomous Agent **Mesh** System", mobile Version bestätigt 2026-10-17) | ✅ **ENTFERNT (diese Session, User-Instruction „die müssen raus"):** `git rm` beider Dateien — keine Live-Referenzen mehr; Inhalt bleibt in Git-History. **+ `docs/aams-das-kochbuch-fuer-dein-repro.jpg` ENTFERNT** (falsches Handle `github.com/DEVmatrose/AAMS`, unreferenziert — User: JA, 2026-10-17). **Befund (offen):** `reference/README-DE.md` = DEVmatrose-Era-Rest (alte URL, gebrochener Bild-Pfad, altes Naming „AGENT.json") — unreferenziert, Löschung empfohlen |
 
 ---
 
@@ -99,14 +99,14 @@
 |---|---|
 | fix (B1) | `README.md`, `README.en.md`, `README.zh.md` (Z.123: `aams-structur.jpg` → `aams-function-img.png` + alt-Text), `docs/index.html` (Z.415: dito) |
 | hero (B1/D5) | `README.md`, `README.en.md`, `README.zh.md` (Hero nach Tagline: `docs/aams-erklaertafel.png`, User-Asset 2026-10-17) |
-| **delete (B5)** | `docs/aams-structur.jpg` + `docs/aams-structur_mobil.jpg` (falsche Bezeichnung „Mesh System" — User-Instruction „die müssen raus"; keine Live-Referenzen; Git-History bleibt) |
+| **delete (B5)** | `docs/aams-structur.jpg` + `docs/aams-structur_mobil.jpg` (falsche Bezeichnung „Mesh System" — User-Instruction „die müssen raus"; keine Live-Referenzen; Git-History bleibt) + `docs/aams-das-kochbuch-fuer-dein-repro.jpg` (falsches DEVmatrose-Handle — User: JA) |
 | commit (09-24-Backlog) | 09-24-Session nachgezogen: LICENSE, TEAM.md, WH-007, WH-012, README×3, CHANGELOG, MIGRATION, UPGRADE, SHOWCASE, docs×3, .aams-version, INDEX×2, LTM, DIARY, closed-WPs×5, Logos, README.old.md (deleted), opencode.json (untracked) |
 | create | dieses WP-019 |
 | create | `WORKING/WORKPAPER/WP-2026-10-17-MKT-PUB-huggingface-deploy.md` (WP-020) |
 | commit | `gedanken-zu-AAMS.md` (Rohquelle, wird von WP-019 zitiert → ins Repo) |
 | update (Pflicht) | `WORKING/WORKPAPER/INDEX.md` (WP-019 + WP-020 → offen, 3→5 = **Max-5 erreicht**) |
 | update (Pflicht) | `WORKING/MEMORY/ltm-index.md` (#158–#161), `WORKING/DIARY/2026-10.md` (neu), `READ-AGENT.md` (Current Status: LTM 161, offen 5, Issues-Triage), `README.md`/`README.en.md`/`README.zh.md` (LTM 157→161) |
-| **nicht angefasst** | `reference/*`, `WORKING/TEAM.md`, `observe/*`, übrige `closed/*`, `docs/aams-das-kochbuch-fuer-dein-repro.jpg` (Befund: falsches DEVmatrose-Handle — User-Entscheidung), `aams_landing_page.html`/`neue_README.md`/`neue_WEBSEITE.md` (tracked, verbleiben) |
+| **nicht angefasst** | `reference/*` (Befund: `reference/README-DE.md` = DEVmatrose-Era-Rest, User-Entscheidung), `WORKING/TEAM.md`, `observe/*`, übrige `closed/*`, `aams_landing_page.html`/`neue_README.md`/`neue_WEBSEITE.md` (tracked, verbleiben) |
 
 ---
 
