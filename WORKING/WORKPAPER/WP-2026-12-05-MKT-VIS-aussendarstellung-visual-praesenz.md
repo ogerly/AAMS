@@ -118,6 +118,7 @@ Zwei sich ergänzende Visualisierungen:
 | **M8** | README×3: **GIF** in Struktur-Sektion (vor ASCII-Tree = Text-Fallback; statisches Funktionsbild bleibt) | ✅ (DE/EN/ZH 1:1, Alt-Text je Sprache) | M7 |
 | **M9** | HuggingFace (Option C, User @**ogerl**): Model-Repo + Space | ✅ (2026-12-05) | M6 + WP-020 (D1–D3) |
 | **M10** | Push-Session: Commits + **Issue-Closes** (#55, #53, #52, #51, #50, #49, #46, #41) + HF-Deploy | ✅ (2026-12-05) | M5–M9 |
+| **M11** | **Layout-Unifikation Website×3:** User-Entscheidung „DE-Design auf EN/ZH übertragen" → identisches Layout + identische Sektionen in DE/EN/ZH (nur Text wechselt) + DE-Flow-Display-Bugfix | ✅ (2026-12-05) | User-Feedback (Layout) |
 
 ---
 
@@ -143,6 +144,12 @@ Zwei sich ergänzende Visualisierungen:
 | CREATE (M9, extern) | HF **`ogerl/AAMS`** (Model-Repo): EN-Model-Card-README (GIF via GitHub-Raw-Link — **HF verweigert Binary-Push ohne Xet**), public | ✅ |
 | CREATE (M9, extern) | HF **`spaces/ogerl/AAMS`** (Static Space): DE/EN/ZH-Sites (Bilder via GitHub-Raw-Link), Space-Card-Metadaten, live: `ogerl-aams.static.hf.space` + `huggingface.co/spaces/ogerl/AAMS` | ✅ |
 | PUSH (M10) | GitHub `ogerly/AAMS`: Merge `c35dfce` (LICENSE User-UI, Konflikt→User-Version `Alexander Friedland`) + WP-022-Commits → **`49671f7`, `69875f4`**; **8 Issues geschlossen** (#55, #53, #52, #51, #50, #49, #46, #41) via API + Closing-Comments | ✅ |
+| FIX (M11) | `docs/index.html` — **DE-Flow-Display-Bug:** Knowledge-Chain + Funktionsbild waren Kinder des 12er-Grids ohne `col-span` → auf Desktop 1/12 breit (SVG 39×9px, nur mobil ok); `lg:col-span-12` + fehlendes `</div>` ergänzt; dazu Flow-Sektion neu geordnet (struktur → flow → features) + Erklärtafel + 4-Karten-Schritte zusammengeführt | ✅ |
+| REWRITE (M11) | `docs/index.html` (DE v2, kanonisch): +Problem-Sektion, +Stats-Bar, +Showcase (4 Projekte), +One-File (File-Card, Bridge, Tool-Chips), +Erklärtafel-Bild, +Feldbericht-CTA, +HF-Link (live), Nav 1:1 | ✅ |
+| REWRITE (M11) | `docs/en/index.html` (EN v2): **gleiche Struktur + DE-Design**, 173/173 Text-Paare DE→EN (Übersetzungs-Skript `/tmp/opencode/make-en.js` mit strikter Validierung); 🐛 `doesn't` in JS-Single-Quotes = Syntax-Error gefangen | ✅ |
+| REWRITE (M11) | `docs/zh/index.html` (ZH v2): **gleiche Struktur + DE-Design**, 191/191 Text-Paare DE→ZH (Skript `make-zh.js`), bewährte ZH-Formulierungen aus der alten ZH-Site wiederverwendet; Bild-Pfade `../` korrigiert, Sprachumschalter-Links korrigiert | ✅ |
+| UPDATE (M11, extern) | HF **`spaces/ogerl/AAMS`**: neue Sites×3 deployed, Bilder via GitHub-Raw (200 verifiziert), live auf `ogerl-aams.static.hf.space` (DE/EN/ZH je 200 + neuer Content) | ✅ |
+| PUSH (M11) | GitHub: Commit `861eea8` (Website×3 Unifikation) → `main`; Space-Push ok | ✅ |
 | TEST | `/tmp/opencode/test-aams-de.js` + `test-flow-en-zh.js` + `test-tree-en-zh.js` (jsdom + lokales d3) + **Playwright-Screenshots** (DE-Struktur-Sektion + GIF-Frames) — DE: 12 Knoten/11 Links/Klick-Flow ok; EN+ZH: 12 Knoten + Karte + Flow ok; **0 JS-Fehler**; **Achtung: jsdom prüft nur Struktur — visuelle Verifikation braucht Screenshots** (dort wäre der Achsen-Bug durchgerutscht) | ✅ |
 
 > Offen (M7/M8): `docs/aams-tree.gif` (GIF-Loop aus dem Prototyp, D3) + ggf. `docs/aams-tree.svg` (Fallback) + `docs/aams-tree-data.json` (optional, Daten auslagern) → dann README×3.
@@ -168,6 +175,7 @@ Zwei sich ergänzende Visualisierungen:
 6. ✅ **M9 (2026-12-05):** HuggingFace `ogerl/AAMS` (Model-Repo, EN-Card) + `spaces/ogerl/AAMS` (DE/EN/ZH-Sites live: `ogerl-aams.static.hf.space`).
 7. **User:** Websites (GitHub + HF) + GIF im Browser prüfen → Feedback (Optik/Inhalt). Danach optional: Feinschliff, ggf. Release-Notes für die Außendarstellungs-Änderung.
 8. **Offen im Repo:** Issues #26, #47, #48 (weiter offen, siehe LTM #161) + #56 (Vorschlag AAMS 2.7 team.runtime — neu, nicht in Close-Liste).
+9. ✅ **M11 (2026-12-05, User-Feedback):** User meldete (a) DE-Knowledge-Chain „wird nicht richtig angezeigt" + (b) „DE hat anderes Layout als EN/ZH" → (a) Grid-Bug gefixt, (b) **Layout-Unifikation nach User-Entscheidung „DE-Design auf EN/ZH übertragen"**: alle 3 Sites jetzt 1:1 identisch (11 Sektionen, DE-Design, nur Text je Sprache) — Commit `861eea8`, Space neu deployed. **Verifikation:** alle 3 Sites: 0 JS-Fehler, 12 Tree-Knoten, Flow 846px, Bilder laden, DE-Reste in EN/ZH entfernt (Übersetzungs-Skripte mit strikter Pair-Validierung). **Nächste:** User prüft die 3 uniformen Sites + Space → Feedback.
 
 ---
 
