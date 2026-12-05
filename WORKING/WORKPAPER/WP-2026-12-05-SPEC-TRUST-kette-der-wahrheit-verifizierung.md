@@ -2,7 +2,7 @@
 
 > **BY:** — / opencode / LM Studio: Qwen 3.8 27B (lokal) / local
 > **Status:** offen · **TOPIC:** SPEC · **SUBTOPIC:** TRUST · **Datum:** 2026-12-05
-> **Verwandt:** WH-009 (Guard), WH-012 (Authorship), WP-022 (M13: „Kette der Wahrheit" in social.md), `social.md`
+> **Verwandt:** WH-009 (Guard), WH-012 (Authorship), WP-022 (M13: „Kette der Wahrheit" in social.md), `social.md`, **GitHub [Issue #57](https://github.com/ogerly/AAMS/issues/57)** (Labels: spec, architecture)
 > **Anlass:** User-Frage: „Wie gehen wir mit der Chain of Trust / Kette der Wahrheit um? Gibt es einen Check des Systems durch AAMS? Gibt es irgendetwas, was die Wahrheit prüft? TRUST.md oder READ-AGENT.md?"
 
 ---
@@ -93,6 +93,7 @@
 | Aktion | Datei | Status |
 |---|---|---|
 | CREATE | `WORKING/WORKPAPER/WP-2026-12-05-SPEC-TRUST-kette-der-wahrheit-verifizierung.md` (dieses WP) | ✅ |
+| CREATE (extern) | **GitHub [Issue #57](https://github.com/ogerly/AAMS/issues/57)** — „Chain of Trust (Kette der Wahrheit): Verifikations-Modell (WH-013), Trust-Check-Protokoll, Tools-Fixes (F1–F7)", Labels `spec` + `architecture`, Body = §3–§5 dieses WPs (Zustand, F1–F7, Kernthese, Umsetzung, D-Tabelle, Referenzen) | ✅ |
 | MOVE (D5, Freigabe) | `WP-2026-10-17-MKT-PUB-huggingface-deploy.md` → `WORKING/WORKPAPER/observe/` | ✅ |
 | UPDATE | `WORKING/WORKPAPER/INDEX.md` (WP-020 → observe, WP-023 → offen, Fußnote) | ✅ |
 | UPDATE | `WORKING/MEMORY/ltm-index.md` (#171) | ✅ |
@@ -101,7 +102,7 @@
 
 ## 7. Nächste Schritte
 
-1. **User:** D1–D6 freigeben (v. a. D1 WH-013 + D4 TRUST.md-Veto/Anahme + D5 Freigabe).
+1. **User:** D1–D6 freigeben (v. a. D1 WH-013 + D4 TRUST.md-Veto/Anahme + D5 Freigabe) — **als Kommentar in [Issue #57](https://github.com/ogerly/AAMS/issues/57)** oder direkt hier.
 2. Nach Freigabe: **WH-013** schreiben (Entwurf in WP-024/WH-Session), `aams-doctor.md` + `_selfcheck.py` ausgleichen, READ-AGENT-Schritt 7 definieren.
 3. **F4-Backlog:** INDEX.md D-1…D-11 + 9× L3-Naming triagieren (promote/verwerfen/Tag) → wiki_lint auf 0 WARN-Ziel (oder explizit tolerierte Liste in WH-013).
 4. **Optional:** Trust-Check als `aams-trust`-Alias/Wrapper (ein Befehl, 3 Scripts, ein Report in LOGS) — würde D3 vereinfachen.
