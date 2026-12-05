@@ -116,8 +116,8 @@ Zwei sich ergänzende Visualisierungen:
 | **M6** | Website EN + ZH: gleiche Visualisierung, Labels 1:1 (D5) | ✅ (animierte Knowledge Chain + **voller interaktiver Struktur-Explorer** — User-Entscheidung 2026-12-05: „ja überall mit vollem Baum"; je 12 Knoten, Klick→Detailkarte, EN/ZH-Design; statischer „Core Loop" durch Knowledge Chain ersetzt) | M5 |
 | **M7** | **GIF-Loop** rendern → `docs/aams-flow.gif` (Name geändert: Inhalt = Struktur-Baum + Knowledge Chain, nicht nur Baum) | ✅ (32 Frames @1280×800/2x via Playwright + deterministischer `?t=`-Phase, ffmpeg-Palette → **960×600, 16,7fps, 2s-Loop, 132 KB** « 2-MB-Target) | M4 |
 | **M8** | README×3: **GIF** in Struktur-Sektion (vor ASCII-Tree = Text-Fallback; statisches Funktionsbild bleibt) | ✅ (DE/EN/ZH 1:1, Alt-Text je Sprache) | M7 |
-| **M9** | HuggingFace: EN-README + (Space) mit Visualisierung | ⏳ | M6 + WP-020 (D1–D3) |
-| **M10** | Push-Session (Token `.env`): Commits + **Issue-Closes** (#55, #53, #52, #51, #50, #49, #46, #41) + HF-Deploy | ⏳ | M5–M9 |
+| **M9** | HuggingFace (Option C, User @**ogerl**): Model-Repo + Space | ✅ (2026-12-05) | M6 + WP-020 (D1–D3) |
+| **M10** | Push-Session: Commits + **Issue-Closes** (#55, #53, #52, #51, #50, #49, #46, #41) + HF-Deploy | ✅ (2026-12-05) | M5–M9 |
 
 ---
 
@@ -139,6 +139,10 @@ Zwei sich ergänzende Visualisierungen:
 | FIX (M5–M6) | `docs/index.html` + `docs/en/index.html` + `docs/zh/index.html` — **d3.tree-Achsen-Tausch:** `px = xPad + d.y; py = yPad + d.x` (d3: x=Breite→vertikal, y=Tiefe→horizontal); zuvor vertikal kollidiert | ✅ |
 | CREATE (M7) | `docs/aams-flow.gif` — animiertes AAMS-Visual (Baum + Knowledge Chain, Partikel, Return-Loop), 960×600, 16,7fps, 2s, **132 KB** | ✅ |
 | UPDATE (M8) | `README.md` + `README.en.md` + `README.zh.md` — GIF in Struktur-Sektion (vor ASCII-Tree) | ✅ |
+| UPDATE (M9-Vorbereitung) | `docs/index.html` — Sprachumschalter EN/中 im Nav (1:1 zu EN/ZH) | ✅ |
+| CREATE (M9, extern) | HF **`ogerl/AAMS`** (Model-Repo): EN-Model-Card-README (GIF via GitHub-Raw-Link — **HF verweigert Binary-Push ohne Xet**), public | ✅ |
+| CREATE (M9, extern) | HF **`spaces/ogerl/AAMS`** (Static Space): DE/EN/ZH-Sites (Bilder via GitHub-Raw-Link), Space-Card-Metadaten, live: `ogerl-aams.static.hf.space` + `huggingface.co/spaces/ogerl/AAMS` | ✅ |
+| PUSH (M10) | GitHub `ogerly/AAMS`: Merge `c35dfce` (LICENSE User-UI, Konflikt→User-Version `Alexander Friedland`) + WP-022-Commits → **`49671f7`, `69875f4`**; **8 Issues geschlossen** (#55, #53, #52, #51, #50, #49, #46, #41) via API + Closing-Comments | ✅ |
 | TEST | `/tmp/opencode/test-aams-de.js` + `test-flow-en-zh.js` + `test-tree-en-zh.js` (jsdom + lokales d3) + **Playwright-Screenshots** (DE-Struktur-Sektion + GIF-Frames) — DE: 12 Knoten/11 Links/Klick-Flow ok; EN+ZH: 12 Knoten + Karte + Flow ok; **0 JS-Fehler**; **Achtung: jsdom prüft nur Struktur — visuelle Verifikation braucht Screenshots** (dort wäre der Achsen-Bug durchgerutscht) | ✅ |
 
 > Offen (M7/M8): `docs/aams-tree.gif` (GIF-Loop aus dem Prototyp, D3) + ggf. `docs/aams-tree.svg` (Fallback) + `docs/aams-tree-data.json` (optional, Daten auslagern) → dann README×3.
@@ -149,7 +153,7 @@ Zwei sich ergänzende Visualisierungen:
 
 - **Q1:** D3.js via CDN — passt das zum AAMS-"Zero-Dependency"-Ethos? (Website nutzt bereits Tailwind + Font-Awesome CDN → konsistent. **Empfehlung: ja, CDN ok**.)
 - **Q2:** GIF-Größe im Repo (GitHub-Push) — Target **< 1–2 MB**, sonst SVG/MP4.
-- **Q3:** HuggingFace-Deploy hängt an WP-020 (D1–D3: Option A/B/C, User/Org, Inhalt). **Blocker für M9.**
+- **Q3:** ✅ Gelöst (2026-12-05): Option C umgesetzt (Model-Repo + Space), User = **`ogerl`** (HF-Handle, ≠ GitHub `ogerly`), EN-Card + trilingualer Space. **Achtung HF-Policy: Binary-Push via git wird ohne Xet abgelehnt** → Bilder/GIFs in HF-Repos per GitHub-Raw-Link referenzieren.
 - **Risiko:** "Besser" ist subjektiv → **D1–D6 zuerst finalisieren**, dann bauen (keine Spekulation).
 
 ---
@@ -160,8 +164,10 @@ Zwei sich ergänzende Visualisierungen:
 2. ✅ **Prototyp geliefert:** `docs/aams-tree-prototype.html` (D3.js, Baum + Wissensfluss, AAMS-Look).
 3. ✅ **M5+M6 (2026-12-05):** Alle 3 Websites = **voller interaktiver D3-Baum** (12 Knoten, Klick→Karte) + **animierte Knowledge Chain** (Labels 1:1). Verifiziert: jsdom (Struktur/Klick) + Playwright-Screenshots (Visueller).
 4. ✅ **M7+M8 (2026-12-05):** `docs/aams-flow.gif` (960×600, 2s-Loop, 132 KB) in README×3 (vor ASCII-Tree).
-5. **User:** Websites + GIF im Browser prüfen → Feedback.
-6. **M10** (Push + Issue-Closes #55/#53/#52/#51/#50/#49/#46/#41) + **M9** (HuggingFace, an WP-020: Option C empfohlen, User @ogerly) — **laufend (User „go" 2026-12-05)**.
+5. ✅ **M10 (2026-12-05):** Push (`49671f7` + `69875f4`, inkl. Merge der User-LICENSE) + 8 Issues geschlossen (#55, #53, #52, #51, #50, #49, #46, #41).
+6. ✅ **M9 (2026-12-05):** HuggingFace `ogerl/AAMS` (Model-Repo, EN-Card) + `spaces/ogerl/AAMS` (DE/EN/ZH-Sites live: `ogerl-aams.static.hf.space`).
+7. **User:** Websites (GitHub + HF) + GIF im Browser prüfen → Feedback (Optik/Inhalt). Danach optional: Feinschliff, ggf. Release-Notes für die Außendarstellungs-Änderung.
+8. **Offen im Repo:** Issues #26, #47, #48 (weiter offen, siehe LTM #161) + #56 (Vorschlag AAMS 2.7 team.runtime — neu, nicht in Close-Liste).
 
 ---
 
