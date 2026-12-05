@@ -116,10 +116,11 @@
 
             <!-- Desktop Nav Links -->
             <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
-                <a href="#features" class="text-gray-300 hover:text-emerald-400 transition-colors">Vorteile</a>
+                <a href="#problem" class="text-gray-300 hover:text-emerald-400 transition-colors">Problem</a>
                 <a href="#comparison" class="text-gray-300 hover:text-emerald-400 transition-colors">Vergleich</a>
                 <a href="#structure" class="text-gray-300 hover:text-emerald-400 transition-colors">Ordnerstruktur</a>
-                <a href="#flow" class="text-gray-300 hover:text-emerald-400 transition-colors">Workflow</a>
+                <a href="#flow" class="text-gray-300 hover:text-emerald-400 transition-colors">Wissensfluss</a>
+                <a href="#showcase" class="text-gray-300 hover:text-emerald-400 transition-colors">Showcase</a>
                 <a href="#faq" class="text-gray-300 hover:text-emerald-400 transition-colors">FAQ</a>
                 <span class="text-gray-600">|</span>
                 <a href="en/" class="text-xs font-mono text-gray-400 hover:text-emerald-400 transition-colors" title="English">EN</a>
@@ -145,10 +146,11 @@
 
         <!-- Mobile Navigation Menu -->
         <div id="mobile-menu" class="hidden md:hidden glass-panel border-b border-gray-800 px-4 pt-2 pb-4 space-y-2">
-            <a href="#features" class="block py-2 text-gray-300 hover:text-emerald-400">Vorteile</a>
+            <a href="#problem" class="block py-2 text-gray-300 hover:text-emerald-400">Problem</a>
             <a href="#comparison" class="block py-2 text-gray-300 hover:text-emerald-400">Vergleich</a>
             <a href="#structure" class="block py-2 text-gray-300 hover:text-emerald-400">Ordnerstruktur</a>
-            <a href="#flow" class="block py-2 text-gray-300 hover:text-emerald-400">Workflow</a>
+            <a href="#flow" class="block py-2 text-gray-300 hover:text-emerald-400">Wissensfluss</a>
+            <a href="#showcase" class="block py-2 text-gray-300 hover:text-emerald-400">Showcase</a>
             <a href="#faq" class="block py-2 text-gray-300 hover:text-emerald-400">FAQ</a>
         </div>
     </header>
@@ -228,6 +230,64 @@
                     <span>Repository auf GitHub</span>
                 </a>
             </div>
+
+            <!-- Stats Bar -->
+            <div class="mt-16 grid grid-cols-2 sm:grid-cols-5 gap-px bg-gray-800 rounded-2xl overflow-hidden border border-gray-800 max-w-3xl mx-auto">
+                <div class="bg-obsidian/95 p-4 text-center">
+                    <div class="text-2xl font-extrabold font-mono text-emerald-400">1</div>
+                    <div class="text-[10px] text-gray-500 font-mono uppercase tracking-wider mt-1">Datei</div>
+                </div>
+                <div class="bg-obsidian/95 p-4 text-center">
+                    <div class="text-2xl font-extrabold font-mono text-emerald-400">0</div>
+                    <div class="text-[10px] text-gray-500 font-mono uppercase tracking-wider mt-1">Abhängigkeiten</div>
+                </div>
+                <div class="bg-obsidian/95 p-4 text-center">
+                    <div class="text-2xl font-extrabold font-mono text-emerald-400">8+</div>
+                    <div class="text-[10px] text-gray-500 font-mono uppercase tracking-wider mt-1">Kompatible Tools</div>
+                </div>
+                <div class="bg-obsidian/95 p-4 text-center">
+                    <div class="text-2xl font-extrabold font-mono text-emerald-400">∞</div>
+                    <div class="text-[10px] text-gray-500 font-mono uppercase tracking-wider mt-1">Sessions mit Kontext</div>
+                </div>
+                <div class="bg-obsidian/95 p-4 text-center">
+                    <div class="text-2xl font-extrabold font-mono text-emerald-400">40s</div>
+                    <div class="text-[10px] text-gray-500 font-mono uppercase tracking-wider mt-1">Setup-Zeit</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section (1:1 EN) -->
+    <section id="problem" class="py-16 bg-surface/40 border-y border-gray-800/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-mono text-red-400 uppercase tracking-widest font-semibold">Das Problem</span>
+                <h2 class="text-3xl font-extrabold text-white mt-2 mb-4">Dein Agent vergisst.<br>Und dein Projekt auch.</h2>
+                <p class="text-gray-400">
+                    Tool wechseln — Session 47 ist weg. Teammitglied wechseln — der Kontext geht mit.
+                    <strong class="text-white">Das Problem ist nicht, dass Agenten vergessen. Das Problem ist, dass Projektwissen nicht zum Projekt gehört.</strong>
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+                <div class="glass-panel p-5 rounded-xl border-red-500/20 hover:border-red-500/40 transition-all">
+                    <span class="text-2xl mb-3 block">🔄</span>
+                    <h3 class="text-sm font-bold text-red-400 uppercase tracking-wide mb-2">Tool-Lock-in</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">Die Session-Persistenz liegt in der Cloud des Tools, in deren Format, gebunden an deren Ökosystem. Tool wechseln — bei null anfangen.</p>
+                </div>
+                <div class="glass-panel p-5 rounded-xl border-red-500/20 hover:border-red-500/40 transition-all">
+                    <span class="text-2xl mb-3 block">🌀</span>
+                    <h3 class="text-sm font-bold text-red-400 uppercase tracking-wide mb-2">Kontext-Drift</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">Bei 5 Sessions erinnert man sich an alles. Bei 50 wird von Neuem entschieden, was vor zwei Monaten stand. Bei 100 halluziniert der Agent.</p>
+                </div>
+                <div class="glass-panel p-5 rounded-xl border-red-500/20 hover:border-red-500/40 transition-all">
+                    <span class="text-2xl mb-3 block">👻</span>
+                    <h3 class="text-sm font-bold text-red-400 uppercase tracking-wide mb-2">Stammwissen</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">„Frag Stefan, der weiß es." Das Repo spricht nicht für sich selbst. Kein Audit-Trail. Keine nachvollziehbaren Entscheidungen.</p>
+                </div>
+            </div>
+            <blockquote class="border-l-2 border-emerald-500/60 bg-surface/60 rounded-r-xl p-5 text-gray-300 italic max-w-3xl mx-auto">
+                „Ein Repo ohne Agenten-Struktur ist wie ein Schiff ohne Logbuch. Jeder weiß, was er gestern gemacht hat. Niemand weiß, was davor war."
+            </blockquote>
         </div>
     </section>
 
@@ -357,21 +417,83 @@
                         </div>
                     </div>
                 </div>
-            <!-- Knowledge Flow (M5) -->
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
-                <div class="text-center mb-6">
-                    <span class="text-xs font-mono text-emerald-400 uppercase tracking-widest font-semibold">Knowledge Chain</span>
-                    <h3 class="text-2xl font-extrabold text-white mt-2">Wie Wissen in AAMS fließt</h3>
-                    <p class="text-gray-400 mt-2 max-w-2xl mx-auto text-sm">Jede Session hinterlässt in jeder Schicht einen dauerhaften Abdruck — Wissen geht nicht verloren, es wandert.</p>
-                </div>
+            <!-- Struktur-Schaubild -->
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 text-center lg:col-span-12">
+                <img src="aams-function-img.png" alt="AAMS Funktionsbild — .agent.json im Zentrum, WORKING/ als Ergebnis" class="rounded-2xl border border-gray-800 w-full" loading="lazy">
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Knowledge Chain Flow Section (animierte Chain + Lebenszyklus + Erklärtafel) -->
+    <section id="flow" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-mono text-cyan-400 uppercase tracking-widest font-semibold">Session Lebenszyklus</span>
+                <h2 class="text-3xl font-extrabold text-white mt-2 mb-4">Der AAMS Wissensfluss (Knowledge Chain)</h2>
+                <p class="text-gray-400">Jede KI-Arbeitssession folgt einem klaren, nachvollziehbaren Lebenszyklus. Jede Session hinterlässt in jeder Schicht einen dauerhaften Abdruck — Wissen geht nicht verloren, es wandert.</p>
+            </div>
+
+            <!-- Animierte Knowledge Chain (D3) -->
+            <div class="max-w-4xl mx-auto mb-14">
                 <div class="glass-panel rounded-2xl p-4 sm:p-6 border border-gray-800">
                     <svg id="aams-flow" role="img" aria-label="AAMS Wissensfluss (Knowledge Chain)"></svg>
                 </div>
             </div>
 
-            <!-- Struktur-Schaubild -->
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 text-center">
-                <img src="aams-function-img.png" alt="AAMS Funktionsbild — .agent.json im Zentrum, WORKING/ als Ergebnis" class="rounded-2xl border border-gray-800 w-full" loading="lazy">
+            <!-- Flow Stepper Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
+                <!-- Line background for desktop -->
+                <div class="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-emerald-500/20 via-cyan-500/40 to-purple-500/20 -translate-y-8 z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="glass-panel rounded-2xl p-6 border border-gray-800 relative z-10 flex flex-col items-start hover:border-emerald-500/40 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-mono font-bold mb-4 shadow-sm">
+                        01
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">1. Session Start</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Agent liest <code class="text-emerald-400 font-mono">READ-AGENT.md</code>, prüft alte Workpapers und erstellt ein neues aktives Workpaper unter <code class="text-emerald-400 font-mono">WORKPAPER/</code>.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="glass-panel rounded-2xl p-6 border border-gray-800 relative z-10 flex flex-col items-start hover:border-cyan-500/40 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center font-mono font-bold mb-4 shadow-sm">
+                        02
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">2. Aktives Arbeiten</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Die KI führt ihre Aufgaben im Code aus und protokolliert kontinuierlich geänderte Dateien, Entscheidungen und Logins im Workpaper.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="glass-panel rounded-2xl p-6 border border-gray-800 relative z-10 flex flex-col items-start hover:border-blue-500/40 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-400 flex items-center justify-center font-mono font-bold mb-4 shadow-sm">
+                        03
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">3. Whitepaper Update</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Bei stabilen Architekturentscheidungen versteinert das Wissen im <code class="text-blue-400 font-mono">WHITEPAPER/</code>. Die Architektur-Wahrheit wird aktualisiert.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="glass-panel rounded-2xl p-6 border border-gray-800 relative z-10 flex flex-col items-start hover:border-purple-500/40 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center font-mono font-bold mb-4 shadow-sm">
+                        04
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">4. Memory Ingestion</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Session End: Das Workpaper wandert nach <code class="text-purple-400 font-mono">closed/</code>, und Erkenntnisse fließen in den Langzeit-Index <code class="text-purple-400 font-mono">ltm-index.md</code>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Erklärtafel (1:1 EN) -->
+            <div class="max-w-4xl mx-auto mt-14 text-center">
+                <img src="aams-erklaertafel.png" alt="AAMS Erklärtafel — die komplette Wissensarchitektur auf einen Blick" class="rounded-2xl border border-gray-800 w-full" loading="lazy">
             </div>
         </div>
     </section>
@@ -413,6 +535,84 @@
                     <span class="text-sm font-semibold text-white">Lokale LLMs</span>
                     <span class="text-[10px] text-gray-500 font-mono">LM Studio / Ollama</span>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- One File Section (1:1 EN) -->
+    <section id="onefile" class="py-16 bg-surface/50 border-y border-gray-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="text-xs font-mono text-emerald-400 uppercase tracking-widest font-semibold">Der Kern</span>
+            <h2 class="text-3xl font-extrabold text-white mt-2 mb-4">Eine Datei. Alles dabei.</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-8">
+                <code class="text-emerald-400 font-mono">.agent.json</code> in deinem Repo-Root. Ein Agent, der diese Datei liest, weiß sofort alles, was er braucht.
+            </p>
+
+            <!-- File Card -->
+            <div class="glass-panel rounded-2xl border border-gray-800 overflow-hidden text-left max-w-2xl mx-auto mb-12">
+                <div class="flex items-center justify-between px-5 py-3 border-b border-gray-800 bg-obsidian/70">
+                    <div class="flex items-center space-x-2">
+                        <span>📄</span>
+                        <span class="font-mono text-sm text-gray-200">.agent.json</span>
+                    </div>
+                    <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-2.5 py-0.5">AAMS/2.6.0</span>
+                </div>
+                <div class="p-5 space-y-3">
+                    <div class="flex items-start space-x-3 text-sm">
+                        <span class="text-emerald-400 font-mono shrink-0">→</span>
+                        <span class="text-gray-300"><strong class="text-white">Workspace-Vertrag</strong> — wo Dokumentation hingehört, wie Sessions strukturiert sind</span>
+                    </div>
+                    <div class="flex items-start space-x-3 text-sm">
+                        <span class="text-emerald-400 font-mono shrink-0">→</span>
+                        <span class="text-gray-300"><strong class="text-white">Memory-Routing</strong> — wo das Langzeitgedächtnis lebt, wie es abgefragt wird</span>
+                    </div>
+                    <div class="flex items-start space-x-3 text-sm">
+                        <span class="text-emerald-400 font-mono shrink-0">→</span>
+                        <span class="text-gray-300"><strong class="text-white">Bootstrap-Flow</strong> — was der Agent beim ersten Start tut: <code class="text-emerald-400 font-mono text-xs">on_first_entry</code>, <code class="text-emerald-400 font-mono text-xs">on_session_start</code></span>
+                    </div>
+                    <div class="flex items-start space-x-3 text-sm">
+                        <span class="text-emerald-400 font-mono shrink-0">→</span>
+                        <span class="text-gray-300"><strong class="text-white">Berechtigungsumfang</strong> — was er darf, was er nicht. Kein Akteur. Ein deterministischer Arbeiter.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Multi-Tool Bridge -->
+            <div class="text-center mb-6">
+                <span class="text-xs font-mono text-cyan-400 uppercase tracking-widest font-semibold">Multi-Tool-Brücke</span>
+                <p class="text-gray-400 max-w-2xl mx-auto mt-2 text-sm">
+                    Jedes Tool hat eigene Konventionen. AAMS ersetzt sie alle mit einer Brückendatei.
+                    <strong class="text-white">Keine CLAUDE.md. Keine GEMINI.md. Keine airules.md.</strong>
+                </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left mb-10 max-w-4xl mx-auto">
+                <div class="glass-panel p-4 rounded-xl border border-gray-800">
+                    <span class="text-lg mb-2 block">🌉</span>
+                    <div class="font-mono text-sm font-semibold text-white mb-1">AGENTS.md</div>
+                    <p class="text-xs text-gray-400">Wird von allen gängigen KI-Tools gelesen — Copilot, Cursor, Claude Code, Codex, Windsurf</p>
+                </div>
+                <div class="glass-panel p-4 rounded-xl border border-gray-800">
+                    <span class="text-lg mb-2 block">📖</span>
+                    <div class="font-mono text-sm font-semibold text-white mb-1">READ-AGENT.md</div>
+                    <p class="text-xs text-gray-400">Projekt-Kontext und Agenten-Vertrag — der komplette Projektzustand</p>
+                </div>
+                <div class="glass-panel p-4 rounded-xl border border-gray-800">
+                    <span class="text-lg mb-2 block">⚙️</span>
+                    <div class="font-mono text-sm font-semibold text-white mb-1">.agent.json</div>
+                    <p class="text-xs text-gray-400">Bootstrap-Flow und Workspace-Struktur — maschinenlesbar</p>
+                </div>
+            </div>
+
+            <!-- Tool Chips -->
+            <div class="flex flex-wrap justify-center gap-2">
+                <span class="px-3 py-1.5 rounded-full bg-surface border border-gray-700 text-xs font-mono text-gray-300">Copilot</span>
+                <span class="px-3 py-1.5 rounded-full bg-surface border border-gray-700 text-xs font-mono text-gray-300">Cursor</span>
+                <span class="px-3 py-1.5 rounded-full bg-surface border border-gray-700 text-xs font-mono text-gray-300">Claude Code</span>
+                <span class="px-3 py-1.5 rounded-full bg-surface border border-gray-700 text-xs font-mono text-gray-300">Codex</span>
+                <span class="px-3 py-1.5 rounded-full bg-surface border border-gray-700 text-xs font-mono text-gray-300">Windsurf</span>
+                <span class="px-3 py-1.5 rounded-full bg-surface border border-gray-700 text-xs font-mono text-gray-300">Aider</span>
+                <span class="px-3 py-1.5 rounded-full bg-surface border border-gray-700 text-xs font-mono text-gray-300">Continue.dev</span>
+                <span class="px-3 py-1.5 rounded-full bg-surface border border-gray-700 text-xs font-mono text-gray-300">Firebase Studio</span>
             </div>
         </div>
     </section>
@@ -473,66 +673,49 @@
         </div>
     </section>
 
-    <!-- Knowledge Chain Flow Section -->
-    <section id="flow" class="py-20 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-xs font-mono text-cyan-400 uppercase tracking-widest font-semibold">Session Lebenszyklus</span>
-                <h2 class="text-3xl font-extrabold text-white mt-2 mb-4">Der AAMS Wissensfluss (Knowledge Chain)</h2>
-                <p class="text-gray-400">Jede KI-Arbeitssession folgt einem klaren, nachvollziehbaren Lebenszyklus, ohne dass Wissen verloren geht.</p>
+    <!-- Showcase Section (1:1 EN) -->
+    <section id="showcase" class="py-16 bg-surface/40 border-y border-gray-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-mono text-emerald-400 uppercase tracking-widest font-semibold">AAMS in der Praxis</span>
+                <h2 class="text-3xl font-extrabold text-white mt-2 mb-4">Projekte mit AAMS</h2>
+                <p class="text-gray-400">
+                    Von autonomen Agenten-Frameworks bis Festival-Websites. Projekte, die zeigen, was möglich ist, wenn ein Repo für sich selbst spricht.
+                </p>
             </div>
-
-            <!-- Flow Stepper Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
-                <!-- Line background for desktop -->
-                <div class="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-emerald-500/20 via-cyan-500/40 to-purple-500/20 -translate-y-8 z-0"></div>
-
-                <!-- Step 1 -->
-                <div class="glass-panel rounded-2xl p-6 border border-gray-800 relative z-10 flex flex-col items-start hover:border-emerald-500/40 transition-all">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-mono font-bold mb-4 shadow-sm">
-                        01
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-2">1. Session Start</h3>
-                    <p class="text-xs text-gray-400 leading-relaxed">
-                        Agent liest <code class="text-emerald-400 font-mono">READ-AGENT.md</code>, prüft alte Workpapers und erstellt ein neues aktives Workpaper unter <code class="text-emerald-400 font-mono">WORKPAPER/</code>.
-                    </p>
-                </div>
-
-                <!-- Step 2 -->
-                <div class="glass-panel rounded-2xl p-6 border border-gray-800 relative z-10 flex flex-col items-start hover:border-cyan-500/40 transition-all">
-                    <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center font-mono font-bold mb-4 shadow-sm">
-                        02
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-2">2. Aktives Arbeiten</h3>
-                    <p class="text-xs text-gray-400 leading-relaxed">
-                        Die KI führt ihre Aufgaben im Code aus und protokolliert kontinuierlich geänderte Dateien, Entscheidungen und Logins im Workpaper.
-                    </p>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="glass-panel rounded-2xl p-6 border border-gray-800 relative z-10 flex flex-col items-start hover:border-blue-500/40 transition-all">
-                    <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-400 flex items-center justify-center font-mono font-bold mb-4 shadow-sm">
-                        03
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-2">3. Whitepaper Update</h3>
-                    <p class="text-xs text-gray-400 leading-relaxed">
-                        Bei stabilen Architekturentscheidungen versteinert das Wissen im <code class="text-blue-400 font-mono">WHITEPAPER/</code>. Die Architektur-Wahrheit wird aktualisiert.
-                    </p>
-                </div>
-
-                <!-- Step 4 -->
-                <div class="glass-panel rounded-2xl p-6 border border-gray-800 relative z-10 flex flex-col items-start hover:border-purple-500/40 transition-all">
-                    <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center font-mono font-bold mb-4 shadow-sm">
-                        04
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-2">4. Memory Ingestion</h3>
-                    <p class="text-xs text-gray-400 leading-relaxed">
-                        Session End: Das Workpaper wandert nach <code class="text-purple-400 font-mono">closed/</code>, und Erkenntnisse fließen in den Langzeit-Index <code class="text-purple-400 font-mono">ltm-index.md</code>.
-                    </p>
-                </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                <a href="https://github.com/ogerly/AAMS" target="_blank" rel="noopener noreferrer" class="glass-panel rounded-2xl p-5 border border-gray-800 hover:border-emerald-500/40 transition-all group block">
+                    <h3 class="font-bold text-white mb-1 group-hover:text-emerald-400 transition-colors">AAMS</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed mb-2">Das Manifest selbst — seit Tag 1 Dogfooding. Der Standard, angewandt auf sich selbst.</p>
+                    <p class="text-xs text-gray-500 italic mb-1">„Ein Repo ohne Agenten-Struktur ist wie ein Schiff ohne Logbuch."</p>
+                    <span class="text-[10px] font-mono text-emerald-400">github.com/ogerly/AAMS →</span>
+                </a>
+                <a href="https://github.com/ogerly/MantisClaw" target="_blank" rel="noopener noreferrer" class="glass-panel rounded-2xl p-5 border border-gray-800 hover:border-emerald-500/40 transition-all group block">
+                    <h3 class="font-bold text-white mb-1 group-hover:text-emerald-400 transition-colors">MantisClaw</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed mb-2">Framework für autonome Agenten-Loops mit emergenter Identität — AAMS als strukturierter Körper.</p>
+                    <p class="text-xs text-gray-500 italic mb-1">„AAMS gibt dem Agenten einen Körper. MantisClaw gibt ihm ein Gehirn."</p>
+                    <span class="text-[10px] font-mono text-emerald-400">github.com/ogerly/MantisClaw →</span>
+                </a>
+                <a href="https://github.com/ogerly/Ocelot-Social-aams" target="_blank" rel="noopener noreferrer" class="glass-panel rounded-2xl p-5 border border-gray-800 hover:border-emerald-500/40 transition-all group block">
+                    <h3 class="font-bold text-white mb-1 group-hover:text-emerald-400 transition-colors">Ocelot-Social-aams</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed mb-2">9 Whitepapers, Upgrade-Simulator — Zero-Code-Analyse im AAMS-Agenten-Workflow.</p>
+                    <p class="text-xs text-gray-500 italic mb-1">„Keine Zeile Quellcode geändert. Einfach AAMS laufen lassen."</p>
+                    <span class="text-[10px] font-mono text-emerald-400">github.com/ogerly/Ocelot-Social-aams →</span>
+                </a>
+                <a href="https://github.com/ogerly/druid" target="_blank" rel="noopener noreferrer" class="glass-panel rounded-2xl p-5 border border-gray-800 hover:border-emerald-500/40 transition-all group block">
+                    <h3 class="font-bold text-white mb-1 group-hover:text-emerald-400 transition-colors">druid</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed mb-2">Keltische Explorer-App mit Karten, POIs und GPS-Tracking — AAMS als Entwicklungs-Workflow.</p>
+                    <span class="text-[10px] font-mono text-emerald-400">github.com/ogerly/druid →</span>
+                </a>
+            </div>
+            <div class="text-center">
+                <a href="https://github.com/ogerly/AAMS/blob/main/SHOWCASE.md" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl glass-panel hover:bg-surfaceLight text-gray-200 font-medium text-sm border border-gray-700 transition-all">
+                    <span>→ Showcase ansehen &amp; dein Projekt hinzufügen</span>
+                </a>
             </div>
         </div>
     </section>
+
 
     <!-- FAQ Section -->
     <section id="faq" class="py-20 bg-surface/30 border-t border-gray-800">
@@ -613,8 +796,11 @@
                     <a href="https://github.com/ogerly/AAMS/issues" target="_blank" class="px-5 py-2.5 rounded-xl bg-surfaceLight hover:bg-gray-700 text-gray-100 font-medium text-sm border border-gray-700 transition-colors flex items-center space-x-2">
                         <i class="fa-solid fa-circle-question"></i><span>Issue öffnen</span>
                     </a>
+                    <a href="https://github.com/ogerly/AAMS/issues/new?template=field-report.md&title=%5BField+Report%5D+&labels=field-report" target="_blank" class="px-5 py-2.5 rounded-xl glass-panel hover:bg-surfaceLight text-gray-200 font-medium text-sm border border-gray-700 transition-colors flex items-center space-x-2">
+                        <i class="fa-solid fa-flag"></i><span>⚑ Feldbericht schicken</span>
+                    </a>
                 </div>
-                <p class="text-xs text-gray-500 mt-4">Auch auf HuggingFace — folgt.</p>
+                <p class="text-xs text-gray-500 mt-4">Erfahrungen aus der Praxis machen den Standard besser — was funktioniert, was fehlt, welches Tool, welches Projekt. Auch auf HuggingFace: <a href="https://huggingface.co/ogerl/AAMS" target="_blank" class="text-gray-400 hover:text-emerald-400 underline">huggingface.co/ogerl/AAMS</a></p>
             </div>
         </div>
     </section>
