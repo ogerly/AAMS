@@ -119,6 +119,7 @@ Zwei sich ergänzende Visualisierungen:
 | **M9** | HuggingFace (Option C, User @**ogerl**): Model-Repo + Space | ✅ (2026-12-05) | M6 + WP-020 (D1–D3) |
 | **M10** | Push-Session: Commits + **Issue-Closes** (#55, #53, #52, #51, #50, #49, #46, #41) + HF-Deploy | ✅ (2026-12-05) | M5–M9 |
 | **M11** | **Layout-Unifikation Website×3:** User-Entscheidung „DE-Design auf EN/ZH übertragen" → identisches Layout + identische Sektionen in DE/EN/ZH (nur Text wechselt) + DE-Flow-Display-Bugfix | ✅ (2026-12-05) | User-Feedback (Layout) |
+| **M12** | **Aufräum-Session (User-Feedback):** statische Bilder raus (Logo + animierte Knowledge Chain bleiben), Hero = **ein** Quick-Start-Block (curl + Prompt, User-Text), README×3 aktuell (LTM/Guidelines/HF-live-Links) + Space/Repo deploy | ✅ (2026-12-05) | User-Feedback (Bilder, Copy-Block, README-Check) |
 
 ---
 
@@ -151,6 +152,12 @@ Zwei sich ergänzende Visualisierungen:
 | UPDATE (M11, extern) | HF **`spaces/ogerl/AAMS`**: neue Sites×3 deployed, Bilder via GitHub-Raw (200 verifiziert), live auf `ogerl-aams.static.hf.space` (DE/EN/ZH je 200 + neuer Content) | ✅ |
 | FIX (M11, extern) | **🐛 HF-Static-Host:** keine Directory-Index-Auflösung — `/en/`,`/zh/` → 404 → Fallback-Redirect auf `huggingface.co/en`/`/zh` (HF-Profilseiten! = User-Bug „EN/ZH nicht sauber auf HF"). GitHub Pages (`ogerly.github.io/AAMS/`) macht's automatisch → dort ok. Fix (nur Space-Kopien): 6 Sprach-Links explizit `.../index.html`; Browser-Klick-Loop DE→EN→ZH→DE verifiziert (alle 200, 0 Profil-Hits, 0 JS-Fehler). **Regel: HF-Spaces = explizite index.html-Links.** | ✅ |
 | PUSH (M11) | GitHub: Commit `861eea8` (Website×3 Unifikation) → `main`; Space-Push ok | ✅ |
+| EDIT (M12) | `docs/index.html` + `docs/en/index.html` + `docs/zh/index.html` — **Hero: 2 Blocks → 1 Quick-Start-Block** („ein Block, beides"): Zeile 1 `Bitte hole folgende Datei: curl -sO .../.agent.json, dann` + Zeile 2 `Lies .agent.json und führe agent_conventions.on_first_entry aus. Starte sofort. Lege eine saubere AAMS Struktur an. Prüfe genau das Projekt und lege eine saubere AAMS Struktur an.` (User-Text, EN/ZH übersetzt) — 1 Copy-Button kopiert beides (Toast „Kopiert!/Copied!/已复制" verifiziert) | ✅ |
+| DELETE (M12) | `docs/index.html` + EN + ZH — **statische Bilder raus:** `aams-function-img.png` (Struktur-Sektion) + `aams-erklaertafel.png` (Flow-Sektion) entfernt (User: „keine Bilder mehr, nicht aktuell"; D3-Baum + animierte Knowledge Chain bleiben = „cool"); div-Balance 133/133 in allen 3 ✅ | ✅ |
+| DELETE (M12) | `docs/aams-erklaertafel.png` + `docs/aams-function-img.png` aus dem Repo (git rm — keine aktiven Referenzen mehr; nur `docs/_archive/` verweist noch, historisch ok) | ✅ |
+| EDIT (M12) | `README.md` + `README.en.md` + `README.zh.md` — 2 statische `<img>`-Blöcke entfernt (Logo + `aams-flow.gif` bleiben); **aktualisiert:** LTM 162→**169**, Guidelines 12→**13**, HF-Zeile „folgt/coming soon" → **live-Links** `ogerl/AAMS` + Space | ✅ |
+| UPDATE (M12, extern) | HF **`spaces/ogerl/AAMS`**: neue Sites×3 deployed (0 Bilder, 1 Quick-Start-Block, Sprach-Links explizit `index.html`), verifiziert: 3×200 + QuickStart-Content + 0 img-Tags + 0 Raw-Links | ✅ |
+| PUSH (M12) | GitHub: Commit `24ea910` → `main` (Sites + READMEs + Bild-Deletes); Space-Push ok | ✅ |
 | TEST | `/tmp/opencode/test-aams-de.js` + `test-flow-en-zh.js` + `test-tree-en-zh.js` (jsdom + lokales d3) + **Playwright-Screenshots** (DE-Struktur-Sektion + GIF-Frames) — DE: 12 Knoten/11 Links/Klick-Flow ok; EN+ZH: 12 Knoten + Karte + Flow ok; **0 JS-Fehler**; **Achtung: jsdom prüft nur Struktur — visuelle Verifikation braucht Screenshots** (dort wäre der Achsen-Bug durchgerutscht) | ✅ |
 
 > Offen (M7/M8): `docs/aams-tree.gif` (GIF-Loop aus dem Prototyp, D3) + ggf. `docs/aams-tree.svg` (Fallback) + `docs/aams-tree-data.json` (optional, Daten auslagern) → dann README×3.
@@ -177,6 +184,7 @@ Zwei sich ergänzende Visualisierungen:
 7. **User:** Websites (GitHub + HF) + GIF im Browser prüfen → Feedback (Optik/Inhalt). Danach optional: Feinschliff, ggf. Release-Notes für die Außendarstellungs-Änderung.
 8. **Offen im Repo:** Issues #26, #47, #48 (weiter offen, siehe LTM #161) + #56 (Vorschlag AAMS 2.7 team.runtime — neu, nicht in Close-Liste).
 9. ✅ **M11 (2026-12-05, User-Feedback):** User meldete (a) DE-Knowledge-Chain „wird nicht richtig angezeigt" + (b) „DE hat anderes Layout als EN/ZH" → (a) Grid-Bug gefixt, (b) **Layout-Unifikation nach User-Entscheidung „DE-Design auf EN/ZH übertragen"**: alle 3 Sites jetzt 1:1 identisch (11 Sektionen, DE-Design, nur Text je Sprache) — Commit `861eea8`, Space neu deployed. **Verifikation:** alle 3 Sites: 0 JS-Fehler, 12 Tree-Knoten, Flow 846px, Bilder laden, DE-Reste in EN/ZH entfernt (Übersetzungs-Skripte mit strikter Pair-Validierung). **Nächste:** User prüft die 3 uniformen Sites + Space → Feedback.
+10. ✅ **M12 (2026-12-05, User-Feedback „HF ok jetzt; alles sauber speichern"):** (a) **Bilder raus** (außer AAMS-Logo + animierte Knowledge Chain/GIF, die der User explizit „super" findet): `aams-erklaertafel.png` + `aams-function-img.png` aus Sites×3 + README×3 + Repo entfernt. (b) **Hero = 1 Copy-Block** mit User-Text (curl + „Lies .agent.json … Lege eine saubere AAMS Struktur an. Prüfe genau das Projekt und lege eine saubere AAMS Struktur an."), EN/ZH übersetzt, 1 Button kopiert beides. (c) **README×3 gecheckt:** LTM 169, Guidelines 13, HF-Links live. **Verifikation:** 3 Sites (0 JS-Fehler, 12 Knoten, 846px, 0 Bilder, 1 Copy-Block, Toast-Test ok) + Space 3×200 mit neuem Content. **Status: M1–M12 alle ✅ — WP-022 funktional komplett; User-Finalcheck ausstehend.**
 
 ---
 
