@@ -82,7 +82,7 @@
 - **D6** — P6: Schema `runtime.provider`: `null`/`"unset"` zulassen. → *Vorschlag: ja.*
 - **D7** — P7: `security`-Block Wurzel-`.agent.json` als `_example` markieren + Platzhalter (oder auslagern). → *Vorschlag: ja — Vertrauens-Fix, bestätigt WP-023 F7.*
 - **D8** — P8: 4 Text-Fixes (AGENTS.md→SPEC.md, READ-AGENT-Zeilen 76/81/235/373, local_llm-Text generalisieren) + **copilot-instructions.md im AAMS-Repo anlegen**. → *Vorschlag: ja.*
-- **D9** — **Issue für Daniel anlegen** (1 Issue, 8 Checkpoints + Status) — er hat es angeboten; im Antwort-Entwurf zugesagt. → *Vorschlag: ja (alternativ: Daniel öffnet es selbst).*
+- **D9** ✅ — **Issue für Daniel angelegt: [#68](https://github.com/ogerly/AAMS/issues/68)** „Adoption-Feedback (labs.ooo): 8 Punkte aus Stand b1c5af4 — Status & Fix-Plan", Labels `spec` + `field-report`, 8 Checkpoints mit Fix-Vorschlägen + Top-3 + Eindeutige Einladung „Ergänzt hier gerne, was fehlt" (User-Anweisung: Daniel darf ergänzen, wenn was fehlt). User: Antwort an Daniel bereits gesendet („1. ist erledigt").
 - **D10** — **Max-5-Freigabe:** `WP-019` (Philosophie + Außendarstellung) → `observe/` — ihr Scope (Website×3, README×3, DE-zuerst) wurde in WP-022 M1–M13 vollständig geliefert; WP-019 trägt keine offenen eigenen Aufgaben mehr. Freigibt Platz für WP-024. → *Vorschlag: ja, User-Veto möglich.*
 
 ## 6. File-Protocol
@@ -95,11 +95,12 @@
 | MOVE (D10, Freigabe) | `WP-2026-10-17-PHI-PUB-philosophie-aussendarstellung.md` → `WORKING/WORKPAPER/observe/` | ✅ |
 | UPDATE | `WORKING/WORKPAPER/INDEX.md` (WP-019 → observe, WP-024 → offen, Fußzeile) | ✅ |
 | UPDATE | `WORKING/MEMORY/ltm-index.md` (#173) + `WORKING/DIARY/2026-12.md` ((13)) | ✅ |
+| CREATE (extern, D9 ✅) | **GitHub [Issue #68](https://github.com/ogerly/AAMS/issues/68)** — „Adoption-Feedback (labs.ooo): 8 Punkte aus Stand b1c5af4 — Status & Fix-Plan", Labels `spec` + `field-report`, 8 Checkpoints (je mit Evidenz + Fix) + Top-3 + Daniel-Invite „Ergänzt gerne, was fehlt" | ✅ |
 | (alle Repo-Fixes aus §3 ausstehend — D1–D8 User-Freigabe) | — | ⏸ |
 
 ## 7. Nächste Schritte
 
-1. **User:** D1–D10 freigeben (v. a. D5 Schema-Profile + D7 Beispielwerte + D9 Issue).
+1. **User:** D1–D8 + D10 freigeben (v. a. D5 Schema-Profile + D7 Beispielwerte) — **D9 ✅ erledigt (Issue #68)**, Antwort an Daniel vom User gesendet.
 2. Nach Freigabe (1 Session): §3-Dringlichkeitsliste abarbeiten (🔴1–3 zuerst), `wiki_lint` + `validate_tools` + reparierter `_selfcheck` als Abschluss-Proof (0 ERROR), Antwort an Daniel versenden (Entwurf §4) + Issue-Link.
 3. **Verbindung WP-023:** D7 (Beispielwerte) ist Teil von WH-013/„Kette der Wahrheit" (T3-Beispiel) — bei WH-013 als erledigt vermerken; D5 (Schema) liefert die „Verifizierbarkeit" (T1/T2-Basis) für WH-013.
 4. **Adoption-Tracking:** labs.ooo als erstes externes Adopter-Repo notieren (SHOWCASE-Kandidat nach deren Go).
