@@ -12,12 +12,12 @@
 
 | # | Datei | Datum | TOPIC | Thema | Status | Nächstes |
 |---|---|---|---|---|---|---|
-| WP-012 | [WP-2026-09-22-SPEC-NOTE-hermes-namensabgrenzung-nous-vs-local.md](./WP-2026-09-22-SPEC-NOTE-hermes-namensabgrenzung-nous-vs-local.md) | 2026-09-22 | SPEC | Hermes-Namensabgrenzung: Hermes-Local (Session-Guard) ≠ Hermes-Nous (Runtime) | offen | Review → D1/D3 nach WH-002 promote → Close |
 | WP-015 | [WP-2026-09-22-GOV-GRP-aams-arbeitsgrundstruktur-gruppenprozesse.md](./WP-2026-09-22-GOV-GRP-aams-arbeitsgrundstruktur-gruppenprozesse.md) | 2026-09-22 | GOV | AAMS als Arbeitsgrundstruktur für autonome Gruppenprozesse (Souveränität, keine verlorenen Decisions) | offen | Artefakt-Inhalt einpflegen → §4 befüllen → D1 bestätigen |
 | WP-019 | [WP-2026-10-17-PHI-PUB-philosophie-aussendarstellung.md](./WP-2026-10-17-PHI-PUB-philosophie-aussendarstellung.md) | 2026-10-17 | PHI | AAMS-Philosophie P1–P7 (aus `gedanken-zu-AAMS.md`) + Außendarstellung: Befunde B1–B5 (B1 🔴 Asset-Fix ✅), Maßnahmen M1–M6, **DE zuerst, EN/ZH 1:1** | offen | D1 (Anker) + D2 (Scope) → M2 README-DE → M3/M4 EN/ZH + Website |
 | WP-020 | [WP-2026-10-17-MKT-PUB-huggingface-deploy.md](./WP-2026-10-17-MKT-PUB-huggingface-deploy.md) | 2026-10-17 | MKT | HuggingFace-Deploy: **EN-first**, Info-Quelle wie GitHub Pages (Optionen A Repo / B Space / C beide — empfohlen) | offen | D1 (A/B/C) + D2 (User/Org) + D3 (Inhalt) → EN-README → HF-Publikation (Push-Session) |
 | WP-021 | [WP-2026-10-17-MKT-PUB-naming-positionierung-audit.md](./WP-2026-10-17-MKT-PUB-naming-positionierung-audit.md) | 2026-10-17 | MKT | **Naming- & Positionierungs-Audit (bindend N1–N4):** AAMS = „Autonomous Agent Manifest Specification", immer Spezifikation (nie Framework/Regelwerk), Devmatrose = veraltet; 22 Stellen + 2 funktionale Bugs (bootstrap-Keys) fixiert, 11 D-Items offen | offen | D1–D11 (User) → D-Items umsetzen → D10: Version + WH-001-Promotion → Push + Issue-Closes |
-**Anzahl offen: 5 (Max-5-Grenze **erreicht** — WP-014 → observe/ als Freigabe für WP-021, 2026-10-17.)**
+| WP-022 | [WP-2026-12-05-MKT-VIS-aussendarstellung-visual-praesenz.md](./WP-2026-12-05-MKT-VIS-aussendarstellung-visual-praesenz.md) | 2026-12-05 | MKT | **Außendarstellung / Visual Presence:** AAMS trocken → schön + besser erklärt; **tree.js (D3) Visualisierung** der WORKING/-Struktur + Wissensfluss als Hero (Website×3, README×3 via GIF, HuggingFace); konsolidierender Schirm über WP-019/020 | offen | D1–D6 (User) → M2–M4 Prototyp → M5–M8 Website/README → M9 HF → M10 Push+Issues |
+**Anzahl offen: 5 (Max-5-Grenze **erreicht** — WP-012 → observe/ als Freigabe für WP-022, 2026-12-05.)**
 
 ---
 
@@ -32,6 +32,7 @@
 | WP-008 | [observe/WP-2026-07-08-session-start-issue-check.md](./observe/WP-2026-07-08-session-start-issue-check.md) | 2026-07-08 | ISS | Session-Start & Issue-Check nach v2.3.0 | Max-5-Freigabe 2026-09-22 (WP-016) | Issue-Triage |
 | WP-014 | [observe/WP-2026-09-22-GOV-SYNC-dump-auflösung-status-sync.md](./observe/WP-2026-09-22-GOV-SYNC-dump-auflösung-status-sync.md) | 2026-09-22 | GOV | Total-AAMS-Check + Chat-Dumps → saubere WPs + Status-Sync (Zweck erfüllt) | Max-5-Freigabe 2026-10-17 (WP-021) | Review → Close |
 | WP-013 | [observe/WP-2026-09-22-RES-JEV-open-jev-decision-layer.md](./observe/WP-2026-09-22-RES-JEV-open-jev-decision-layer.md) | 2026-09-22 (v3) | RES | Jev Decision Layer: Rollenmodell, 8 Use-Cases, Confidence-Model, **Kernfrage: Sinn in AAMS-Spec?** (Spec-First, D4) | Spec-Decision (Kernfrage §6.1) + Repo-Verifizierung |
+| WP-012 | [observe/WP-2026-09-22-SPEC-NOTE-hermes-namensabgrenzung-nous-vs-local.md](./observe/WP-2026-09-22-SPEC-NOTE-hermes-namensabgrenzung-nous-vs-local.md) | 2026-09-22 | SPEC | Hermes-Namensabgrenzung: Hermes-Local (Session-Guard) ≠ Hermes-Nous (Runtime) | Review → D1/D3 nach WH-002 promote → Close (via Max-5-Freigabe 2026-12-05 für WP-022) |
 
 ---
 
@@ -77,4 +78,4 @@
 
 ---
 
-> Letztes Update: 2026-10-17 (v2) — **WP-021 (MKT/PUB) → offen** (Naming-/Positionierungs-Audit: N1–N4 bindend, 22 Fixes + 2 Bootstrap-Bugs); **WP-014 → observe/** (Max-5-Freigabe); 5 offen, 7 observe, 70 closed. Vorher (2026-10-17): WP-019 + WP-020 → offen. Vorher (2026-09-24): WP-018/WP-017/WP-016/WP-007 → closed/.
+> Letztes Update: 2026-12-05 — **WP-022 (MKT/VIS) → offen** (Außendarstellung/Visual Presence: tree.js-Visualisierung der WORKING/-Struktur + Wissensfluss, konsolidierender Schirm über WP-019/020); **WP-012 → observe/** (Max-5-Freigabe); 5 offen, 8 observe, 70 closed. Vorher (2026-10-17): WP-021 offen, WP-014 → observe/. Vorher (2026-09-24): WP-018/WP-017/WP-016/WP-007 → closed/.

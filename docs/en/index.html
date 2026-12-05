@@ -244,6 +244,40 @@
 
     .loop-arrow { color: var(--amber); font-size: 18px; padding: 0 4px; opacity: 0.5; }
 
+    /* Knowledge Chain (animated, D3) */
+    .loop-flow-wrap { margin: 40px 0; }
+    #aams-flow { display: block; width: 100%; height: auto; overflow: visible; }
+    .kf-link { fill: none; stroke: rgba(107,122,153,.35); stroke-width: 2; }
+    .kf-label { fill: var(--text); font-size: 13.5px; font-weight: 600; font-family: var(--body); }
+    .kf-sub { fill: var(--muted); font-size: 10.5px; font-family: var(--body); }
+    .kf-particle { filter: drop-shadow(0 0 6px rgba(0,220,200,.8)); }
+
+    /* Structure Explorer (D3 tree + detail card) */
+    .structure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; margin-top: 40px; }
+    .tree-panel { background: var(--bg2); border: 1px solid var(--border2); border-radius: 12px; padding: 20px; }
+    .tree-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border2); font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--muted); }
+    .tree-head-right { color: var(--green); }
+    #aams-tree { display: block; width: 100%; height: auto; overflow: visible; }
+    .vlink { fill: none; stroke: url(#aams-linkgrad); stroke-width: 2; opacity: .85; }
+    .vnode { cursor: pointer; }
+    .vnode .vhalo { transition: opacity .2s ease; opacity: 0; }
+    .vnode:hover .vhalo, .vnode.active .vhalo { opacity: .3; }
+    .vlabel { fill: var(--text); font-size: 13px; font-weight: 600; font-family: var(--mono); }
+    .vsub { fill: var(--muted); font-size: 10.5px; font-family: var(--body); }
+    .vnode.active .vlabel { fill: #fff; }
+    .vnode.active .vsub { fill: var(--text); }
+    .card-panel { background: var(--bg2); border: 1px solid rgba(0,220,200,.25); border-radius: 12px; padding: 28px; min-height: 380px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-badge { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; margin-bottom: 16px; border: 1px solid; width: fit-content; color: var(--cyan); border-color: rgba(0,220,200,.35); background: rgba(0,220,200,.08); }
+    .card-title { font-family: var(--display); font-size: 26px; font-weight: 600; margin-bottom: 12px; color: var(--text); }
+    .card-desc { color: rgba(232,237,245,.72); font-size: 14px; line-height: 1.65; margin-bottom: 20px; }
+    .card-naming-box { background: var(--bg); border: 1px solid var(--border2); border-radius: 10px; padding: 14px; }
+    .card-naming-label { display: block; font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: .06em; margin-bottom: 6px; }
+    .card-naming { display: block; font-family: var(--mono); font-size: 12.5px; color: var(--cyan); word-break: break-all; }
+    .card-footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border2); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; }
+    .card-rule { color: var(--green); display: flex; gap: 6px; align-items: center; }
+    .card-layer { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: .06em; }
+    @media (max-width: 900px) { .structure-grid { grid-template-columns: 1fr; } }
+
     .onefile-bg { background: var(--bg2); }
 
     .file-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; max-width: 640px; margin: 32px 0; }
@@ -327,6 +361,8 @@
       .loop-node { min-width: 80px; font-size: 11px; padding: 10px 12px; }
     }
   </style>
+  <!-- D3.js (Knowledge Chain animation) -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 </head>
 <body>
 
@@ -436,16 +472,8 @@
       packaged as a single file in the repo root.
     </p>
 
-    <div class="loop-viz fade-in">
-      <div class="loop-node">Output</div>
-      <span class="loop-arrow">→</span>
-      <div class="loop-node">Documentation</div>
-      <span class="loop-arrow">→</span>
-      <div class="loop-node">Decision</div>
-      <span class="loop-arrow">→</span>
-      <div class="loop-node">Memory</div>
-      <span class="loop-arrow">→</span>
-      <div class="loop-node">new Context</div>
+    <div class="loop-flow-wrap fade-in">
+      <svg id="aams-flow" role="img" aria-label="AAMS Knowledge Chain — how knowledge flows through AAMS layers"></svg>
     </div>
 
     <div class="fade-in" style="margin: 32px 0; text-align: center;">
@@ -467,6 +495,40 @@
         <span class="pcard-icon">⚖️</span>
         <div class="pcard-title" style="color:var(--cyan)">Decision log</div>
         <p>Every architecture decision is traceable. <code style="font-family:monospace;font-size:12px">git log</code> + <code style="font-family:monospace;font-size:12px">grep WORKING/</code> = full audit trail.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="structure" class="onefile-bg">
+  <div class="section-inner">
+    <div class="section-label fade-in">Project Manifest</div>
+    <h2 class="section-title fade-in">The AAMS Folder Structure</h2>
+    <p class="section-desc fade-in">
+      Click a folder in the workspace <code style="font-family:monospace;font-size:12px">./WORKING/</code> to understand its exact role in the AAMS standard.
+    </p>
+    <div class="structure-grid fade-in">
+      <div class="tree-panel">
+        <div class="tree-panel-head">
+          <span>📂 WORKSPACE ROOT</span>
+          <span class="tree-head-right">AAMS/2.6.0 standard</span>
+        </div>
+        <svg id="aams-tree" role="img" aria-label="Interactive AAMS WORKING structure"></svg>
+      </div>
+      <div class="card-panel" id="folder-card">
+        <div>
+          <div class="card-badge" id="card-badge"><span>MANIFEST LAYER</span></div>
+          <h3 class="card-title" id="card-title">.agent.json</h3>
+          <p class="card-desc" id="card-desc">The central, machine-readable manifest of your repository. It defines paths, safety conventions, bootstrap flows, and protocols.</p>
+          <div class="card-naming-box">
+            <span class="card-naming-label">NAMING CONVENTION</span>
+            <code class="card-naming" id="card-naming">./.agent.json</code>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="card-rule" id="card-rule">🛡️ <span>Single Source of Truth</span></span>
+          <span class="card-layer">AAMS SCHEMA LAYER</span>
+        </div>
       </div>
     </div>
   </div>
@@ -500,6 +562,33 @@
   </div>
 </section>
 
+<section class="problem-bg">
+  <div class="section-inner">
+    <div class="section-label fade-in">Fully traceable</div>
+    <h2 class="section-title fade-in">Even for client work.</h2>
+    <p class="section-desc fade-in">
+      Every decision, every rejection, every session is documented: <strong>who</strong> decided <strong>what</strong>, <strong>when</strong>, with <strong>which tool and model</strong> — and why. What was rejected stays traceable.
+    </p>
+    <div class="problem-cards">
+      <div class="pcard fade-in" style="border-color:rgba(0,220,200,0.15)">
+        <span class="pcard-icon">📝</span>
+        <div class="pcard-title" style="color:var(--cyan)">Provable</div>
+        <p>The entire decision path — explainable and provable without gaps, even for client contracts.</p>
+      </div>
+      <div class="pcard fade-in" style="border-color:rgba(0,220,200,0.15)">
+        <span class="pcard-icon">⏪</span>
+        <div class="pcard-title" style="color:var(--cyan)">After any break</div>
+        <p>Weeks or months later: the agent knows the latest state. No re-explaining, no starting over.</p>
+      </div>
+      <div class="pcard fade-in" style="border-color:rgba(0,220,200,0.15)">
+        <span class="pcard-icon">📁</span>
+        <div class="pcard-title" style="color:var(--cyan)">Any project</div>
+        <p>Doesn't have to be an AI project: any folder can carry the structure — work, clients, family.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="onefile-bg">
   <div class="section-inner">
     <div class="section-label fade-in">The Core</div>
@@ -526,7 +615,7 @@
         </div>
         <div class="know-item">
           <span class="know-arrow">→</span>
-          <span class="know-text"><strong>Bootstrap rules</strong> — what the agent should do on first start, on_session_start, on_first_entry</span>
+          <span class="know-text"><strong>Bootstrap flow</strong> — what the agent should do on first start, on_session_start, on_first_entry</span>
         </div>
         <div class="know-item">
           <span class="know-arrow">→</span>
@@ -560,7 +649,7 @@
         <span class="bridge-icon">⚙️</span>
         <div>
           <div class="bridge-file">.agent.json</div>
-          <div class="bridge-desc">Bootstrap rules and workspace structure — machine-readable</div>
+          <div class="bridge-desc">Bootstrap flow and workspace structure — machine-readable</div>
         </div>
       </div>
     </div>
@@ -645,7 +734,7 @@
       </div>
       <div class="report-item">
         <span class="ri-num">03</span>
-        <span class="ri-text"><strong>What was missing:</strong> Edge cases, missing fields, unclear rules?</span>
+        <span class="ri-text"><strong>What was missing:</strong> Edge cases, missing fields, unclear conventions?</span>
       </div>
       <div class="report-item">
         <span class="ri-num">04</span>
@@ -701,6 +790,7 @@
       <a href="https://github.com/ogerly/AAMS" target="_blank" class="btn-primary">→ GitHub repository</a>
       <a href="https://github.com/ogerly/AAMS/blob/main/reference/prompts/bootstrap.md" target="_blank" class="btn-ghost">Bootstrap prompts →</a>
       <a href="https://github.com/ogerly/AAMS/blob/main/reference/SPEC.md" target="_blank" class="btn-ghost">Full specification →</a>
+      <a href="https://github.com/ogerly" target="_blank" class="btn-ghost">Get in touch →</a>
     </div>
   </div>
 </section>
@@ -749,6 +839,273 @@
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+<!-- AAMS Knowledge Chain (D3) -->
+<script>
+(function () {
+  if (typeof d3 === 'undefined') return; // CDN offline → static fallback bleibt lesbar
+  var svg = d3.select('#aams-flow');
+  if (!svg.node()) return;
+
+  var CYAN = '#00DCC8', AMBER = '#FFB020', DARK = '#060912';
+  var FW = 920, FH = 220, y = 92;
+  svg.attr('viewBox', '0 0 ' + FW + ' ' + FH);
+
+  var stages = [
+    { label: 'Session', sub: 'WORKPAPER — active work' },
+    { label: 'Diary', sub: 'chronological decisions' },
+    { label: 'Memory', sub: 'long-term index' },
+    { label: 'Whitepaper', sub: 'stable truth' },
+    { label: 'Return', sub: 'next session: full state' }
+  ];
+  var n = stages.length, x0 = 90, x1 = FW - 90;
+  var xs = stages.map(function (s, i) { return x0 + (x1 - x0) * i / (n - 1); });
+
+  svg.append('line').attr('class', 'kf-link')
+    .attr('x1', x0).attr('y1', y).attr('x2', x1).attr('y2', y);
+
+  // Return arc (loop)
+  svg.append('path')
+    .attr('d', 'M' + xs[n - 1] + ',' + (y + 52) + ' C' + xs[n - 1] + ',' + (y + 100) + ' ' + xs[0] + ',' + (y + 100) + ' ' + xs[0] + ',' + (y + 52))
+    .attr('fill', 'none').attr('stroke', 'rgba(107,122,153,.4)')
+    .attr('stroke-width', 1.5).attr('stroke-dasharray', '4 5');
+  svg.append('text').attr('class', 'kf-sub').attr('text-anchor', 'middle')
+    .attr('x', FW / 2).attr('y', y + 118)
+    .text('Loop · knowledge doesn’t get lost, it travels');
+
+  for (var i = 0; i < n - 1; i++) {
+    var mx = (xs[i] + xs[i + 1]) / 2;
+    svg.append('path')
+      .attr('d', 'M' + (mx - 6) + ',' + (y - 6) + ' L' + (mx + 4) + ',' + y + ' L' + (mx - 6) + ',' + (y + 6))
+      .attr('fill', 'none').attr('stroke', 'rgba(0,220,200,.6)').attr('stroke-width', 2);
+  }
+
+  stages.forEach(function (s, i) {
+    var g = svg.append('g');
+    var c = i === n - 1 ? AMBER : CYAN;
+    g.append('circle').attr('cx', xs[i]).attr('cy', y).attr('r', 17).attr('fill', 'rgba(0,220,200,.10)');
+    g.append('circle').attr('cx', xs[i]).attr('cy', y).attr('r', 8.5)
+      .attr('fill', c).attr('stroke', DARK).attr('stroke-width', 2);
+    g.append('text').attr('class', 'kf-label').attr('text-anchor', 'middle')
+      .attr('x', xs[i]).attr('y', y - 32).text(s.label);
+    g.append('text').attr('class', 'kf-sub').attr('text-anchor', 'middle')
+      .attr('x', xs[i]).attr('y', y + 36).text(s.sub);
+  });
+
+  // Animated particles
+  var particles = [];
+  for (var seg = 0; seg < n - 1; seg++) {
+    particles.push({ seg: seg, p: 0 });
+    particles.push({ seg: seg, p: 0.5 });
+  }
+  var pSel = svg.append('g').selectAll('circle').data(particles).join('circle')
+    .attr('class', 'kf-particle').attr('r', 3.4).attr('fill', CYAN);
+
+  var last = performance.now();
+  function tick(now) {
+    var dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    particles.forEach(function (pt) { pt.p += dt * 0.25; if (pt.p >= 1) pt.p -= 1; });
+    pSel
+      .attr('cx', function (pt) { return xs[pt.seg] + (xs[pt.seg + 1] - xs[pt.seg]) * pt.p; })
+      .attr('cy', y);
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+
+<!-- AAMS Structure Explorer (D3 tree + detail card) -->
+<script>
+(function () {
+  if (typeof d3 === 'undefined') return; // CDN offline → Seite bleibt funktionsfähig
+
+  var colorOf = {
+    root: '#00DCC8', agents: '#818CF8', working: '#2DDB81',
+    whitepaper: '#60A5FA', workpaper: '#FFB020', observe: '#FFB020',
+    closed: '#F59E0B', diary: '#C084FC', memory: '#2DDB81',
+    tools: '#2DD4BF', logs: '#9CA3AF', team: '#FB7185'
+  };
+
+  var folderData = {
+    root: {
+      badge: 'MANIFEST LAYER',
+      title: '.agent.json',
+      desc: 'The central, machine-readable manifest of your repository. It defines paths, safety conventions, bootstrap flows, and protocols.',
+      naming: './.agent.json',
+      rule: 'Single Source of Truth'
+    },
+    agents: {
+      badge: 'BRIDGE LAYER',
+      title: 'AGENTS.md',
+      desc: 'The universal bridge file. Automatically read by GitHub Copilot, Cursor, Claude Code and Windsurf at startup.',
+      naming: './AGENTS.md',
+      rule: 'Auto-loaded at start'
+    },
+    working: {
+      badge: 'EFFECTIVE ROOT',
+      title: 'WORKING /',
+      desc: 'The isolated workspace for AI agents. All notes and memory entries are created here. Your project’s main code stays clean.',
+      naming: './WORKING/',
+      rule: 'Keeps the root directory clean'
+    },
+    workpaper: {
+      badge: 'SESSION LAYER',
+      title: 'WORKPAPER /',
+      desc: 'Here the agent documents every single work session. At session start a new workpaper is opened; at the end it is closed and moved to WORKPAPER/closed/.',
+      naming: 'WP-{DATE}-{TOPIC}-{SUBTOPIC}-{description}.md',
+      rule: 'Never overwritten'
+    },
+    whitepaper: {
+      badge: 'ARCHITECTURAL TRUTH',
+      title: 'WHITEPAPER /',
+      desc: 'Stable system and architecture documents. Once written, important design decisions are solidified here to prevent hallucinations.',
+      naming: 'WH-{NNN}-{TOPIC}-{description}.md',
+      rule: 'Updated on architectural changes'
+    },
+    diary: {
+      badge: 'TEMPORAL INDEX',
+      title: 'DIARY /',
+      desc: 'The chronological decision book. Stores WHAT was worked on and WHEN, in compact monthly files.',
+      naming: '{YYYY}-{MM}.md',
+      rule: 'Timeline of all file access'
+    },
+    memory: {
+      badge: 'LONG-TERM MEMORY (LTM)',
+      title: 'MEMORY /',
+      desc: 'The long-term memory of the project. Via ltm-index.md, AI agents access previously established context — even weeks later.',
+      naming: 'ltm-index.md (zero-dependency Markdown)',
+      rule: 'Cross-session context store'
+    },
+    tools: {
+      badge: 'HELPER & GUARDS',
+      title: 'TOOLS /',
+      desc: 'Localized agent scripts, hooks, skills, and guard implementations that protect write access.',
+      naming: './WORKING/TOOLS/',
+      rule: 'Safety & guard scripts'
+    },
+    logs: {
+      badge: 'AUDIT & GUIDELINES',
+      title: 'LOGS / & GUIDELINES /',
+      desc: 'LOGS stores execution logs (isolated from commits via .gitignore). GUIDELINES contains the project-wide style guide and coding conventions.',
+      naming: './WORKING/GUIDELINES/',
+      rule: 'Prevents messy code'
+    },
+    observe: {
+      badge: 'SESSION · PAUSED',
+      title: 'WORKPAPER/observe/',
+      desc: 'Paused workpapers — waiting for further work (external input). The observer pattern.',
+      naming: 'observe/WP-...md',
+      rule: 'Waits, never deleted'
+    },
+    closed: {
+      badge: 'ARCHIVE',
+      title: 'WORKPAPER/closed/',
+      desc: 'Finished sessions. Not deleted, but archived — the ground truth for state recovery.',
+      naming: 'closed/WP-...md',
+      rule: 'Archive, never deleted'
+    },
+    team: {
+      badge: 'ROSTER',
+      title: 'TEAM.md',
+      desc: 'Who (human/agent) works here — and with what (tool, model, local/cloud). Detected passively; the same structure even solo.',
+      naming: 'WORKING/TEAM.md',
+      rule: 'Structure-invariant (team/solo)'
+    }
+  };
+
+  var treeData = {
+    key: 'root', name: '.agent.json', sub: 'manifest · single source of truth',
+    children: [
+      { key: 'agents', name: 'AGENTS.md', sub: 'bridge · auto-loads' },
+      { key: 'working', name: 'WORKING/', sub: 'effective root',
+        children: [
+          { key: 'whitepaper', name: 'WHITEPAPER/', sub: 'stable truth' },
+          { key: 'workpaper', name: 'WORKPAPER/', sub: 'active sessions',
+            children: [
+              { key: 'observe', name: 'observe/', sub: 'paused · never deleted' },
+              { key: 'closed', name: 'closed/', sub: 'archive' }
+            ] },
+          { key: 'diary', name: 'DIARY/', sub: 'time log' },
+          { key: 'memory', name: 'MEMORY/', sub: 'long-term memory' },
+          { key: 'tools', name: 'TOOLS/', sub: 'scripts & guards' },
+          { key: 'logs', name: 'LOGS + GUIDELINES', sub: 'audit & conventions' },
+          { key: 'team', name: 'TEAM.md', sub: 'roster · who + what' }
+        ] }
+    ]
+  };
+
+  function selectFolder(key) {
+    var data = folderData[key];
+    if (!data) return;
+    var b = document.getElementById('card-badge');
+    var c = colorOf[key] || '#00DCC8';
+    b.style.color = c;
+    b.style.borderColor = c + '55';
+    b.style.background = c + '14';
+    b.querySelector('span').textContent = data.badge;
+    document.getElementById('card-title').textContent = data.title;
+    document.getElementById('card-desc').textContent = data.desc;
+    document.getElementById('card-naming').textContent = data.naming;
+    document.getElementById('card-rule').querySelector('span').textContent = data.rule;
+    setTreeActive(key);
+  }
+  window.selectFolder = selectFolder;
+
+  var svg = d3.select('#aams-tree');
+  if (!svg.node()) return;
+
+  var treeNodes = null;
+  function setTreeActive(key) {
+    if (treeNodes) treeNodes.classed('active', function (d) { return d.data.key === key; });
+  }
+
+  var W = 820, H = 560, xPad = 70, yPad = 45, labelSpace = 300;
+  svg.attr('viewBox', '0 0 ' + W + ' ' + H);
+
+  var defs = svg.append('defs');
+  var grad = defs.append('linearGradient').attr('id', 'aams-linkgrad')
+    .attr('x1', '0%').attr('y1', '0%').attr('x2', '100%').attr('y2', '0%');
+  grad.append('stop').attr('offset', '0%').attr('stop-color', '#00DCC8');
+  grad.append('stop').attr('offset', '100%').attr('stop-color', '#FFB020');
+
+  var hierarchy = d3.hierarchy(treeData);
+  d3.tree().size([H - 2 * yPad, W - xPad - labelSpace])
+    .separation(function (a, b) { return a.parent === b.parent ? 1 : 1.4; })
+    (hierarchy);
+  // d3.tree: x = Breite (→ vertikal), y = Tiefe (→ horizontal)
+  hierarchy.each(function (d) { d.px = xPad + d.y; d.py = yPad + d.x; });
+
+  svg.append('g').selectAll('path').data(hierarchy.links()).join('path')
+    .attr('class', 'vlink')
+    .attr('d', function (d) {
+      var mx = (d.source.px + d.target.px) / 2;
+      return 'M' + d.source.px + ',' + d.source.py +
+        ' C' + mx + ',' + d.source.py + ' ' + mx + ',' + d.target.py + ' ' +
+        d.target.px + ',' + d.target.py;
+    });
+
+  var node = svg.append('g').selectAll('g').data(hierarchy.descendants()).join('g')
+    .attr('class', 'vnode')
+    .attr('transform', function (d) { return 'translate(' + d.px + ',' + d.py + ')'; })
+    .on('click', function (event, d) { selectFolder(d.data.key); });
+
+  node.append('circle').attr('class', 'vhalo').attr('r', 16)
+    .attr('fill', function (d) { return colorOf[d.data.key]; });
+  node.append('circle')
+    .attr('r', function (d) { return d.data.children ? 7.5 : 5.5; })
+    .attr('fill', function (d) { return d.data.children ? '#060912' : colorOf[d.data.key]; })
+    .attr('stroke', function (d) { return colorOf[d.data.key]; })
+    .attr('stroke-width', 2);
+  node.append('text').attr('class', 'vlabel').attr('x', 16).attr('y', -2)
+    .text(function (d) { return d.data.name; });
+  node.append('text').attr('class', 'vsub').attr('x', 16).attr('y', 13)
+    .text(function (d) { return d.data.sub; });
+
+  treeNodes = node;
+  selectFolder('root'); // Initialzustand
+})();
 </script>
 </body>
 </html>

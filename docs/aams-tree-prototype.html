@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AAMS — Visual Prototype (tree.js / D3)</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --obsidian:#0b0f19; --surface:#111827; --surfaceLight:#1f2937;
+    --emerald:#10b981; --cyan:#06b6d4; --purple:#8b5cf6;
+    --amber:#f59e0b; --blue:#3b82f6; --violet:#a855f7; --teal:#14b8a6;
+    --gray:#6b7280; --rose:#f43f5e;
+    --text:#f3f4f6; --muted:#9aa4b2; --line:rgba(255,255,255,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Inter',sans-serif; color:var(--text);
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(16,185,129,.12), transparent 60%),
+      radial-gradient(1000px 500px at 90% 0%, rgba(6,182,212,.10), transparent 55%),
+      var(--obsidian);
+    min-height:100vh; -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'Fira Code',monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{padding:34px 0 10px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{
+    width:46px;height:46px;border-radius:14px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--emerald),var(--cyan));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 30px -6px rgba(16,185,129,.45);
+  }
+  .logo svg{width:26px;height:26px;color:#04121b}
+  .brand h1{
+    margin:0;font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1;
+    background:linear-gradient(90deg,var(--emerald),var(--cyan),#818cf8);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .brand .ver{font-size:12px;color:var(--muted);margin-left:2px}
+  .tagline{margin:14px 0 0;color:var(--muted);font-size:15px;max-width:640px}
+  .tagline b{color:var(--text);font-weight:600}
+
+  /* Section card */
+  .card{
+    margin:26px 0;border:1px solid var(--line);border-radius:20px;
+    background:rgba(17,24,39,.7);backdrop-filter:blur(12px);
+    padding:26px 26px 22px;position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(16,185,129,.5),transparent);
+  }
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--emerald);font-weight:600}
+  .sec-title{font-size:20px;font-weight:700;margin:6px 0 2px}
+  .sec-sub{color:var(--muted);font-size:13.5px;margin:0 0 18px;max-width:720px}
+  .hint{font-size:12px;color:var(--muted);white-space:nowrap}
+
+  /* SVG sizing */
+  .viz{width:100%;height:auto;display:block;overflow:visible}
+
+  /* Tree node styling */
+  .link{fill:none;stroke:url(#linkgrad);stroke-width:2;opacity:.75}
+  .node circle.core{stroke:rgba(255,255,255,.14);stroke-width:1.5}
+  .node circle.halo{opacity:.0;transition:opacity .2s ease, r .2s ease}
+  .node .label{fill:var(--text);font-size:13px;font-weight:600;font-family:'Fira Code',monospace}
+  .node .sub{fill:var(--muted);font-size:10.5px;font-family:'Inter',sans-serif}
+  .node.collapsed .label{fill:var(--muted)}
+  .node{cursor:pointer}
+  .node:hover .halo,.node.active .halo{opacity:.28}
+  .node .tog{fill:#0b0f19;stroke:currentColor}
+  .node .tplus{font-size:11px;font-weight:800}
+
+  /* Flow */
+  .flow-node circle{stroke:rgba(255,255,255,.15);stroke-width:1.5}
+  .flow-node text{fill:var(--text);font-size:12.5px;font-weight:600}
+  .flow-node .fsub{fill:var(--muted);font-size:10px}
+  .flowlink{fill:none;stroke:rgba(148,163,184,.28);stroke-width:2}
+  .particle{filter:drop-shadow(0 0 6px rgba(16,185,129,.8))}
+  .loop-node text{fill:var(--muted);font-size:10px}
+
+  /* Detail panel */
+  .detail{
+    margin-top:20px;border:1px solid var(--line);border-left:3px solid var(--emerald);
+    border-radius:12px;padding:16px 18px;background:rgba(11,15,25,.6);
+    transition:border-color .25s ease;
+  }
+  .detail .d-badge{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-family:'Fira Code',monospace;padding:4px 10px;border-radius:999px;border:1px solid var(--line);margin-bottom:10px}
+  .detail .d-dot{width:9px;height:9px;border-radius:50%}
+  .detail h3{margin:0 0 6px;font-size:18px;font-weight:700}
+  .detail p{margin:0;color:#c7d0dc;font-size:14px;line-height:1.6}
+  .detail .d-rule{margin-top:12px;font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}
+
+  /* Legend */
+  .legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .legend .lg{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+  .legend .sw{width:12px;height:12px;border-radius:4px}
+
+  footer{padding:26px 0 44px;color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:12px}
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/>
+          <path d="M12 7.4v4M12 11.4 6.2 16.8M12 11.4l5.8 5.4"/>
+        </svg>
+      </div>
+      <div>
+        <h1>AAMS</h1>
+      </div>
+      <span class="ver mono">v2.6.0 · Autonomous Agent Manifest Specification</span>
+    </div>
+    <p class="tagline">Die <b>unsichtbare Ordnung</b> für KI-Projekte — keine Software, keine Installation, eine einzige Datei. Unten: die AAMS-Struktur, die man endlich <b>sehen</b> kann.</p>
+  </header>
+
+  <!-- ============ TREE ============ -->
+  <section class="card">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Projekt-Manifest · Der Körper</div>
+        <div class="sec-title">Die <span class="mono">WORKING/</span>-Struktur — interaktiv</div>
+      </div>
+      <span class="hint mono">Klicken = auf-/zuklappen · Hover = Rolle</span>
+    </div>
+    <p class="sec-sub">Eine Datei (<span class="mono">.agent.json</span>) ist der Anker. Sie entfaltet den gesamten Arbeitsbereich — jede Ebene mit einer eigenen Rolle im Vier-Schichten-Dokumentationsmodell.</p>
+    <svg id="tree-svg" class="viz"></svg>
+
+    <!-- Detail panel -->
+    <div class="detail" id="detail">
+      <span class="d-badge" id="d-badge"><span class="d-dot" id="d-dot"></span><span id="d-layer">SESSION LAYER</span></span>
+      <h3 id="d-title">WORKPAPER/</h3>
+      <p id="d-desc">Hier dokumentiert der Agent jede einzelne Arbeitssession — am Start geöffnet, am Ende geschlossen und nach <span class="mono">WORKPAPER/closed/</span> verschoben.</p>
+      <div class="d-rule"><span>⛨</span><span id="d-rule">Löscherbot: niemals überschreiben · nur anlegen &amp; verschieben.</span></div>
+    </div>
+
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <!-- ============ FLOW ============ -->
+  <section class="card">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Knowledge Chain · Der Fluss</div>
+        <div class="sec-title">Wie Wissen in AAMS fließt</div>
+      </div>
+    </div>
+    <p class="sec-sub">Jede Session durchläuft denselben Kreislauf — und hinterlässt in jeder Schicht einen dauerhaften Abdruck. Wissen geht nicht verloren, es wandert.</p>
+    <svg id="flow-svg" class="viz"></svg>
+  </section>
+
+  <footer>
+    <span class="pill"><span class="dot"></span> Prototype · WP-022 (MKT/VIS) · D3.js</span>
+    <span class="mono">Kein Regelwerk. Ein Manifest. — AAMS/2.6.0</span>
+  </footer>
+
+</div>
+
+<script>
+/* ============================== DATA ============================== */
+const COLORS = {
+  agent:'#06b6d4', agents:'#06b6d4', working:'#10b981',
+  workpaper:'#f59e0b', observe:'#f59e0b', closed:'#f59e0b',
+  whitepaper:'#3b82f6', diary:'#a855f7', memory:'#10b981',
+  tools:'#14b8a6', logs:'#6b7280', team:'#f43f5e'
+};
+const LAYERS = {
+  agent:'ANKER', agents:'BRIDGE', working:'ROOT', workpaper:'SESSION', observe:'SESSION',
+  closed:'ARCHIV', whitepaper:'Wahrheit', diary:'ZEIT', memory:'GEDÄCHTNIS',
+  tools:'Werkzeug', logs:'AUDIT', team:'ROSTER'
+};
+const RULES = {
+  agent:'Eine Datei — der komplette Vertrag. Drop-in, kein Klonen.',
+  agents:'Alle großen KI-Tools lesen sie → gleicher Vertrag, kein Lock-in.',
+  working:'Effektiver Root. Hier entsteht die ganze Ordnung.',
+  workpaper:'Löscherbot: niemals überschreiben — nur anlegen & verschieben.',
+  observe:'Pausiert — wartet auf Weiterarbeit (externes Input).',
+  closed:'Abgeschlossene Sessions. Archiv, nicht gelöscht.',
+  whitepaper:'Stabile System-Truth. Geschrieben einmal, nie verschoben.',
+  diary:'Pointer-only: was wurde wann angefasst. Keine Duplikate.',
+  memory:'Langzeitgedächtnis über alle Sessions. LTM-Ingestion.',
+  tools:'Helper-Skripte, Skills & Guards (tool-spezifisch).',
+  logs:'Audit-Trail & Coding-Standards.',
+  team:'Wer arbeitet hier — auch solo, vom Bootstrap angelegt.'
+};
+const DESC = {
+  agent:'Der Anker. Eine einzige Datei, die jede KI sofort versteht: Wo bin ich, wo liegen meine Notizen, was wurde schon entschieden.',
+  agents:'Die Brücke. <span class="mono">AGENTS.md</span> wird von Copilot, Cursor, Claude Code, Codex, Windsurf, Aider gelesen — von dort erreichen alle denselben Vertrag.',
+  working:'Der Arbeitsbereich. Ein einziger Ordner, der Ordnung schafft und die vier Dokumentations-Schichten trägt.',
+  workpaper:'Die Session-Schicht. Jede Arbeitssession bekommt hier ein Dokument — aktiv, dann <span class="mono">observe/</span>, dann <span class="mono">closed/</span>.',
+  observe:'Pausierte Workpapers. Warten auf externen Input oder Weiterarbeit — der Observer-Pattern.',
+  closed:'Fertige Sessions. Werden nicht gelöscht, sondern archiviert — Ground Truth für State-Recovery.',
+  whitepaper:'Die Wahrheitsschicht. Stabile Architektur-Entscheidungen, die über Sessions hinweg gelten. Nie verschoben, nie gelöscht.',
+  diary:'Die Zeit-Schicht. Chronologischer Pointer-Index: <span class="mono">Datum | WP | WH | Dateien</span>. Antwortet auf „Wann wurde X zuletzt angefasst?"',
+  memory:'Die Gedächtnis-Schicht. Persistenter Kontext über alle Sessions (LTM). Jeder Agent fragt vorher, jeder gibt nachher.',
+  tools:'Das Werkzeug. Projekt-spezifische Skripte, Skills und Guards — lokal, tool-agnostisch nutzbar.',
+  logs:'Audit & Regeln. Der Audit-Trail plus die Coding-Standards, aus denen das Projekt gelernt hat.',
+  team:'Das Roster. Wer (Mensch/Agent) + womit (Tool, Modell, lokal/Cloud) — passiv erkannt, Struktur-invariant.'
+};
+
+const data = {
+  key:'agent', name:'.agent.json',
+  children:[
+    { key:'agents', name:'AGENTS.md' },
+    { key:'working', name:'WORKING/', children:[
+      { key:'workpaper', name:'WORKPAPER/', children:[
+          { key:'observe', name:'observe/' },
+          { key:'closed',  name:'closed/' }
+      ]},
+      { key:'whitepaper', name:'WHITEPAPER/' },
+      { key:'diary',      name:'DIARY/' },
+      { key:'memory',     name:'MEMORY/' },
+      { key:'tools',      name:'TOOLS/' },
+      { key:'logs',       name:'LOGS/ + GUIDELINES/' },
+      { key:'team',       name:'TEAM.md' }
+    ]}
+  ]
+};
+
+/* ============================== TREE ============================== */
+(function buildTree(){
+  const M = {top:30, right:230, bottom:30, left:20};
+  const H = 560;                 // vertical space (tree grows right)
+  const W = 520;                 // horizontal depth
+  const VBW = W + M.left + M.right, VBH = H + M.top + M.bottom;
+
+  const svg = d3.select('#tree-svg').attr('viewBox', `0 0 ${VBW} ${VBH}`);
+
+  // gradient for links
+  const defs = svg.append('defs');
+  const grad = defs.append('linearGradient').attr('id','linkgrad')
+    .attr('x1','0%').attr('y1','0%').attr('x2','100%').attr('y2','0%');
+  grad.append('stop').attr('offset','0%').attr('stop-color','#10b981').attr('stop-opacity',.55);
+  grad.append('stop').attr('offset','100%').attr('stop-color','#06b6d4').attr('stop-opacity',.55);
+
+  const g = svg.append('g').attr('transform',`translate(${M.left},${M.top})`);
+
+  const layout = d3.tree().size([H, W]);
+  const linkGen = d3.linkHorizontal().x(d=>d.x).y(d=>d.y);
+
+  let root = d3.hierarchy(data);
+  root.x0 = H/2; root.y0 = 0;
+  // keep root + first level expanded, collapse deeper for a clean entrance
+  root.children.forEach(c=>{ c._children = c.children; c.children = null; });
+
+  let activeKey = 'workpaper';
+  function setDetail(key){
+    if(!key) return;
+    const col = COLORS[key] || '#10b981';
+    document.getElementById('d-dot').style.background = col;
+    document.getElementById('d-layer').textContent = (LAYERS[key]||'').toUpperCase();
+    document.getElementById('d-layer').style.color = col;
+    document.getElementById('d-title').textContent = (data && '') || '';
+    const find = (n)=> n.key===key ? n : (n.children||n._children||[]).reduce((a,x)=>a||find(x), null);
+    const node = find(data);
+    document.getElementById('d-title').textContent = node ? node.name : key;
+    document.getElementById('d-desc').innerHTML = DESC[key] || '';
+    document.getElementById('d-rule').textContent = RULES[key] || '';
+    document.getElementById('detail').style.borderLeftColor = col;
+  }
+
+  function update(source){
+    const treeData = layout(root);
+    const nodes = treeData.descendants();
+    const links = treeData.links();
+
+    /* --- NODES --- */
+    const node = g.selectAll('g.node').data(nodes, d=>d.data.key);
+
+    const nodeEnter = node.enter().append('g')
+      .attr('class','node')
+      .attr('transform', d=>`translate(${source.y0},${source.x0})`)
+      .attr('data-key', d=>d.data.key)
+      .on('mouseenter', function(){ d3.select(this).select('.halo').attr('r',16); })
+      .on('mouseleave', function(){ d3.select(this).select('.halo').attr('r',10); })
+      .on('click', function(event, d){
+        if(d.children){ d._children=d.children; d.children=null; d3.select(this).classed('collapsed',true); }
+        else if(d._children){ d.children=d._children; d._children=null; d3.select(this).classed('collapsed',false); }
+        setDetail(d.data.key);
+        update(d);
+      });
+
+    nodeEnter.append('circle').attr('class','halo').attr('r',10);
+    nodeEnter.append('circle').attr('class','core').attr('r',7)
+      .attr('fill', d=>COLORS[d.data.key]||'#10b981');
+    nodeEnter.append('text').attr('class','tplus').attr('text-anchor','end').attr('dy','.32em').attr('x',-13)
+      .text(d=> (d.children||d._children) ? '' : '');
+
+    const label = nodeEnter.append('text').attr('class','label').attr('dy','-.1em').attr('dx',14);
+    label.append('tspan').text(d=>d.data.name);
+    const sub = nodeEnter.append('text').attr('class','sub').attr('dy','1.35em').attr('dx',14);
+    sub.append('tspan').text(d=> (LAYERS[d.data.key]||'').toLowerCase());
+
+    const nodeU = nodeEnter.merge(node);
+    nodeU.transition().duration(420).ease(d3.easeCubicOut)
+      .attr('transform', d=>`translate(${d.y},${d.x})`);
+    nodeU.select('.core').attr('fill', d=>COLORS[d.data.key]||'#10b981');
+    nodeU.select('.label tspan').text(d=>d.data.name);
+    nodeU.select('.sub tspan').text(d=> (LAYERS[d.data.key]||'').toLowerCase());
+
+    node.exit().transition().duration(250)
+      .attr('transform', d=>`translate(${source.y},${source.x})`).remove();
+
+    /* --- LINKS --- */
+    const link = g.selectAll('path.link').data(links, d=>d.target.data.key);
+    const linkEnter = link.enter().insert('path','g')
+      .attr('class','link')
+      .attr('d', d=>{ const o={x:source.x0,y:source.y0}; return linkGen({source:o,target:o}); });
+    linkEnter.merge(link).transition().duration(420).ease(d3.easeCubicOut)
+      .attr('d', d=>linkGen(d));
+    link.exit().transition().duration(250)
+      .attr('d', d=>{ const o={x:source.x,y:source.y}; return linkGen({source:o,target:o}); })
+      .remove();
+
+    source.x0 = source.x; source.y0 = source.y;
+  }
+
+  update(root);
+
+  // Legend
+  const lg = [
+    ['.agent.json','agent','Anker'],
+    ['WORKPAPER/','workpaper','Session'],
+    ['WHITEPAPER/','whitepaper','Wahrheit'],
+    ['DIARY/','diary','Zeit'],
+    ['MEMORY/','memory','Gedächtnis'],
+    ['TOOLS/','tools','Werkzeug'],
+    ['TEAM.md','team','Roster']
+  ];
+  const legend = document.getElementById('legend');
+  lg.forEach(([label,key])=>{
+    const el = document.createElement('span'); el.className='lg';
+    el.innerHTML = `<span class="sw" style="background:${COLORS[key]}"></span>${label}`;
+    legend.appendChild(el);
+  });
+
+  window.__setDetail = setDetail;
+})();
+
+/* ============================== FLOW ============================== */
+(function buildFlow(){
+  const W = 1040, H = 210;
+  const svg = d3.select('#flow-svg').attr('viewBox',`0 0 ${W} ${H}`);
+
+  const steps = [
+    {key:'session', label:'Session-Start', sub:'READ-AGENT · LTM-Query', col:'#06b6d4'},
+    {key:'workpaper',label:'Workpaper',    sub:'aktiv → observe → closed', col:'#f59e0b'},
+    {key:'whitepaper',label:'Whitepaper',  sub:'Decision → Wahrheit', col:'#3b82f6'},
+    {key:'diary',    label:'Diary',        sub:'Datum | WP | WH', col:'#a855f7'},
+    {key:'memory',   label:'Memory',       sub:'LTM-Ingestion', col:'#10b981'},
+    {key:'next',     label:'nächste Session', sub:'State-Recovery', col:'#06b6d4'}
+  ];
+
+  const pad = 70, n = steps.length;
+  const gap = (W - pad*2) / (n-1);
+  const y = 78;
+  steps.forEach((s,i)=>{ s.x = pad + i*gap; s.y = y; });
+
+  // defs for arrow + particle glow
+  const defs = svg.append('defs');
+  defs.append('marker').attr('id','arrow').attr('viewBox','0 -5 10 10').attr('refX',8)
+    .attr('refY',0).attr('markerWidth',6).attr('markerHeight',6).attr('orient','auto')
+    .append('path').attr('d','M0,-5L10,0L0,5').attr('fill','rgba(148,163,184,.5)');
+
+  // links (paths)
+  const g = svg.append('g');
+  for(let i=0;i<n-1;i++){
+    const a=steps[i], b=steps[i+1];
+    const d = `M ${a.x+26} ${a.y} L ${b.x-26} ${b.y}`;
+    const path = g.append('path').attr('class','flowlink')
+      .attr('d',d).attr('marker-end','url(#arrow)')
+      .attr('id',`fl-${i}`);
+
+    // animated particle
+    const p = g.append('circle').attr('class','particle').attr('r',4)
+      .attr('fill','#34d399');
+    const am = p.append('animateMotion')
+      .attr('dur','2.6s').attr('repeatCount','indefinite')
+      .attr('begin', `${(i*0.5).toFixed(2)}s`);
+    am.append('mpath').attr('href',`#fl-${i}`);
+  }
+
+  // nodes
+  steps.forEach(s=>{
+    const ng = svg.append('g').attr('class','flow-node').attr('transform',`translate(${s.x},${s.y})`);
+    ng.append('circle').attr('r',22).attr('fill',s.col).attr('fill-opacity',.14);
+    ng.append('circle').attr('r',13).attr('fill',s.col);
+    ng.append('text').attr('text-anchor','middle').attr('dy',40).text(s.label);
+    ng.append('text').attr('class','fsub').attr('text-anchor','middle').attr('dy',55).text(s.sub);
+  });
+
+  // return arc (loop back to next session)
+  const first=steps[0], last=steps[n-1];
+  svg.append('path')
+    .attr('d',`M ${last.x} ${last.y+34} C ${last.x} ${H-6}, ${first.x} ${H-6}, ${first.x} ${first.y+34}`)
+    .attr('fill','none').attr('stroke','rgba(148,163,184,.22)').attr('stroke-dasharray','4 5')
+    .attr('marker-end','url(#arrow)');
+  svg.append('text').attr('x',W/2).attr('y',H-14).attr('text-anchor','middle')
+    .attr('class','loop-node').attr('fill','#9aa4b2').attr('font-size','11')
+    .text('Kontext fließt weiter — Wissen geht nicht verloren, es wandert.');
+})();
+</script>
+</body>
+</html>

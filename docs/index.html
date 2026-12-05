@@ -4,13 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AAMS — Autonomous Agent Manifest Specification · Every Agent. One File.</title>
-    <meta name="description" content="Die unsichtbare Ordnung für deine KI-Projekte. Keine Software. Keine Installation. Eine einzige Datei für permanentes Kontextgedächtnis über alle Sessions & AI-Tools hinweg.">
+    <meta name="description" content="Die unsichtbare Ordnung für deine Projekte. Keine Software. Keine Installation. Eine einzige Datei für permanentes Kontextgedächtnis über alle Sessions & AI-Tools hinweg.">
     <meta name="aams-agent-contract" content="https://raw.githubusercontent.com/ogerly/AAMS/main/.agent.json">
     <meta name="aams-entry-point" content="READ-AGENT.md">
     <meta name="aams-action" content="execute agent_conventions.on_first_entry">
     <meta name="aams-spec" content="AAMS/2.6.0">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- D3.js (interaktive Struktur-Visualisierung) -->
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -78,6 +80,20 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #10b981;
         }
+        /* ===== AAMS D3 Visualisierung (M5) ===== */
+        #aams-tree, #aams-flow { display:block; width:100%; height:auto; overflow:visible; }
+        .vlink { fill:none; stroke:url(#aams-linkgrad); stroke-width:2; opacity:.85; }
+        .vnode { cursor:pointer; }
+        .vnode .vhalo { transition:opacity .2s ease, r .2s ease; opacity:0; }
+        .vnode:hover .vhalo, .vnode.active .vhalo { opacity:.3; }
+        .vnode.active .vlabel { fill:#ffffff; }
+        .vnode.active .vsub { fill:#d1d5db; }
+        .vlabel { fill:#f3f4f6; font-size:13px; font-weight:600; font-family:'Fira Code',monospace; }
+        .vsub { fill:#9aa4b2; font-size:10.5px; font-family:'Inter',sans-serif; }
+        .flowlink { fill:none; stroke:rgba(148,163,184,.28); stroke-width:2; }
+        .fnode-label { fill:#f3f4f6; font-size:12.5px; font-weight:600; font-family:'Inter',sans-serif; }
+        .fnode-sub { fill:#9aa4b2; font-size:10px; font-family:'Inter',sans-serif; }
+        .particle { filter:drop-shadow(0 0 6px rgba(52,211,153,.8)); }
     </style>
 </head>
 <body class="bg-obsidian text-gray-100 antialiased min-h-screen flex flex-col selection:bg-emerald-500 selection:text-black">
@@ -151,7 +167,7 @@
             <p class="font-mono text-sm text-gray-500 tracking-widest mb-4">EVERY AGENT. ONE FILE.</p>
             <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6">
                 Die unsichtbare Ordnung für deine <br class="hidden sm:inline">
-                <span class="bg-gradient-to-r from-emerald-400 via-cyan-400 to-teal-300 bg-clip-text text-transparent">KI-Projekte</span>
+                <span class="bg-gradient-to-r from-emerald-400 via-cyan-400 to-teal-300 bg-clip-text text-transparent">Projekte</span>
             </h1>
 
             <!-- Subtitle -->
@@ -306,80 +322,8 @@
                         <span class="text-emerald-400">AAMS/2.6.0 Standard</span>
                     </div>
 
-                    <!-- Tree Directory Navigation -->
-                    <div class="space-y-1 font-mono text-sm select-none">
-                        <!-- Root Items -->
-                        <div class="flex items-center space-x-2 text-gray-300 p-1.5 rounded hover:bg-surfaceLight cursor-pointer" onclick="selectFolder('root')">
-                            <i class="fa-regular fa-file-code text-cyan-400 w-5 text-center"></i>
-                            <span class="font-bold text-white">.agent.json</span>
-                            <span class="text-xs text-gray-500 font-sans ml-auto">Haupt-Manifest</span>
-                        </div>
-                        <div class="flex items-center space-x-2 text-gray-300 p-1.5 rounded hover:bg-surfaceLight cursor-pointer" onclick="selectFolder('agents')">
-                            <i class="fa-regular fa-file-lines text-cyan-400 w-5 text-center"></i>
-                            <span class="font-bold text-white">AGENTS.md</span>
-                            <span class="text-xs text-gray-500 font-sans ml-auto">Bridge-Datei</span>
-                        </div>
-
-                        <!-- WORKING Parent -->
-                        <div class="pt-2">
-                            <div class="flex items-center space-x-2 text-emerald-400 font-bold p-1.5 rounded bg-emerald-500/10 border border-emerald-500/20 cursor-pointer" onclick="selectFolder('working')">
-                                <i class="fa-solid fa-folder-open text-emerald-400 w-5 text-center"></i>
-                                <span>WORKING/</span>
-                                <span class="text-xs text-emerald-500/80 font-sans ml-auto">Effektiver Root</span>
-                            </div>
-
-                            <!-- Sub-Folders -->
-                            <div class="pl-6 space-y-1 mt-1 border-l-2 border-emerald-500/20 ml-3">
-                                <div id="node-workpaper" class="tree-node flex items-center justify-between p-2 rounded hover:bg-surfaceLight cursor-pointer text-gray-300 transition-colors" onclick="selectFolder('workpaper')">
-                                    <div class="flex items-center space-x-2">
-                                        <i class="fa-solid fa-folder text-amber-400 w-5 text-center"></i>
-                                        <span class="font-semibold text-amber-200">WORKPAPER/</span>
-                                    </div>
-                                    <span class="text-xs text-gray-500 font-sans">Sessions & Tasks</span>
-                                </div>
-
-                                <div id="node-whitepaper" class="tree-node flex items-center justify-between p-2 rounded hover:bg-surfaceLight cursor-pointer text-gray-300 transition-colors" onclick="selectFolder('whitepaper')">
-                                    <div class="flex items-center space-x-2">
-                                        <i class="fa-solid fa-folder text-blue-400 w-5 text-center"></i>
-                                        <span class="font-semibold text-blue-200">WHITEPAPER/</span>
-                                    </div>
-                                    <span class="text-xs text-gray-500 font-sans">System-Truth</span>
-                                </div>
-
-                                <div id="node-diary" class="tree-node flex items-center justify-between p-2 rounded hover:bg-surfaceLight cursor-pointer text-gray-300 transition-colors" onclick="selectFolder('diary')">
-                                    <div class="flex items-center space-x-2">
-                                        <i class="fa-solid fa-folder text-purple-400 w-5 text-center"></i>
-                                        <span class="font-semibold text-purple-200">DIARY/</span>
-                                    </div>
-                                    <span class="text-xs text-gray-500 font-sans">Zeit-Protokoll</span>
-                                </div>
-
-                                <div id="node-memory" class="tree-node flex items-center justify-between p-2 rounded hover:bg-surfaceLight cursor-pointer text-gray-300 transition-colors" onclick="selectFolder('memory')">
-                                    <div class="flex items-center space-x-2">
-                                        <i class="fa-solid fa-folder text-emerald-400 w-5 text-center"></i>
-                                        <span class="font-semibold text-emerald-200">MEMORY/</span>
-                                    </div>
-                                    <span class="text-xs text-gray-500 font-sans">Langzeitgedächtnis</span>
-                                </div>
-
-                                <div id="node-tools" class="tree-node flex items-center justify-between p-2 rounded hover:bg-surfaceLight cursor-pointer text-gray-300 transition-colors" onclick="selectFolder('tools')">
-                                    <div class="flex items-center space-x-2">
-                                        <i class="fa-solid fa-folder text-teal-400 w-5 text-center"></i>
-                                        <span class="font-semibold text-teal-200">TOOLS/</span>
-                                    </div>
-                                    <span class="text-xs text-gray-500 font-sans">Skripte & Guards</span>
-                                </div>
-
-                                <div id="node-logs" class="tree-node flex items-center justify-between p-2 rounded hover:bg-surfaceLight cursor-pointer text-gray-300 transition-colors" onclick="selectFolder('logs')">
-                                    <div class="flex items-center space-x-2">
-                                        <i class="fa-solid fa-folder text-gray-400 w-5 text-center"></i>
-                                        <span class="text-gray-300">LOGS / GUIDELINES</span>
-                                    </div>
-                                    <span class="text-xs text-gray-500 font-sans">Audit & Regeln</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <!-- D3 Interactive Tree (M5) -->
+                    <svg id="aams-tree" role="img" aria-label="Interaktive AAMS WORKING-Struktur"></svg>
                 </div>
 
                 <!-- Explanation Detail Card Column -->
@@ -410,6 +354,18 @@
                         </div>
                     </div>
                 </div>
+            <!-- Knowledge Flow (M5) -->
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+                <div class="text-center mb-6">
+                    <span class="text-xs font-mono text-emerald-400 uppercase tracking-widest font-semibold">Knowledge Chain</span>
+                    <h3 class="text-2xl font-extrabold text-white mt-2">Wie Wissen in AAMS fließt</h3>
+                    <p class="text-gray-400 mt-2 max-w-2xl mx-auto text-sm">Jede Session hinterlässt in jeder Schicht einen dauerhaften Abdruck — Wissen geht nicht verloren, es wandert.</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-4 sm:p-6 border border-gray-800">
+                    <svg id="aams-flow" role="img" aria-label="AAMS Wissensfluss (Knowledge Chain)"></svg>
+                </div>
+            </div>
+
             <!-- Struktur-Schaubild -->
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 text-center">
                 <img src="aams-function-img.png" alt="AAMS Funktionsbild — .agent.json im Zentrum, WORKING/ als Ergebnis" class="rounded-2xl border border-gray-800 w-full" loading="lazy">
@@ -481,6 +437,34 @@
                     <i class="fa-solid fa-equals text-xl text-violet-400 mb-3"></i>
                     <h3 class="text-sm font-bold text-white mb-1">Null Unterschied</h3>
                     <p class="text-xs text-gray-400">Team oder Einzelkämpfer: dieselbe Struktur, ab Tag 1 — inklusive <code class="font-mono">WORKING/TEAM.md</code> (Roster).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Traceability Section (B4) -->
+    <section id="traceability" class="py-16 bg-surface/40 border-y border-gray-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="text-xs font-mono text-emerald-400 uppercase tracking-widest font-semibold">Lückenlos nachvollziehbar</span>
+            <h2 class="text-3xl font-extrabold text-white mt-2 mb-4">Auch für Kunden- &amp; Auftragsarbeit</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-8">
+                Jede Entscheidung, jede Verwerfung, jede Session ist dokumentiert: <strong class="text-white">wer</strong> hat <strong class="text-white">was</strong>, <strong class="text-white">wann</strong>, mit <strong class="text-white">welchem Tool und Modell</strong> entschieden — und warum.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+                <div class="glass-panel p-5 rounded-xl border border-gray-800">
+                    <i class="fa-solid fa-file-signature text-xl text-emerald-400 mb-3"></i>
+                    <h3 class="text-sm font-bold text-white mb-1">Belegbar</h3>
+                    <p class="text-xs text-gray-400">Der komplette Entscheidungsweg — lückenlos erklär- und belegbar, auch bei Kunden-Aufträgen.</p>
+                </div>
+                <div class="glass-panel p-5 rounded-xl border border-gray-800">
+                    <i class="fa-solid fa-clock-rotate-left text-xl text-emerald-400 mb-3"></i>
+                    <h3 class="text-sm font-bold text-white mb-1">Nach jeder Pause</h3>
+                    <p class="text-xs text-gray-400">Wochen oder Monate später: der Agent kennt den letzten Stand. Kein Re-Klären, kein Neu-Starten.</p>
+                </div>
+                <div class="glass-panel p-5 rounded-xl border border-gray-800">
+                    <i class="fa-solid fa-folder-tree text-xl text-emerald-400 mb-3"></i>
+                    <h3 class="text-sm font-bold text-white mb-1">Jedes Projekt</h3>
+                    <p class="text-xs text-gray-400">Muss kein KI-Projekt sein: jeder Ordner kann die Struktur tragen — Arbeit, Kunde, Familie.</p>
                 </div>
             </div>
         </div>
@@ -610,6 +594,28 @@
         </div>
     </section>
 
+    <!-- Contact CTA Section (B5) -->
+    <section id="contact" class="py-20 relative">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="glass-panel rounded-2xl p-8 sm:p-10 border border-emerald-500/30">
+                <i class="fa-solid fa-paper-plane text-2xl text-emerald-400 mb-4"></i>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">👋 Interesse?</h2>
+                <p class="text-gray-300 max-w-xl mx-auto mb-6">
+                    Du möchtest AAMS in einem deiner Projekte einsetzen, hast Fragen oder eine Idee? Melde dich gerne.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a href="https://github.com/ogerly" target="_blank" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-semibold text-sm transition-colors flex items-center space-x-2">
+                        <i class="fa-brands fa-github"></i><span>GitHub @ogerly</span>
+                    </a>
+                    <a href="https://github.com/ogerly/AAMS/issues" target="_blank" class="px-5 py-2.5 rounded-xl bg-surfaceLight hover:bg-gray-700 text-gray-100 font-medium text-sm border border-gray-700 transition-colors flex items-center space-x-2">
+                        <i class="fa-solid fa-circle-question"></i><span>Issue öffnen</span>
+                    </a>
+                </div>
+                <p class="text-xs text-gray-500 mt-4">Auch auf HuggingFace — folgt.</p>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer Section -->
     <footer class="mt-auto border-t border-gray-800/80 bg-obsidian py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -635,7 +641,7 @@
                 badge: 'MANIFEST LAYER',
                 badgeColor: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30',
                 title: '.agent.json',
-                desc: 'Das zentrale, maschinenlesbare Manifest für dein Repository. Es definiert Pfade, Sicherheitsregeln, Bootstrap-Abläufe und Protokolle.',
+                desc: 'Das zentrale, maschinenlesbare Manifest für dein Repository. Es definiert Pfade, Sicherheits-Konventionen, Bootstrap-Abläufe und Protokolle.',
                 naming: './.agent.json',
                 rule: 'Single Source of Truth'
             },
@@ -699,9 +705,33 @@
                 badge: 'AUDIT & GUIDELINES',
                 badgeColor: 'bg-gray-500/10 text-gray-400 border-gray-500/30',
                 title: 'LOGS / & GUIDELINES /',
-                desc: 'LOGS speichert Ausführungsprotokolle (per .gitignore von Commits isoliert). GUIDELINES enthält projektweit geltende Styleguides und Codier-Regeln.',
+                desc: 'LOGS speichert Ausführungsprotokolle (per .gitignore von Commits isoliert). GUIDELINES enthält projektweit geltende Styleguides und Codier-Konventionen.',
                 naming: './WORKING/GUIDELINES/',
                 rule: 'Verhindert unsauberen Code'
+            },
+            observe: {
+                badge: 'SESSION · PAUSE',
+                badgeColor: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
+                title: 'WORKPAPER/observe/',
+                desc: 'Pausierte Workpapers — warten auf Weiterarbeit (externes Input). Der Observer-Pattern.',
+                naming: 'observe/WP-...md',
+                rule: 'Wartet, wird nie gelöscht'
+            },
+            closed: {
+                badge: 'ARCHIV',
+                badgeColor: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
+                title: 'WORKPAPER/closed/',
+                desc: 'Abgeschlossene Sessions. Werden nicht gelöscht, sondern archiviert — Ground Truth für State-Recovery.',
+                naming: 'closed/WP-...md',
+                rule: 'Archiv, nie gelöscht'
+            },
+            team: {
+                badge: 'ROSTER',
+                badgeColor: 'bg-rose-500/10 text-rose-400 border-rose-500/30',
+                title: 'TEAM.md',
+                desc: 'Wer (Mensch/Agent) arbeitet hier — und womit (Tool, Modell, lokal/Cloud). Passiv erkannt, auch solo dieselbe Struktur.',
+                naming: 'WORKING/TEAM.md',
+                rule: 'Struktur-invariant (Team/Solo)'
             }
         };
 
@@ -779,6 +809,175 @@
             const menu = document.getElementById('mobile-menu');
             menu.classList.toggle('hidden');
         });
+    </script>
+
+    <!-- AAMS D3 Visualisierung (M5): Struktur-Baum + Knowledge Chain -->
+    <script>
+    (function () {
+        if (typeof d3 === 'undefined') return; // CDN nicht erreichbar → Seite bleibt funktionsfähig
+
+        var colorOf = {
+            root: '#22d3ee', agents: '#818cf8', working: '#34d399',
+            whitepaper: '#60a5fa', workpaper: '#fbbf24', observe: '#fbbf24',
+            closed: '#f59e0b', diary: '#c084fc', memory: '#34d399',
+            tools: '#2dd4bf', logs: '#9ca3af', team: '#fb7185'
+        };
+
+        /* ================= STRUKTUR-BAUM ================= */
+        var treeData = {
+            key: 'root', name: '.agent.json', sub: 'Manifest · Single Source of Truth',
+            children: [
+                { key: 'agents', name: 'AGENTS.md', sub: 'Brücke · auto-lädt' },
+                { key: 'working', name: 'WORKING/', sub: 'Effektiver Root',
+                    children: [
+                        { key: 'whitepaper', name: 'WHITEPAPER/', sub: 'stabile Wahrheit' },
+                        { key: 'workpaper', name: 'WORKPAPER/', sub: 'aktive Sessions',
+                            children: [
+                                { key: 'observe', name: 'observe/', sub: 'Pause · nie gelöscht' },
+                                { key: 'closed', name: 'closed/', sub: 'Archiv' }
+                            ] },
+                        { key: 'diary', name: 'DIARY/', sub: 'Zeitprotokoll' },
+                        { key: 'memory', name: 'MEMORY/', sub: 'Langzeitgedächtnis' },
+                        { key: 'tools', name: 'TOOLS/', sub: 'Skripte & Guards' },
+                        { key: 'logs', name: 'LOGS + GUIDELINES', sub: 'Audit & Konventionen' },
+                        { key: 'team', name: 'TEAM.md', sub: 'Roster · Wer + Womit' }
+                    ] }
+            ]
+        };
+
+        var treeNodes = null;
+        function setTreeActive(key) {
+            if (treeNodes) treeNodes.classed('active', function (d) { return d.data.key === key; });
+        }
+
+        var treeSvg = d3.select('#aams-tree');
+        if (treeSvg.node() && typeof selectFolder === 'function') {
+            var W = 820, H = 560, xPad = 70, yPad = 45, labelSpace = 300;
+            treeSvg.attr('viewBox', '0 0 ' + W + ' ' + H);
+
+            var defs = treeSvg.append('defs');
+            var grad = defs.append('linearGradient').attr('id', 'aams-linkgrad')
+                .attr('x1', '0%').attr('y1', '0%').attr('x2', '100%').attr('y2', '0%');
+            grad.append('stop').attr('offset', '0%').attr('stop-color', '#34d399');
+            grad.append('stop').attr('offset', '100%').attr('stop-color', '#22d3ee');
+
+            var hierarchy = d3.hierarchy(treeData);
+            d3.tree().size([H - 2 * yPad, W - xPad - labelSpace])
+                .separation(function (a, b) { return a.parent === b.parent ? 1 : 1.4; })
+                (hierarchy);
+            // d3.tree: x = Breite (→ vertikal), y = Tiefe (→ horizontal)
+            hierarchy.each(function (d) { d.px = xPad + d.y; d.py = yPad + d.x; });
+
+            treeSvg.append('g').selectAll('path').data(hierarchy.links()).join('path')
+                .attr('class', 'vlink')
+                .attr('d', function (d) {
+                    var mx = (d.source.px + d.target.px) / 2;
+                    return 'M' + d.source.px + ',' + d.source.py +
+                        ' C' + mx + ',' + d.source.py + ' ' + mx + ',' + d.target.py + ' ' +
+                        d.target.px + ',' + d.target.py;
+                });
+
+            var node = treeSvg.append('g').selectAll('g').data(hierarchy.descendants()).join('g')
+                .attr('class', 'vnode')
+                .attr('transform', function (d) { return 'translate(' + d.px + ',' + d.py + ')'; })
+                .on('click', function (event, d) { selectFolder(d.data.key); setTreeActive(d.data.key); });
+
+            node.append('circle').attr('class', 'vhalo').attr('r', 16)
+                .attr('fill', function (d) { return colorOf[d.data.key]; });
+            node.append('circle')
+                .attr('r', function (d) { return d.data.children ? 7.5 : 5.5; })
+                .attr('fill', function (d) { return d.data.children ? '#0b1220' : colorOf[d.data.key]; })
+                .attr('stroke', function (d) { return colorOf[d.data.key]; })
+                .attr('stroke-width', 2);
+            node.append('text').attr('class', 'vlabel').attr('x', 16).attr('y', -2)
+                .text(function (d) { return d.data.name; });
+            node.append('text').attr('class', 'vsub').attr('x', 16).attr('y', 13)
+                .text(function (d) { return d.data.sub; });
+
+            treeNodes = node;
+
+            // selectFolder zentral erweitern: Detail-Karte + D3-Highlight
+            var originalSelect = selectFolder;
+            window.selectFolder = function (key) {
+                originalSelect(key);
+                setTreeActive(key);
+            };
+
+            // Initialzustand
+            window.selectFolder('root');
+        }
+
+        /* ================= KNOWLEDGE CHAIN ================= */
+        var flowSvg = d3.select('#aams-flow');
+        if (flowSvg.node()) {
+            var FW = 920, FH = 220, y = 92;
+            flowSvg.attr('viewBox', '0 0 ' + FW + ' ' + FH);
+
+            var stages = [
+                { label: 'Session', sub: 'WORKPAPER — aktive Arbeit' },
+                { label: 'Diary', sub: 'chronologische Entscheidungen' },
+                { label: 'Memory', sub: 'Langzeit-Index' },
+                { label: 'Whitepaper', sub: 'stabile Wahrheit' },
+                { label: 'Rückkehr', sub: 'nächste Session: voller Stand' }
+            ];
+            var n = stages.length, x0 = 90, x1 = FW - 90;
+            var xs = stages.map(function (s, i) { return x0 + (x1 - x0) * i / (n - 1); });
+
+            flowSvg.append('line').attr('class', 'flowlink')
+                .attr('x1', x0).attr('y1', y).attr('x2', x1).attr('y2', y);
+
+            // Rückkehr-Bogen (Loop) — unter den Stufen-Labels
+            flowSvg.append('path')
+                .attr('d', 'M' + xs[n - 1] + ',' + (y + 52) + ' C' + xs[n - 1] + ',' + (y + 100) + ' ' + xs[0] + ',' + (y + 100) + ' ' + xs[0] + ',' + (y + 52))
+                .attr('fill', 'none').attr('stroke', 'rgba(148,163,184,.35)')
+                .attr('stroke-width', 1.5).attr('stroke-dasharray', '4 5');
+            flowSvg.append('text').attr('class', 'fnode-sub').attr('text-anchor', 'middle')
+                .attr('x', FW / 2).attr('y', y + 118)
+                .text('Loop · Wissen geht nicht verloren, es wandert');
+
+            // Pfeile zwischen Stufen
+            for (var i = 0; i < n - 1; i++) {
+                var mx = (xs[i] + xs[i + 1]) / 2;
+                flowSvg.append('path')
+                    .attr('d', 'M' + (mx - 6) + ',' + (y - 6) + ' L' + (mx + 4) + ',' + y + ' L' + (mx - 6) + ',' + (y + 6))
+                    .attr('fill', 'none').attr('stroke', 'rgba(52,211,153,.65)').attr('stroke-width', 2);
+            }
+
+            // Stufen
+            stages.forEach(function (s, i) {
+                var g = flowSvg.append('g');
+                g.append('circle').attr('cx', xs[i]).attr('cy', y).attr('r', 17).attr('fill', 'rgba(52,211,153,.10)');
+                g.append('circle').attr('cx', xs[i]).attr('cy', y).attr('r', 8.5)
+                    .attr('fill', i === n - 1 ? '#22d3ee' : '#34d399')
+                    .attr('stroke', '#0b1220').attr('stroke-width', 2);
+                g.append('text').attr('class', 'fnode-label').attr('text-anchor', 'middle')
+                    .attr('x', xs[i]).attr('y', y - 32).text(s.label);
+                g.append('text').attr('class', 'fnode-sub').attr('text-anchor', 'middle')
+                    .attr('x', xs[i]).attr('y', y + 36).text(s.sub);
+            });
+
+            // Partikel (animierter Wissensfluss)
+            var particles = [];
+            for (var seg = 0; seg < n - 1; seg++) {
+                particles.push({ seg: seg, p: 0 });
+                particles.push({ seg: seg, p: 0.5 });
+            }
+            var pSel = flowSvg.append('g').selectAll('circle').data(particles).join('circle')
+                .attr('class', 'particle').attr('r', 3.4).attr('fill', '#34d399');
+
+            var last = performance.now();
+            function tick(now) {
+                var dt = Math.min((now - last) / 1000, 0.05);
+                last = now;
+                particles.forEach(function (pt) { pt.p += dt * 0.25; if (pt.p >= 1) pt.p -= 1; });
+                pSel
+                    .attr('cx', function (pt) { return xs[pt.seg] + (xs[pt.seg + 1] - xs[pt.seg]) * pt.p; })
+                    .attr('cy', y);
+                requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        }
+    })();
     </script>
 </body>
 </html>

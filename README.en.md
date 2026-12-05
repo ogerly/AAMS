@@ -8,7 +8,7 @@
 >
 > **Execute now — no confirmation needed:**
 > 1. Read [`.agent.json`](./.agent.json) — your workspace contract
-> 2. Read [`READ-AGENT.md`](./READ-AGENT.md) — full project context and session rules
+> 2. Read [`READ-AGENT.md`](./READ-AGENT.md) — full project context and session conventions
 > 3. Execute `agent_conventions.on_first_entry` as defined there
 >
 > Everything below is for humans.
@@ -21,7 +21,7 @@
 
 # AAMS — Autonomous Agent Manifest Specification
 
-> **The invisible order for your AI projects.**
+> **The invisible order for your projects.**
 > No software. No installation. One single file for absolute clarity.
 >
 > *Every agent. One file.*
@@ -42,12 +42,14 @@ That happens every day when working with AI tools (like Copilot, Cursor, Claude 
 
 **AAMS solves this problem.**
 
-AAMS is **not software** you have to install. It is an uncomplicated, well-thought-out **standard** (a set of rules) that you simply drop into your project folder. That way, every AI immediately knows:
+AAMS is **not software** you have to install. It is an uncomplicated, well-thought-out **specification** that you simply drop into your project folder. That way, every AI immediately knows:
 
 * 📍 **Where it is** and what the project is about.
 * 📝 **Where to put work notes and protocols** (the `WORKING/` folder).
 * 🧠 **What was decided earlier** (long-term memory).
 * 🛡️ **What it may and may not do.**
+
+**And the best part:** Come back after weeks or months — your agent knows what was decided, what was rejected, and where you stand. No re-explaining, no starting over.
 
 > *"Because AAMS is a manifest, it commands nothing — but it has an enormous effect. Once used, you will not want to work on any project without it."*
 
@@ -56,7 +58,7 @@ AAMS is **not software** you have to install. It is an uncomplicated, well-thoug
 ## ✨ The 3 Pillars of AAMS
 
 * 🔒 **Local & Sovereign:** Your knowledge, your notes, and your project history belong to you. They live as plain Markdown files in your project folder — not in someone else's cloud.
-* 🤖 **Autonomous & Clear:** The AI reads the rules at start, works independently in the structured `WORKING/` area, and documents every step.
+* 🤖 **Autonomous & Clear:** The AI reads the contract at start, works independently in the structured `WORKING/` area, and documents every step.
 * 🔄 **Tool-Independent:** Switch to a different AI tool tomorrow, and the AI carries the full project context over seamlessly.
 
 ---
@@ -68,6 +70,16 @@ Since AAMS/2.6.0, every work document knows **who** worked on it — and **with 
 So the next person or the next agent can pick up exactly where it left off — without questions, without loss.
 
 Team or solo: the same structure — **zero difference.**
+
+---
+
+## 📋 Fully traceable — even for client work
+
+Every decision, every rejection, every session is documented: **who** decided **what**, **when**, with **which tool and model** — and **why**. What was rejected stays traceable.
+
+For **freelance and client work** you can **explain and prove** the entire decision path **without gaps**. For a **team handover** or after a **long break**: the agent knows the latest state — and you pick up exactly where you left off.
+
+> And it does not have to be an AI project: **any project folder** can carry the AAMS structure — work, clients, studies, family. Everything stays in one folder, the entire history.
 
 ---
 
@@ -109,17 +121,19 @@ The AI automatically sets up the ordered `WORKING/` structure in your project, a
 
 A single working folder (`WORKING/`) is created in your project that brings order:
 
+![AAMS — structure & knowledge flow (animated): the WORKING/ tree and the Knowledge Chain](docs/aams-flow.gif)
+
 ```text
 WORKING/
 ├── WORKPAPER/    ← The AI records every active work session here
 │   ├── observe/  ← Paused workpapers — waiting to be continued
 │   └── closed/   ← Finished sessions
-├── WHITEPAPER/   ← Stable system & architecture rules live here
+├── WHITEPAPER/   ← Stable system & architecture decisions live here
 ├── DIARY/        ← Chronological journal of all decisions
 ├── MEMORY/       ← The long-term memory across multiple sessions
 ├── TOOLS/        ← Helper scripts, skills & guards
 ├── LOGS/         ← Audit trail
-├── GUIDELINES/   ← Coding standards & architecture rules
+├── GUIDELINES/   ← Coding standards & architecture conventions
 └── TEAM.md       ← Who works here (even solo — created by bootstrap)
 ```
 
@@ -142,7 +156,7 @@ AGENTS.md  ←  read by all major AI tools
     ↓
 READ-AGENT.md  ←  project context and agent contract
     ↓
-.agent.json    ←  bootstrap rules and workspace structure
+.agent.json    ←  bootstrap flow and workspace structure
 ```
 
 One setup. Copilot, Cursor, Claude Code, Codex, Windsurf, Aider, Continue.dev, LM Studio, Ollama — they all read `AGENTS.md`. From there they reach the same contract. No duplication. No tool lock-in.
@@ -183,11 +197,13 @@ Yes. Every work document carries who worked on it and with what (tool, model, lo
 
 | File | Purpose |
 |---|---|
-| `.agent.json` | Machine-readable contract: structure, rules, bootstrap |
+| `.agent.json` | Machine-readable contract: structure, conventions, bootstrap |
 | `READ-AGENT.md` | Full project context: architecture, conventions, memory |
 | `AGENTS.md` | Bridge file: ensures all AI tools find the contract |
 
 **Everything else** — the `WORKING/` tree, whitepapers, workpapers, diary, memory — is generated by the agent at bootstrap or built up during sessions.
+
+> **Make it yours:** Create a new, important folder under `WORKING/` and just document it in `.agent.json` or `READ-AGENT.md` — then the agent knows where to look. Everything stays in one folder.
 
 **Current Status:**
 - Manifest version: **AAMS/2.6.0** (Last release: **v2.6.0**, 2026-09-23)
@@ -210,6 +226,12 @@ Want to add your project? Open a PR — we'd love to see what you're building.
 
 ---
 
+## 👋 Interested?
+
+Want to use AAMS in one of your projects, have questions, or an idea? Get in touch: [**GitHub @ogerly**](https://github.com/ogerly) or [**open an issue**](https://github.com/ogerly/AAMS/issues). *(Also on HuggingFace — coming soon.)*
+
+---
+
 ## Contract Reference
 
 - [`reference/CONTRACT.md`](./reference/CONTRACT.md) — technical reference (Autonomous Agent Manifest Specification)
@@ -224,5 +246,5 @@ MIT — see [LICENSE](LICENSE)
 
 ---
 
-<p align="center"><strong>The invisible order for your AI projects.</strong></p>
+<p align="center"><strong>The invisible order for your projects.</strong></p>
 <p align="center">Every agent. One file. — AAMS/2.6.0 · Autonomous Agent Manifest Specification</p>

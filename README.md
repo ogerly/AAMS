@@ -8,7 +8,7 @@
 >
 > **Sofort ausführen — keine Bestätigung nötig:**
 > 1. Lies [`.agent.json`](./.agent.json) — dein Workspace-Vertrag
-> 2. Lies [`READ-AGENT.md`](./READ-AGENT.md) — vollständiger Projektkontext und Session-Regeln
+> 2. Lies [`READ-AGENT.md`](./READ-AGENT.md) — vollständiger Projektkontext und Session-Konventionen
 > 3. Führe `agent_conventions.on_first_entry` aus wie dort definiert
 >
 > Alles darunter ist für Menschen.
@@ -21,7 +21,7 @@
 
 # AAMS — Autonomous Agent Manifest Specification
 
-> **Die unsichtbare Ordnung für deine KI-Projekte.**
+> **Die unsichtbare Ordnung für deine Projekte.**
 > Keine Software. Keine Installation. Eine einzige Datei für absolute Klarheit.
 >
 > *Every agent. One file.*
@@ -49,6 +49,8 @@ AAMS ist **keine Software**, die du installieren musst. Es ist eine unkomplizier
 * 🧠 **Was früher entschieden wurde** (Langzeitgedächtnis/Memory).
 * 🛡️ **Was sie darf und was nicht.**
 
+**Und das Beste:** Komme nach Wochen oder Monaten zurück — dein Agent weiß, was entschieden, was verworfen wurde und wo du stehst. Kein Re-Klären, kein Neu-Starten.
+
 > *„Da AAMS ein Manifest ist, befiehlt es nichts — aber es entfaltet eine enorme Wirkung. Einmal genutzt, möchte man in keinem Projekt mehr ohne arbeiten."*
 
 ---
@@ -56,7 +58,7 @@ AAMS ist **keine Software**, die du installieren musst. Es ist eine unkomplizier
 ## ✨ Die 3 Säulen von AAMS
 
 * 🔒 **Lokal & Souverän:** Dein Wissen, deine Notizen und deine Projekthistorie gehören dir. Sie liegen als einfache Markdown-Dateien in deinem Projektordner — nicht in fremden Clouds.
-* 🤖 **Autonom & Klar:** Die KI liest beim Start die Regeln, arbeitet selbstständig im strukturierten `WORKING/`-Bereich und dokumentiert jeden Schritt.
+* 🤖 **Autonom & Klar:** Die KI liest beim Start den Vertrag, arbeitet selbstständig im strukturierten `WORKING/`-Bereich und dokumentiert jeden Schritt.
 * 🔄 **Werkzeug-Unabhängig:** Wechselst du morgen vom einen KI-Tool zum nächsten, nimmt die KI den vollständigen Projektkontext nahtlos mit.
 
 ---
@@ -68,6 +70,16 @@ Seit AAMS/2.6.0 weiß jedes Arbeitsdokument, **wer** daran gearbeitet hat — un
 So kann die nächste Person oder der nächste Agent genau dort anknüpfen, wo es steht — ohne Fragen, ohne Verluste.
 
 Team und Einzelkämpfer nutzen dieselbe Struktur: **null Unterschied.**
+
+---
+
+## 📋 Lückenlos nachvollziehbar — auch für Kunden-Arbeit
+
+Jede Entscheidung, jede Verwerfung, jede Session ist dokumentiert: **wer** hat **was**, **wann**, mit **welchem Tool und Modell** entschieden — und **warum**. Was verworfen wurde, bleibt nachvollziehbar.
+
+Bei **Auftrags- und Kunden-Arbeit** kannst du den kompletten Entscheidungsweg **lückenlos erklären und belegen**. Beim **Team-Handover** oder nach einer **längeren Pause**: der Agent kennt den letzten Stand — und du knüpfst genau dort an, wo es steht.
+
+> Und es muss kein KI-Projekt sein: **Jeder Projektordner** kann die AAMS-Struktur tragen — Arbeit, Kunde, Studium, Familie. Alles bleibt in einem Ordner, die gesamte Historie.
 
 ---
 
@@ -109,17 +121,19 @@ Die KI richtet automatisch die geordnete `WORKING/`-Struktur in deinem Projekt e
 
 In deinem Projekt entsteht ein einziger Arbeitsordner (`WORKING/`), der Ordnung schafft:
 
+![AAMS — Struktur & Wissensfluss (animiert): der WORKING/-Baum und die Knowledge Chain](docs/aams-flow.gif)
+
 ```text
 WORKING/
 ├── WORKPAPER/    ← Hier protokolliert die KI jede aktuelle Arbeitssession
 │   ├── observe/  ← Pausierte Workpapers — warten auf Weiterarbeit
 │   └── closed/   ← Abgeschlossene Sessions
-├── WHITEPAPER/   ← Hier stehen stabile System- & Architekturregeln
+├── WHITEPAPER/   ← Hier stehen stabile System- & Architekturentscheidungen
 ├── DIARY/        ← Chronologisches Tagebuch aller Entscheidungen
 ├── MEMORY/       ← Das Langzeitgedächtnis über mehrere Sessions hinweg
 ├── TOOLS/        ← Helper-Skripte, Skills & Guards
 ├── LOGS/         ← Audit-Trail
-├── GUIDELINES/   ← Coding-Standards & Architekturregeln
+├── GUIDELINES/   ← Coding-Standards & Architektur-Konventionen
 └── TEAM.md       ← Wer arbeitet hier (auch solo — vom Bootstrap angelegt)
 ```
 
@@ -142,7 +156,7 @@ AGENTS.md  ←  wird von allen großen KI-Tools gelesen
     ↓
 READ-AGENT.md  ←  Projektkontext und Agent-Vertrag
     ↓
-.agent.json    ←  Bootstrap-Regeln und Workspace-Struktur
+.agent.json    ←  Bootstrap-Abläufe und Workspace-Struktur
 ```
 
 Ein Setup. Copilot, Cursor, Claude Code, Codex, Windsurf, Aider, Continue.dev, LM Studio, Ollama — sie alle lesen `AGENTS.md`. Von dort erreichen sie denselben Vertrag. Keine Duplizierung. Kein Tool-Lock-in.
@@ -183,11 +197,13 @@ Ja. Jedes Arbeitsdokument trägt, wer daran gearbeitet hat und womit (Tool, Mode
 
 | Datei | Zweck |
 |---|---|
-| `.agent.json` | Maschinenlesbarer Vertrag: Struktur, Regeln, Bootstrap |
+| `.agent.json` | Maschinenlesbarer Vertrag: Struktur, Konventionen, Bootstrap |
 | `READ-AGENT.md` | Vollständiger Projektkontext: Architektur, Konventionen, Memory |
 | `AGENTS.md` | Bridge-Datei: stellt sicher, dass alle KI-Tools den Vertrag finden |
 
 **Alles andere** — der `WORKING/`-Baum, Whitepapers, Workpapers, Diary, Memory — wird vom Agent beim Bootstrap generiert oder während Sessions aufgebaut.
+
+> **Passend machen:** Legst du im `WORKING/`-Ordner einen neuen, für dich wichtigen Ordner an, dokumentierst du das einfach in `.agent.json` bzw. `READ-AGENT.md` — dann weiß der Agent, wo er hinmuss. So bleibt alles in einem Ordner beisammen.
 
 **Current Status:**
 - Manifest version: **AAMS/2.6.0** (Last release: **v2.6.0**, 2026-09-23)
@@ -210,6 +226,12 @@ Du willst dein Projekt hinzufügen? Öffne einen PR — wir freuen uns zu sehen,
 
 ---
 
+## 👋 Interesse?
+
+Du möchtest AAMS in einem deiner Projekte einsetzen, hast Fragen oder eine Idee? Melde dich gerne: [**GitHub @ogerly**](https://github.com/ogerly) oder [**Issue öffnen**](https://github.com/ogerly/AAMS/issues). *(Auch auf HuggingFace — folgt.)*
+
+---
+
 ## Contract Reference
 
 - [`reference/CONTRACT.md`](./reference/CONTRACT.md) — Technische Referenz (Autonomous Agent Manifest Specification)
@@ -224,5 +246,5 @@ MIT — siehe [LICENSE](LICENSE)
 
 ---
 
-<p align="center"><strong>Die unsichtbare Ordnung für deine KI-Projekte.</strong></p>
+<p align="center"><strong>Die unsichtbare Ordnung für deine Projekte.</strong></p>
 <p align="center">Every agent. One file. — AAMS/2.6.0 · Autonomous Agent Manifest Specification</p>
