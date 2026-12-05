@@ -180,38 +180,22 @@
                 Keine Software. Keine Installation. Eine einzige Datei (<code class="text-emerald-400 font-mono text-base bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800/50">.agent.json</code>) für permanentes Kontextgedächtnis über alle Sessions & AI-Tools hinweg.
             </p>
 
-            <!-- Quick Start Commands Grid -->
-            <div class="max-w-3xl mx-auto space-y-4 mb-10 text-left">
-                <!-- Terminal Command 1 -->
+            <!-- Quick Start (ein Block: holen + starten) -->
+            <div class="max-w-3xl mx-auto mb-10 text-left">
                 <div class="glass-panel rounded-2xl p-4 border border-emerald-500/30 glow-emerald relative group">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs font-mono text-emerald-400 font-semibold flex items-center space-x-2">
-                            <i class="fa-solid fa-terminal"></i>
-                            <span>Schritt 1: Manifest ins Projekt laden</span>
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>Quick Start — ein Block, beides</span>
                         </span>
-                        <span class="text-xs text-gray-500 font-mono">Terminal Command</span>
+                        <span class="text-xs text-gray-500 font-mono">Terminal + Chat</span>
                     </div>
-                    <div class="bg-obsidian/90 rounded-xl p-3 border border-gray-800 flex items-center justify-between font-mono text-xs sm:text-sm overflow-x-auto">
-                        <span class="text-emerald-300 font-mono pr-2">$ curl -sO https://raw.githubusercontent.com/ogerly/AAMS/main/.agent.json</span>
-                        <button onclick="copyToClipboard('curl -sO https://raw.githubusercontent.com/ogerly/AAMS/main/.agent.json', this)" class="ml-2 px-3 py-1.5 rounded-lg bg-surfaceLight hover:bg-emerald-500 hover:text-black text-gray-300 transition-all flex items-center space-x-1.5 shrink-0 text-xs font-sans">
-                            <i class="fa-regular fa-copy"></i>
-                            <span>Kopieren</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Prompt Command 2 -->
-                <div class="glass-panel rounded-2xl p-4 border border-cyan-500/30 glow-cyan relative group">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-mono text-cyan-400 font-semibold flex items-center space-x-2">
-                            <i class="fa-solid fa-comment-dots"></i>
-                            <span>Schritt 2: Agenten im Chat starten</span>
+                    <div class="bg-obsidian/90 rounded-xl p-3 border border-gray-800 flex items-start justify-between font-mono text-xs sm:text-sm overflow-x-auto">
+                        <span class="pr-2 leading-relaxed">
+                            <span class="text-gray-400">Bitte hole folgende Datei:</span> <span class="text-emerald-300">curl -sO https://raw.githubusercontent.com/ogerly/AAMS/main/.agent.json</span>, <span class="text-gray-400">dann</span><br>
+                            <span class="text-cyan-300">Lies .agent.json und führe agent_conventions.on_first_entry aus. Starte sofort. Lege eine saubere AAMS Struktur an. Prüfe genau das Projekt und lege eine saubere AAMS Struktur an.</span>
                         </span>
-                        <span class="text-xs text-gray-500 font-mono">Prompt für Copilot / Cursor / Claude</span>
-                    </div>
-                    <div class="bg-obsidian/90 rounded-xl p-3 border border-gray-800 flex items-center justify-between font-mono text-xs sm:text-sm overflow-x-auto">
-                        <span class="text-cyan-300 font-mono pr-2">Lies .agent.json und führe agent_conventions.on_first_entry aus. Starte sofort.</span>
-                        <button onclick="copyToClipboard('Lies .agent.json und führe agent_conventions.on_first_entry aus. Starte sofort.', this)" class="ml-2 px-3 py-1.5 rounded-lg bg-surfaceLight hover:bg-cyan-500 hover:text-black text-gray-300 transition-all flex items-center space-x-1.5 shrink-0 text-xs font-sans">
+                        <button onclick="copyToClipboard('Bitte hole folgende Datei: curl -sO https://raw.githubusercontent.com/ogerly/AAMS/main/.agent.json, dann\nLies .agent.json und führe agent_conventions.on_first_entry aus. Starte sofort. Lege eine saubere AAMS Struktur an. Prüfe genau das Projekt und lege eine saubere AAMS Struktur an.', this)" class="ml-2 px-3 py-1.5 rounded-lg bg-surfaceLight hover:bg-emerald-500 hover:text-black text-gray-300 transition-all flex items-center space-x-1.5 shrink-0 text-xs font-sans">
                             <i class="fa-regular fa-copy"></i>
                             <span>Kopieren</span>
                         </button>
@@ -417,10 +401,6 @@
                         </div>
                     </div>
                 </div>
-            <!-- Struktur-Schaubild -->
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 text-center lg:col-span-12">
-                <img src="aams-function-img.png" alt="AAMS Funktionsbild — .agent.json im Zentrum, WORKING/ als Ergebnis" class="rounded-2xl border border-gray-800 w-full" loading="lazy">
-            </div>
         </div>
         </div>
     </section>
@@ -491,10 +471,6 @@
                 </div>
             </div>
 
-            <!-- Erklärtafel (1:1 EN) -->
-            <div class="max-w-4xl mx-auto mt-14 text-center">
-                <img src="aams-erklaertafel.png" alt="AAMS Erklärtafel — die komplette Wissensarchitektur auf einen Blick" class="rounded-2xl border border-gray-800 w-full" loading="lazy">
-            </div>
         </div>
     </section>
 

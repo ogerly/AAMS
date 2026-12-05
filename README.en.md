@@ -26,10 +26,6 @@
 >
 > *Every agent. One file.*
 
-<p align="center">
-  <img src="docs/aams-erklaertafel.png" alt="AAMS explainer — No rulebook. A manifest." width="560">
-</p>
-
 **[→ ogerly.github.io/AAMS](https://ogerly.github.io/AAMS/)**
 
 ---
@@ -137,10 +133,6 @@ WORKING/
 └── TEAM.md       ← Who works here (even solo — created by bootstrap)
 ```
 
-<p align="center">
-  <img src="docs/aams-function-img.png" alt="AAMS function diagram — .agent.json at the center, WORKING/ as output" width="720">
-</p>
-
 ---
 
 ## 🔄 Works with every agent. Not just one.
@@ -210,8 +202,8 @@ Yes. Every work document carries who worked on it and with what (tool, model, lo
 - Team-Authorship: **since AAMS/2.6.0** (optional — who + with what, passively detected)
 - Whitepapers: **12** + INDEX.md → WH-001..WH-012
 - Closed workpapers: **70** in `WORKING/WORKPAPER/closed/`
-- LTM: **162** entries (audit-log + ChromaDB)
-- Guidelines: **12** in `WORKING/GUIDELINES/`
+- LTM: **169** entries (audit-log + ChromaDB)
+- Guidelines: **13** in `WORKING/GUIDELINES/`
 - Workpaper Lifecycle: active → observe → closed
 - Health-Score: **10/10**
 - Manifest Principle (D9): AAMS describes, it does not prescribe behavior.
@@ -228,7 +220,7 @@ Want to add your project? Open a PR — we'd love to see what you're building.
 
 ## 👋 Interested?
 
-Want to use AAMS in one of your projects, have questions, or an idea? Get in touch: [**GitHub @ogerly**](https://github.com/ogerly) or [**open an issue**](https://github.com/ogerly/AAMS/issues). *(Also on HuggingFace — coming soon.)*
+Want to use AAMS in one of your projects, have questions, or an idea? Get in touch: [**GitHub @ogerly**](https://github.com/ogerly) or [**open an issue**](https://github.com/ogerly/AAMS/issues). *(Also on HuggingFace: [ogerl/AAMS](https://huggingface.co/ogerl/AAMS) · [Space](https://huggingface.co/spaces/ogerl/AAMS).)*
 
 ---
 

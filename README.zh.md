@@ -26,10 +26,6 @@
 >
 > *每个代理。一个文件。*
 
-<p align="center">
-  <img src="docs/aams-erklaertafel.png" alt="AAMS 图解 — 不是规则集，而是宣言。" width="560">
-</p>
-
 **[→ ogerly.github.io/AAMS](https://ogerly.github.io/AAMS/)**
 
 ---
@@ -137,10 +133,6 @@ WORKING/
 └── TEAM.md       ← 谁在这里工作（即使单人 — 由引导创建）
 ```
 
-<p align="center">
-  <img src="docs/aams-function-img.png" alt="AAMS 功能图 — .agent.json 为中心，WORKING/ 为输出" width="720">
-</p>
-
 ---
 
 ## 🔄 适用于每个代理。不仅仅是某一个。
@@ -210,8 +202,8 @@ READ-AGENT.md  ←  项目上下文和代理合约
 - 团队署名: **自 AAMS/2.6.0**（可选 — 谁 + 用什么，被动识别）
 - 白皮书: **12** + INDEX.md → WH-001..WH-012
 - 已关闭工作简报: **70** 份，位于 `WORKING/WORKPAPER/closed/`
-- LTM: **162** 条（审计日志 + ChromaDB）
-- 指南: **12** 份，位于 `WORKING/GUIDELINES/`
+- LTM: **169** 条（审计日志 + ChromaDB）
+- 指南: **13** 份，位于 `WORKING/GUIDELINES/`
 - 工作简报生命周期: active → observe → closed
 - 健康评分: **10/10**
 - 清单原则 (D9): AAMS 描述，不规定行为。
@@ -228,7 +220,7 @@ READ-AGENT.md  ←  项目上下文和代理合约
 
 ## 👋 感兴趣？
 
-想在自己的项目中使用 AAMS、有问题或有想法？欢迎联系：[**GitHub @ogerly**](https://github.com/ogerly) 或 [**打开一个 Issue**](https://github.com/ogerly/AAMS/issues)。*（也将在 HuggingFace 上 — 即将推出。）*
+想在自己的项目中使用 AAMS、有问题或有想法？欢迎联系：[**GitHub @ogerly**](https://github.com/ogerly) 或 [**打开一个 Issue**](https://github.com/ogerly/AAMS/issues)。*（也在 HuggingFace：[ogerl/AAMS](https://huggingface.co/ogerl/AAMS) · [Space](https://huggingface.co/spaces/ogerl/AAMS）。)*
 
 ---
 
