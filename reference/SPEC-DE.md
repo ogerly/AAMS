@@ -230,8 +230,8 @@ Technische Laufzeitkonfiguration.
 
 | Feld                 | Typ     | Pflicht | Beschreibung |
 |----------------------|---------|---------|--------------|
-| `model`              | string  | ✅      | Modellname (z.B. `mistral-nemo`) |
-| `provider`           | enum    | ✅      | `ollama` `lm-studio` `llamacpp` `openai` `anthropic` `custom` |
+| `model`              | string  | ✅      | Modellname (euer Provider/Modell) |
+| `provider`           | string  | ✅      | Beliebiger Provider-Name (lokale Runtime oder Cloud) — keine feste Liste, kein Vendor-Lock-in; `local` ist der semantische Anker |
 | `local`              | boolean | ✅      | `true` für lokale Modelle |
 | `endpoint`           | uri     | ⬜      | API-Endpunkt |
 | `context_window`     | integer | ⬜      | Maximale Kontextgröße in Tokens |

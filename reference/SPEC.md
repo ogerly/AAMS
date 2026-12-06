@@ -260,8 +260,8 @@ Technical runtime configuration.
 
 | Field                | Type    | Required | Description |
 |----------------------|---------|----------|-------------|
-| `model`              | string  | ✅        | Model name (e.g. `mistral-nemo`) |
-| `provider`           | enum    | ✅        | `ollama` `lm-studio` `llamacpp` `openai` `anthropic` `custom` |
+| `model`              | string  | ✅        | Model name (your provider/model) |
+| `provider`           | string  | ✅        | Any provider name (local runtime or cloud) — no fixed list, no vendor lock-in; the `local` boolean is the semantic anchor |
 | `local`              | boolean | ✅        | `true` for local models |
 | `endpoint`           | uri     | ⬜        | API endpoint |
 | `context_window`     | integer | ⬜        | Maximum context size in tokens |
@@ -276,8 +276,8 @@ Array-position = priority. Index 0 is tried first. Each entry specifies `provide
 
 ```json
 "fallback_providers": [
-  { "provider": "lm-studio", "model": "mistral-7b", "endpoint": "http://localhost:1234" },
-  { "provider": "openai",    "model": "gpt-4o-mini" }
+  { "provider": "local-runtime", "model": "my-model", "endpoint": "http://localhost:1234" },
+  { "provider": "cloud-api",     "model": "my-model" }
 ]
 ```
 
@@ -431,7 +431,7 @@ All path templates (`workpaper_path`, `naming_pattern`) support the following pl
 | Variable  | Format       | Source                                              | Example        |
 |-----------|--------------|-----------------------------------------------------|----------------|
 | `{date}`  | `YYYY-MM-DD` | ISO 8601, UTC date at session start                 | `2026-02-22`   |
-| `{agent}` | kebab-case   | `identity.name`, lowercased, spaces → hyphens       | `copilot`      |
+| `{agent}` | kebab-case   | `identity.name`, lowercased, spaces → hyphens       | `my-agent`     |
 | `{topic}` | kebab-case   | Session topic, set at workpaper creation time       | `fix-auth-bug` |
 
 **Rules:**

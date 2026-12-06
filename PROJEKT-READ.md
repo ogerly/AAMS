@@ -25,3 +25,10 @@ This repo is the AAMS home repo: **AAMS wird hier gebaut UND eingesetzt — nich
 - **Secrets:** niemals in Workpapers, Whitepapers, Manifesten oder Doku.
 - **AAMS bleibt Spezifikation (N1/D9):** es beschreibt, es erzwingt nichts — „Regelwerk" ist ein Verbotswort.
 - **LTM Track B:** nur das `.venv` im Workspace-Root enthält `chromadb` — niemals `wsl python3` / `python` / System-Python.
+
+## Lokale Anpassungen (Projektzone — bewusst NICHT Teil der Spezifikation)
+
+Die Spezifikation (Vertrag/Schema/SPEC) ist vendor-neutral: sie definiert Muster, keine konkreten Tools oder Provider. Diese lokalen Referenz-Implementierungen gehören hierher, nicht in die Spec:
+
+- **Tool-Erkennungs-Patterns (dieses Repo):** `opencode` → `OPCODE_SESSION_ID` oder `.opencode/`-Dir · `cursor` → `.cursor/rules/` + `CLAUDE.md` · `claude-code` → `CLAUDE.md` im Root · `copilot` → `.github/copilot-instructions.md` · `windsurf` → `.windsurfrules` · `aider` → `.aider.conf.yaml` · `lm-studio` → LM Studio auf `localhost:1234` (OpenAI-kompatibel) · `ollama` → `ollama serve` auf `localhost:11434` · `llama.cpp` → `llama-server`/GGUF · `openai-proxy` → jeder OpenAI-kompatible Endpoint. (Die Spec definiert nur das offene Muster `tool_detection.examples` — diese konkreten Patterns sind die lokale Anpassung dieses Repos.)
+- **Skill-Referenz-Implementierungen:** `WORKING/TOOLS/skills/` (Ordner je Tool) = WH-010-Skill-Pattern, lokal — analog zum Guard (`WORKING/TOOLS/aams-guard-opencode.ts`).

@@ -252,7 +252,7 @@ Dies ermöglicht RFL-Pattern-Matching ohne manuelle Registry-Pflege.
 
 ### Compatibility with native agent task systems
 
-Agents may maintain their own internal task tracking (e.g., `.gemini/brain/`, Copilot todos, Cursor composer history). The AAMS workpaper is the **canonical audit trail** — it is the single source of truth for what happened in a session. Agent-internal systems are supplementary and optional. If in doubt: the workpaper wins.
+Agents may maintain their own internal task tracking (e.g. a tool's internal task store or composer history). The AAMS workpaper is the **canonical audit trail** — it is the single source of truth for what happened in a session. Agent-internal systems are supplementary and optional. If in doubt: the workpaper wins.
 
 ---
 
@@ -337,9 +337,9 @@ No Python, no ChromaDB needed. Works on any fresh repo.
 
 Different AI agents have native planning behaviours. This section defines how they coexist with AAMS without conflict.
 
-#### The Blueprint.md Pattern (Gemini / Firebase Studio)
+#### The Blueprint.md Pattern
 
-Gemini in Firebase Studio creates a `blueprint.md` file during complex tasks — a live planning document showing the agent's current thinking. This is **not** a violation of AAMS. It is a native agent behaviour that AAMS explicitly accommodates.
+Some agent tools create a `blueprint.md` file during complex tasks — a live planning document showing the agent's current thinking. This is **not** a violation of AAMS. It is a native agent behaviour that AAMS explicitly accommodates.
 
 **Phase 1 — Live Planning (agent's active task)**
 

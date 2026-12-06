@@ -142,14 +142,7 @@
             },
             "provider": {
               "type": "string",
-              "enum": [
-                "ollama",
-                "lm-studio",
-                "llamacpp",
-                "openai",
-                "anthropic",
-                "custom"
-              ]
+              "description": "Free-form provider name — any local runtime or cloud provider (no fixed list, no vendor lock-in). The sibling 'local' boolean is the semantic anchor."
             },
             "endpoint": {
               "type": "string",
@@ -186,14 +179,7 @@
                 "properties": {
                   "provider": {
                     "type": "string",
-                    "enum": [
-                      "ollama",
-                      "lm-studio",
-                      "llamacpp",
-                      "openai",
-                      "anthropic",
-                      "custom"
-                    ]
+                    "description": "Free-form provider name — any local runtime or cloud provider (no fixed list, no vendor lock-in)."
                   },
                   "model": {
                     "type": "string"
@@ -768,7 +754,7 @@
             },
             "_doc_local_llm": {
               "type": "string",
-              "description": "Documentation about local LLM support. AAMS fully supports local LLMs. Our setup: LM Studio + qwen/qwen3.6-35b-a3b. Sometimes Ollama, sometimes llama.cpp directly. You decide which tool and which model. AAMS is neutral."
+              "description": "Documentation about local LLM support. AAMS fully supports local LLMs and is provider-neutral: any local runtime (e.g. a local inference server) and any cloud provider is first-class. You decide which tool and which model — AAMS does not prescribe either."
             },
             "mechanism": {
               "type": "string"
@@ -778,45 +764,7 @@
             },
             "examples": {
               "type": "object",
-              "properties": {
-                "opencode": {
-                  "type": "string"
-                },
-                "cursor": {
-                  "type": "string"
-                },
-                "claude-code": {
-                  "type": "string"
-                },
-                "copilot": {
-                  "type": "string"
-                },
-                "windsurf": {
-                  "type": "string"
-                },
-                "aider": {
-                  "type": "string"
-                },
-                "lm-studio": {
-                  "type": "string",
-                  "description": "LM Studio running on localhost (default port 1234), OpenAI-compatible endpoint"
-                },
-                "ollama": {
-                  "type": "string",
-                  "description": "ollama serve running on localhost (default port 11434)"
-                },
-                "llama.cpp": {
-                  "type": "string",
-                  "description": "llama-server or llama.cpp binary running, GGUF model loaded"
-                },
-                "openai-proxy": {
-                  "type": "string",
-                  "description": "OpenAI-compatible API endpoint configured (any provider)"
-                }
-              },
-              "patternProperties": {
-                "^_": true
-              },
+              "description": "Open map: tool-name → passive detection signal (environment variable or config file). One entry per tool that actually runs in the environment — no fixed list, no vendor lock-in.",
               "additionalProperties": {
                 "type": "string"
               }

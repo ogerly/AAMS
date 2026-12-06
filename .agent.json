@@ -69,8 +69,7 @@
       "create_if_missing": true,
       "never_delete": true,
       "on_entry_point_missing": "create READ-AGENT.md (AAMS core) + PROJEKT-READ.md (project-specific, template) if missing — the project scan summary becomes the first workpaper (system check)",
-      "agents_md": "create AGENTS.md if missing — bridges AAMS to Copilot, Cursor, Claude Code, Codex, Windsurf and all AGENTS.md-compatible tools",
-      "copilot_instructions": "create .github/copilot-instructions.md pointing to AGENTS.md",
+      "agents_md": "create AGENTS.md if missing — bridges AAMS to all AGENTS.md-compatible tools (open cross-tool convention)",
       "project_read_file": "./PROJEKT-READ.md",
       "_project_read_doc": "Project-specific instructions (own rules, conventions, status). Referenced from READ-AGENT.md. NEVER overwritten by AAMS updates — unlike READ-AGENT.md (AAMS core, updatable).",
       "team_file": "./WORKING/TEAM.md",
@@ -175,18 +174,10 @@
       "passive_only": true,
       "_doc_passive": "Agents should NOT actively search for tool-specific files. Detection happens at runtime via environment variables or config inference. Active globbing for every possible tool is wasteful and misleading.",
       "examples": {
-        "opencode": "OPCODE_SESSION_ID present or .opencode/ directory exists",
-        "cursor": ".cursor/rules/ present + CLAUDE.md",
-        "claude-code": "CLAUDE.md in root",
-        "copilot": ".github/copilot-instructions.md present",
-        "windsurf": ".windsurfrules present",
-        "aider": ".aider.conf.yaml present",
-        "lm-studio": "LM Studio running on localhost (default port 1234), OpenAI-compatible endpoint",
-        "ollama": "ollama serve running on localhost (default port 11434)",
-        "llama.cpp": "llama-server or llama.cpp binary running, GGUF model loaded",
-        "openai-proxy": "OpenAI-compatible API endpoint configured (any provider)"
+        "_doc": "Open map: tool-name → passive detection signal (environment variable or config file). One entry per tool that actually runs here — no fixed list, no vendor lock-in. See PROJEKT-READ.md for this repo's local patterns.",
+        "my-tool": "MY_TOOL_SESSION_ID env present or .mytool/ directory exists"
       },
-      "_doc_local_llm": "AAMS voll unterstützt lokale LLMs. Unser Setup: LM Studio + qwen/qwen3.6-35b-a3b. Manchmal Ollama, manchmal llama.cpp direkt. Du entscheidest welches Tool und welches Modell. AAMS ist neutral."
+      "_doc_local_llm": "AAMS fully supports local LLMs and is provider-neutral: any local runtime (e.g. a local inference server) and any cloud provider are first-class. You decide which tool and which model — AAMS does not prescribe either."
     },
 
     "security": {
@@ -313,24 +304,24 @@
       "entry_fields": [
         "name (optional — only if known, else '—')",
         "type: human|agent",
-        "tool: working tool (e.g. opencode, claude-code, cursor)",
-        "model: full model ID (e.g. qwen/qwen3.8-27b, claude-opus-4)",
+        "tool: working tool (e.g. the coding tool running the session)",
+        "model: full model ID (provider/model as configured)",
         "capability: local|frontier (optional)",
         "note (optional)"
       ]
     },
     "authorship": {
       "workpaper_header": "BY: {name|—} / {tool} / {model} / {capability}",
-      "example": "BY: — / opencode / qwen/qwen3.8-27b / local",
+      "example": "BY: — / <tool> / <model> / local",
       "diary_format": "YYYY-MM-DD | BY: {tool}/{model}/{capability} | WP: {workpaper} | WH: {whitepaper} | {other}",
       "ltm_columns": "# | Datum | Typ | BY | Datei | Inhalt",
       "whitepaper_authorship": "excluded — whitepapers stay author-free (Wahrheit-in-Zeit)"
     },
     "authorship_detection": {
       "_doc": "Authorship is PASSIVELY DETECTED, never asked from a human. The AAMS check always yields the same schema — without relying on a correct human answer.",
-      "tool": "via existing tool_detection (opencode, cursor, claude-code, copilot, windsurf, aider, lm-studio, ollama, llama.cpp, openai-proxy)",
+      "tool": "via existing tool_detection (passive runtime detection)",
       "model": "via runtime configuration (e.g. tool config provider/model, runtime.model)",
-      "capability": "via endpoint/provider: localhost/LAN/local runtime (ollama, lm-studio, llamacpp, local gateway) → 'local'; cloud provider (openai, anthropic, alibaba, openrouter, …) → 'frontier'",
+      "capability": "via endpoint/provider: localhost/LAN/local runtime → 'local'; cloud endpoint → 'frontier'",
       "name": "only if known (e.g. git user, explicitly set), else '—' — NEVER required"
     },
     "handover": {

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-> **This file is read automatically by GitHub Copilot, Cursor, Claude Code, OpenAI Codex, Windsurf, Aider, Continue.dev, and most other AI coding agents.**
+> **This file is read automatically by AI coding agents and IDEs that support the open AGENTS.md convention.**
 
 This repository uses **AAMS — Autonomous Agent Manifest Specification** (a descriptive specification for autonomous agent work).
 
