@@ -9,7 +9,7 @@
 
 | # | Datei | Thema | Stand | Status |
 |---|---|---|---|---|
-| WH-001 | [WH-001-aams-overview.md](./WH-001-aams-overview.md) | AAMS Projektübersicht — Vier-Schichten-Modell, WORKSPACE-Discovery, Bootstrap, Decision-Promotion, Versioning-Konzept, Cross-Refs | 2026-04-17 | Aktiv |
+| WH-001 | [WH-001-aams-overview.md](./WH-001-aams-overview.md) | AAMS Projektübersicht — Vier-Schichten-Modell, WORKSPACE-Discovery, Bootstrap, Decision-Promotion, Versioning-Konzept, Cross-Refs, Prinzipien (Struktur ohne Werte, Provider-neutral, 2 Profile) | 2026-12-06 | Aktiv |
 | WH-002 | [WH-002-related-work.md](./WH-002-related-work.md) | Related Work — AAMS vs. MemGPT, LangChain Memory, DVC, FIPA, per-tool conventions | 2026-02-22 | Aktiv |
 | WH-003 | [WH-003-field-discourse.md](./WH-003-field-discourse.md) | Field Discourse — Kritische Bewertungen, Gegenargumente, 5+ Feldberichte (Luna-1, Testcenter, Antigravity, OpenClaw, Blind-Execution, MantisClaw), CodeRabbit-Discovery | 2026-03-31 | Aktiv |
 | WH-004 | [WH-004-long-horizon-reasoning.md](./WH-004-long-horizon-reasoning.md) | Long-Horizon-Reasoning — LHR-Diagnose, AAMS als Scaffolding-Layer, Cross-Model-Validierung, Wirtschaft, v1.1-Gaps | 2026-03-27 | Aktiv |
@@ -19,8 +19,9 @@
 | WH-008 | [WH-008-health-score-10.md](./WH-008-health-score-10.md) | Health-Score 10/10 — `.aams-version` + Git-Tags + Issue #45 | 2026-04-30 | Aktiv |
 | WH-009 | [WH-009-guard-pattern.md](./WH-009-guard-pattern.md) | Guard-Pattern — Zwei-Ebenen-Modell: AAMS beschreibt Pattern (WHAT), Implementierung ist local_adaptation (HOW) | 2026-07-06 | Aktiv |
 | WH-010 | [WH-010-skills.md](./WH-010-skills.md) | Skills — Kristallisiertes Wissen, Tool-Erkennung, Skill-Baukasten, Issue-Vorschlag, Absolute Neutralität, Lokale LLMs (LM Studio + qwen/qwen3.6-35b-a3b) | 2026-07-07 | Aktiv |
-| WH-011 | [WH-011-upgrade-system.md](./WH-011-upgrade-system.md) | Upgrade-System — 4-Schichten-Modell: Versions-Detection, Migration, Backup+Merge, Feedback-Loop | 2026-07-08 | Aktiv |
+| WH-011 | [WH-011-upgrade-system.md](./WH-011-upgrade-system.md) | Upgrade-System — 4-Schichten-Modell: Versions-Detection, Migration, Backup+Merge, Feedback (Einladung, kein Versand) · 2 Profile (minimal/full) | 2026-12-06 | Aktiv |
 | WH-012 | [WH-012-team-authorship.md](./WH-012-team-authorship.md) | Team-Authorship — wer + womit (BY-Header, Detection statt Frage), Handover (continued_from, Single-Writer), Struktur-Invarianz (Team/Solo = null Unterschied), Whitepaper author-frei | 2026-09-24 | Aktiv |
+| WH-014 | [WH-014-onboarding-update-protokoll.md](./WH-014-onboarding-update-protokoll.md) | Onboarding- & Update-Protokoll — Aufnahme statt Veränderung (Init), 100 % keine Überschreibung (Update), Home-Repo (gebaut + eingesetzt, kein Self-Bootstrap) | 2026-12-06 | Aktiv |
 
 ---
 
@@ -33,6 +34,8 @@ WH-002 ←→ WH-003: Related Work → Field Discourse (externe vs. interne Bewe
 WH-012 ←→ WH-005: Team-Authorship → observe/ (Handover-Wartezustand)
 WH-012 ←→ WH-009: Guard-Check authorship_present → Zwei-Ebenen-Modell
 WH-012 ←→ WH-011: Adoption via Upgrade-Pfad (curl .agent.json → on_update)
+WH-014 ←→ WH-011: Onboarding/Update-Protokoll ↔ Upgrade-Pfad (on_update, lokale Anpassungen überleben)
+WH-014 ←→ WH-009: Zwei-Ebenen-Modell — Spezifikation beschreibt (WHAT), lokale Anpassung realisiert (HOW)
 ```
 
 ### Offene Widersprüche / Pending Decisions
@@ -49,4 +52,4 @@ WH-012 ←→ WH-011: Adoption via Upgrade-Pfad (curl .agent.json → on_update)
 
 ---
 
-> Letztes Update: 2026-09-24 — WH-012 Team-Authorship (wer + womit, Handover, Struktur-Invarianz) + WH-007 wiederhergestellt. 12 Whitepapers (WH-001..WH-012). AAMS ist neutral und standardlos. Lokale LLMs voll unterstützt. Team oder Solo: gleiche Struktur, null Unterschied.
+> Letztes Update: 2026-12-06 — WH-014 neu (Onboarding-/Update-Protokoll: Aufnahme statt Veränderung, keine Überschreibung, Home-Repo) + WH-011 aktualisiert (Feedback = Einladung, 2 Profile) + WH-001 (Prinzipien: Struktur ohne Werte, Provider-neutral, 2 Profile). 13 Whitepapers (WH-001..WH-012, WH-014 — WH-013 für „Kette der Wahrheit" reserviert, WP-023). AAMS ist neutral und standardlos. Lokale LLMs voll unterstützt. Team oder Solo: gleiche Struktur, null Unterschied.

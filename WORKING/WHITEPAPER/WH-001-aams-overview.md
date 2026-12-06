@@ -3,7 +3,7 @@
 
 - **ID:** WP-001
 - **Erstellt:** 2026-02-22
-- **Letztes Update:** 2026-04-29
+- **Letztes Update:** 2026-12-06
 - **Status:** Aktiv
 - **Typ:** Architektur / Projektverständnis
 
@@ -63,6 +63,12 @@ Komplettes Manifest mit allen Sektionen:
 Kleinste portable Form. Bootstrap-Contract.  
 Enthält nur: `workspace.structure`, `documentation_model`, `bootstrap_rules`, `secrets_policy`, `agent_conventions`.  
 Kann in jedes Repo ohne den vollen Manifest gelegt werden.
+
+**Prinzipien dieser Zweiteilung (Stand 2026-12-06, WP-024):**
+
+- **Struktur, keine Werte** — der adoptierbare Vertrag liefert leere Struktur (`null`/`[]`); Werte sind eigene, echte Messungen des Repos. Beispielwerte existieren nur in der Shape-Referenz (`reference/AGENT.json`) und sind dort explizit gekennzeichnet (`_example: true`).
+- **Provider-neutral** — `runtime.provider` ist ein freier Name (beliebige lokale Runtime oder Cloud); die Spezifikation beschreibt das **Muster**. Konkrete Tools, Provider und deren Erkennungs-Signale sind **lokale Anpassungen** des Repos (z. B. `PROJEKT-READ.md`) — nicht Teil der Spezifikation.
+- **Zwei Profile, ein Schema** — `minimal` (permissiv, adoptierbar) und `full` (strict, Referenz) in einem Schema (`$defs`); der Validator prüft beide.
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Datum:** 2026-07-08  
 **Status:** Aktiv  
-**Referenz:** Issue #49 (Upgrade-Transparenz), CHANGELOG v2.3.1 + v2.3.2
+**Referenz:** Issue #49 (Upgrade-Transparenz), CHANGELOG v2.3.1 + v2.3.2, WP-024 (AAMS-Härtung, 2026-12-06)
 
 ---
 
@@ -52,7 +52,7 @@ AAMS-Consumer-Repos konnten keine Upgrades korrekt durchführen:
 9. **MIGRATE** — Prüfe tool_detection-Beispiele auf Relevanz
 10. **MIGRATE** — Flagge "Removed"-Dateien zur Review (kein Auto-Delete)
 11. **Aktualisiere** — `.aams-version` und `_version_date`
-12. **FEEDBACK** — Erstelle anonymisierten Upgrade-Report als GitHub Issue an `ogerly/AAMS`
+12. **FEEDBACK (optional)** — Ein Report ist willkommen, nie erforderlich: Einladung + Kanal + was ein guter Report enthält (rein deskriptiv; kein Auto-Versand, kein Schalter)
 13. **Cleanup** — Lösche `.agent.json.bak` nach erfolgreichem Merge
 
 ### Schicht 3: Backup + Merge
@@ -62,6 +62,8 @@ AAMS-Consumer-Repos konnten keine Upgrades korrekt durchführen:
 - `runtime.model`, `runtime.provider` — LLM-Konfiguration
 - `permissions` — Zugriffsrechte
 - `memory` — LTM-Konfiguration
+- `feedback` — Kanal + Einladung (lokal gesetzt)
+- `bootstrap_rules` — Schalter wie `create_if_missing` (lokal gesetzt)
 
 **Blindes `curl -sO` würde alle Anpassungen löschen.**
 
@@ -72,11 +74,13 @@ AAMS-Consumer-Repos konnten keine Upgrades korrekt durchführen:
 4. Lokale Anpassungen zurückkopieren
 5. `.agent.json.bak` löschen
 
-### Schicht 4: Feedback-Loop
+### Schicht 4: Feedback (Einladung, kein Versand)
 
-**Anonymisierter Upgrade-Report als GitHub Issue an `ogerly/AAMS`**
+**Stand 2026-12-06 (WP-024 D1):** Der `feedback`-Block in `.agent.json` ist **rein deskriptiv** — eine Einladung, ein Kanal (`channel`) und ein Hinweis, was ein guter Report enthält (`useful_report_contains`). **Nichts wird automatisch versendet, es gibt keinen Schalter.** Der natürliche erste Report ist das erste Workpaper nach dem Init (System-Check) — lokal, im Repo; der Versand irgendwohin ist eine menschliche Entscheidung.
 
-**Titel:** `AAMS Upgrade Report — {OLD_VERSION} → {NEW_VERSION}`
+**Wenn** ein Report gesendet wird (menschliche Entscheidung):
+
+**Titel (Vorschlag):** `AAMS Upgrade Report — {OLD_VERSION} → {NEW_VERSION}`
 
 **Body:**
 ```markdown
@@ -96,11 +100,24 @@ AAMS-Consumer-Repos konnten keine Upgrades korrekt durchführen:
 > This report is anonymized. No repository name, secrets, tokens, or personal data is included.
 ```
 
-**Anonymisierung:**
+**Anonymität (bei gesendetem Report):**
 - **Ausschließen:** `repo_name`, `repo_url`, `author`, `GITHUB_TOKEN`, `secrets`, `api_keys`, `passwords`
 - **Maskieren:** `ghp_*`, `gho_*`, `ghs_*`, `ghr_*`, `*.key`, `*.pem` → `[REDACTED]`
 - **Optional:** Nur wenn `GITHUB_TOKEN` in `.env` vorhanden
 - **Niemals:** Repo-Name, Secrets, Tokens, persönliche Daten
+
+---
+
+## Vertrag und Profile (Stand 2026-12-06)
+
+Das Schema (`reference/AGENT_SCHEMA.json`) kennt **zwei Profile derselben Version**:
+
+| Profil | Datei | Charakter |
+|---|---|---|
+| `minimal` | Root-`.agent.json` (die adoptierbare Datei) | permissiv — das Repo darf deskriptive Sektionen ergänzen |
+| `full` | `reference/AGENT.json` (Shape-Referenz) | strict — die vollständige Form als Vorlage |
+
+**Rollen:** Wer AAMS adoptiert, holt sich die `minimal`-Datei (eine Datei, `curl`). Die `full`-Variante ist die Shape-Referenz — Beispielwerte sind dort explizit gekennzeichnet (`_example: true`). Der Validator (`WORKING/TOOLS/_selfcheck.py`) prüft beide Profile gegen das Schema.
 
 ---
 
@@ -115,7 +132,7 @@ Upgrade AAMS in diesem Repo. Führe folgende Schritte aus:
 2. WENN Version unterschiedlich:
    a. **Backup:** Kopiere lokale `.agent.json` nach `.agent.json.bak`
    b. **Lade Remote:** `curl -sO https://raw.githubusercontent.com/ogerly/AAMS/main/.agent.json`
-   c. **Merge:** Vergleiche `.agent.json.bak` mit neuer `.agent.json` — behalte lokale Anpassungen (z.B. identity, runtime, permissions)
+   c. **Merge:** Vergleiche `.agent.json.bak` mit neuer `.agent.json` — behalte lokale Anpassungen (z.B. identity, runtime, permissions, feedback, bootstrap_rules)
    d. Lies CHANGELOG.md von AAMS (Remote: `https://raw.githubusercontent.com/ogerly/AAMS/main/CHANGELOG.md`)
    e. Finde den Abschnitt für die neue Version
    f. Parse "Added" und "Changed" Sektionen für neue workspace.structure-Pfade
@@ -127,7 +144,7 @@ Upgrade AAMS in diesem Repo. Führe folgende Schritte aus:
       - `installed_date` = heute (YYYY-MM-DD)
       - `last_update` = heute
    k. Aktualisiere `_version_date` in `.agent.json` = heute (YYYY-MM-DD)
-   l. **FEEDBACK:** Erstelle anonymisierten Upgrade-Report als GitHub Issue an `ogerly/AAMS` (wenn `GITHUB_TOKEN` in `.env` vorhanden)
+   l. **FEEDBACK (optional):** Ein Report ist willkommen, nie erforderlich (Einladung + Kanal im `feedback`-Block) — der natürliche erste Report ist das erste Workpaper (System-Check); der Versand ist eine menschliche Entscheidung
    m. Lösche `.agent.json.bak` nach erfolgreichem Merge
 3. WENN keine neue Version: nichts tun
 
@@ -187,7 +204,7 @@ Berichte was passiert ist.
 
 1. **Nie blind überschreiben** — Immer Backup + Merge
 2. **Konventionen migrieren, nicht nur Zahlen** — Parse CHANGELOG "Added"/"Changed"
-3. **Feedback-Loop anonymisiert** — Kein Repo-Name, keine Secrets, keine Tokens
+3. **Feedback = Einladung, kein Versand** — kein Auto-Versand, kein Schalter; der natürliche erste Report ist das erste Workpaper (System-Check); Versand = menschliche Entscheidung (anonym, ohne Secrets)
 4. **Semver: nie runter** — Patch-Versionen für Bugfixes (2.3.0 → 2.3.1 → 2.3.2)
 5. **Kein Auto-Delete** — "Removed"-Dateien nur flaggen, nicht löschen
 6. **Migration loggen** — Alle Änderungen in DIARY/{YYYY-MM-DD}.md
@@ -204,8 +221,9 @@ Berichte was passiert ist.
 - [x] UPGRADE.md für Consumer-Repos erstellt
 - [x] README.md Upgrade-Prompt aktualisiert
 - [x] Consumer-Repos testen mit neuem Upgrade-Prompt — **Selbst-Adoption AAMS-Repo ✅ (2026-09-24, WP-018):** `WORKING/TEAM.md` via Upgrade-Pfad (`on_update` → MIGRATE, `create_if_missing`) angelegt = erster Consumer-Fall; externe Consumer-Repos noch offen
-- [ ] Feedback-Issues sammeln von Consumer-Repos
+- [ ] Feedback-Reports sammeln von Consumer-Repos
+- [x] AAMS-Härtung 2026-12-06 (WP-024): Feedback = Einladung ohne Versand (D1) · lokale Anpassungen vollständig incl. `feedback` + `bootstrap_rules` (D4) · 2 Profile (minimal/full) + Rollen + Validator (D5)
 
 ---
 
-> Letztes Update: 2026-09-24 — WH-011 Upgrade-System: 4-Schichten-Modell (Detection, Migration, Backup+Merge, Feedback). AAMS ist standardlos, beschreibt aber wie Consumer-Repos upgraden müssen. Semver: nie runter. **Selbst-Adoption AAMS-Repo ✅ (WP-018, D10): `WORKING/TEAM.md` via Upgrade-Pfad angelegt = erster Consumer-Test.**
+> Letztes Update: 2026-12-06 — WH-011 Upgrade-System: 4-Schichten-Modell (Detection, Migration, Backup+Merge, **Feedback als Einladung — kein Versand, kein Schalter**). Vertrag & Profile (minimal = adoptierbar, full = Shape-Referenz mit `_example`-Kennung). AAMS ist standardlos, beschreibt aber wie Consumer-Repos upgraden. Semver: nie runter. **Selbst-Adoption AAMS-Repo ✅ (WP-018, D10): `WORKING/TEAM.md` via Upgrade-Pfad angelegt = erster Consumer-Test.**

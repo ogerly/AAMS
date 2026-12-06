@@ -90,7 +90,7 @@ Health-Score 10/10 finalisieren.
 | Git-Tags | ✅ v2.2.0 |
 | Health-Score | **10/10** |
 
-## Rule
+## Ergebnis
 
 > **Health-Score 10/10 erreicht.**  
 > **Nächste Priorität: CHANGELOG.md v2.1.0 section.**
