@@ -180,7 +180,7 @@ AAMS schreibt keinen einzigen Durchsetzungsmechanismus vor — Implementierungen
     ├── WORKPAPER/     # Aktive Arbeitssessions
     │   └── closed/    # Archivierte Sessions
     ├── MEMORY/        # LTM-Index oder Vektorspeicher (z.B. ChromaDB)
-    ├── GUIDELINES/    # Coding-Standards, Architektur-Regeln
+    ├── GUIDELINES/    # Coding-Standards, Architektur-Konventionen
     ├── TOOLS/         # Projekt-spezifische Hilfsskripte
     └── DATABASE/      # Migrations, Scripts, Schema-Definitionen
 ```
@@ -417,7 +417,7 @@ Wenn ein Agent ein Repository klont und `AGENT.json` findet:
 1. Liest `workspace` → weiß sofort was zu tun ist
 2. Legt die Struktur automatisch an (`auto_create: true`)
 3. Führt Onboarding-Schritte aus
-4. Beginnt regelkonform zu arbeiten
+4. Beginnt entsprechend dem Manifest zu arbeiten
 
 #### Basis-Felder
 
@@ -438,14 +438,14 @@ Das `workspace.discovery`-Objekt ermöglicht eine optionale Container-Ebene für
 | `detection` | string | Pseudo-Code: wenn `container_dir/WORKING/` existiert, als effective root nutzen |
 | `fallback` | string | Fallback wenn Container fehlt (Standard: Wert von `workspace.root`) |
 
-**Regel:** Wenn `./WORKSPACE/WORKING/` im Repo-Root existiert, MUSS der Agent `WORKSPACE/WORKING/` als effective root für alle `workspace.structure`-Pfade verwenden. Sonst wird `./WORKING/` direkt genutzt. Der `entry_point` bleibt immer im Repo-Root.
+**Vorgabe:** Wenn `./WORKSPACE/WORKING/` im Repo-Root existiert, MUSS der Agent `WORKSPACE/WORKING/` als effective root für alle `workspace.structure`-Pfade verwenden. Sonst wird `./WORKING/` direkt genutzt. Der `entry_point` bleibt immer im Repo-Root.
 
 Dies ist rückwärtskompatibel: Repos ohne `WORKSPACE/`-Verzeichnis sind nicht betroffen.
 | `onboarding`        | object  | ⬜      | Schritte bei Ersteinrichtung |
-| `workpaper_rules`   | object  | ⬜      | Regeln für Workpaper-Erstellung und -Abschluss |
-| `code_hygiene`      | object  | ⬜      | Regeln für sauberen Code und saubere Repos |
-| `secrets_policy`    | object  | ⬜      | Regeln für den Umgang mit Credentials und Secrets |
-| `ltm_triggers`      | array   | ⬜      | Regeln wann Langzeitgedächtnis benutzt werden muss |
+| `workpaper_rules`   | object  | ⬜      | Konventionen für Workpaper-Erstellung und -Abschluss |
+| `code_hygiene`      | object  | ⬜      | Konventionen für sauberen Code und saubere Repos |
+| `secrets_policy`    | object  | ⬜      | Konventionen für den Umgang mit Credentials und Secrets |
+| `ltm_triggers`      | array   | ⬜      | Trigger, wann Langzeitgedächtnis benutzt werden muss |
 | `gitignore_patterns`| string[]| ⬜      | Patterns für .gitignore |
 
 #### `structure` — Ordner-Rollen
@@ -455,7 +455,7 @@ Dies ist rückwärtskompatibel: Repos ohne `WORKSPACE/`-Verzeichnis sind nicht b
 | `whitepapers`      | `./WORKING/WHITEPAPER`      | Langzeit-Dokumentation: Architektur, Entscheidungen, Standards |
 | `workpapers`       | `./WORKING/WORKPAPER`       | Aktive Arbeitssessions |
 | `workpapers_closed`| `./WORKING/WORKPAPER/closed`| Archivierte, abgeschlossene Sessions |
-| `guidelines`       | `./WORKING/GUIDELINES`      | Coding-Standards, Architektur-Regeln, Konventionen |
+| `guidelines`       | `./WORKING/GUIDELINES`      | Coding-Standards, Architektur-Konventionen |
 | `tools`            | `./WORKING/TOOLS`           | Projekt-spezifische Hilfsskripte und Werkzeuge |
 | `database`         | `./WORKING/DATABASE`        | Migrations, Scripts, Schema-Definitionen |
 | `memory`           | `./WORKING/MEMORY`          | LTM-Index oder Vektorspeicher (z.B. ChromaDB) |
@@ -468,7 +468,7 @@ Zusätzliche Rollen können frei definiert werden (das Schema erlaubt beliebige 
 
 - **Whitepaper-Index:** Projekte mit mehr als ein paar Whitepapers SOLLTEN eine `Whitepaper-Index.md` im Whitepapers-Ordner pflegen. Sie dient als Inhaltsverzeichnis mit Kategorien, Status und einer empfohlenen Lesereihenfolge. Ohne Index können Agenten nicht effizient durch 20+ Dokumente navigieren. Eine Vorlage ist unter `templates/whitepaper-index-template.md` bereitgestellt.
 
-- **Guidelines-Inhalt:** Der `guidelines`-Ordner enthält typischerweise Coding-Standards (Namenskonventionen, Auth-Patterns, Datenzugriffs-Regeln), Architektur-Regeln und Framework-spezifische Konventionen. Diese Dokumente sind projektspezifisch und werden von Menschen verfasst oder vom Agenten während des Onboardings abgeleitet. Beispiel: eine `DEV-Coding-Standards.md` die Auth-Patterns, Repository-Patterns, API-Konventionen und eine Checkliste für Code-Reviews definiert.
+- **Guidelines-Inhalt:** Der `guidelines`-Ordner enthält typischerweise Coding-Standards (Namenskonventionen, Auth-Patterns, Datenzugriffs-Konventionen), Architektur-Konventionen und Framework-spezifische Konventionen. Diese Dokumente sind projektspezifisch und werden von Menschen verfasst oder vom Agenten während des Onboardings abgeleitet. Beispiel: eine `DEV-Coding-Standards.md` die Auth-Patterns, Repository-Patterns, API-Konventionen und eine Checkliste für Code-Reviews definiert.
 
 #### `onboarding` — Ersteinrichtung
 
@@ -559,7 +559,7 @@ Beide Strategien sind gültig. Die Spec definiert **was** produziert wird, nicht
 
 #### `workpaper_rules` — Session-Hygiene
 
-Jedes Workpaper folgt festen Regeln. Dies ist das Ergebnis realer Praxiserfahrung: Ohne systematisches Datei-Tracking bleiben verwaiste Dateien, alter Code und nicht umgesetzte Cleanup-Entscheidungen nach Sessions übrig.
+Jedes Workpaper folgt einem festen Format. Dies ist das Ergebnis realer Praxiserfahrung: Ohne systematisches Datei-Tracking bleiben verwaiste Dateien, alter Code und nicht umgesetzte Cleanup-Entscheidungen nach Sessions übrig.
 
 | Feld                 | Typ     | Beschreibung |
 |----------------------|---------|--------------|
@@ -567,7 +567,7 @@ Jedes Workpaper folgt festen Regeln. Dies ist das Ergebnis realer Praxiserfahrun
 | `template_file`      | string  | Pfad zur Markdown-Vorlage für neue Workpapers (Vollversion) |
 | `template_file_quick`| string  | Pfad zu einer Kurzvorlage für kleine Fixes und schnelle Aufgaben |
 | `required_sections`  | string[]| Pflichtabschnitte (siehe unten) |
-| `file_tracking`      | object  | Datei-Protokoll-Regeln |
+| `file_tracking`      | object  | Datei-Protokoll-Konventionen |
 | `closing_checklist`  | string[]| Checkliste vor Abschluss |
 | `on_close`           | enum    | `move_to_closed` · `archive` · `delete` |
 
@@ -652,7 +652,7 @@ BBB_SHARED_SECRET: abc123xyz
 BBB_SHARED_SECRET: Siehe .env auf Server / Bitwarden Eintrag "BBB"
 ```
 
-#### `ltm_triggers` — Langzeitgedächtnis-Regeln
+#### `ltm_triggers` — Langzeitgedächtnis-Trigger
 
 Ohne verbindliche Trigger wird das LTM vergessen. Deshalb definiert AAMS explizite Auslöser:
 
@@ -690,11 +690,11 @@ memory.long_term.path       → WO das LTM liegt (abgeleitet von workspace.struc
 session.workpaper_path      → WO Workpapers liegen (abgeleitet von workspace.structure.workpapers)
 ```
 
-#### Pfad-Redundanz-Regel (SSOT)
+#### Pfad-Redundanz-Prinzip (SSOT)
 
 `workspace.structure` ist die **Single Source of Truth** für alle Pfade. Felder in anderen Sektionen (`memory.long_term.path`, `session.workpaper_path`, `memory.session.path`) dürfen dieselben Pfade enthalten, müssen aber konsistent sein.
 
-**Auflösungsregel bei Konflikten:**
+**Präzedenz bei Konflikten:**
 1. `workspace.structure` hat Vorrang
 2. Pfade in `memory` und `session` gelten als abgeleitete Werte
 3. Validatoren SOLLEN eine Warnung ausgeben wenn die Pfade divergieren
@@ -749,7 +749,7 @@ check-jsonschema --schemafile AGENT_SCHEMA.json AGENT.json
 
 Das JSON-Schema erzwingt folgendes über einfache Typ-Prüfung hinaus:
 
-| Regel | Wirkung |
+| Vorgabe | Wirkung |
 |-------|---------|
 | Root-Level `additionalProperties: false` | Falsch geschriebene Top-Level-Schlüssel (z.B. `"idntity"`) erzeugen einen Validierungsfehler. Nur deklarierte Sektionen und `_`-präfixierte Annotationen sind erlaubt. |
 | `endpoint` bedingt Pflicht | Für Tool-Typen `http`, `cli`, `python`, `shell` ist das Feld `endpoint` Pflicht. Für `mcp` ist es optional (discovery-basiert). |
@@ -763,7 +763,7 @@ Das JSON-Schema erzwingt folgendes über einfache Typ-Prüfung hinaus:
 
 Jede `AGENT.json` identifiziert ihre Version über `_spec: "AAMS/1.0"`.
 
-**Kompatibilitätsregeln:**
+**Kompatibilitäts-Vorgaben:**
 - **Minor-Updates** (z.B. 1.0 → 1.1): Additive Änderungen — neue optionale Felder. Bestehende AGENT.json-Dateien bleiben gültig.
 - **Major-Updates** (z.B. 1.x → 2.0): Breaking Changes möglich — Felder umbenannt, entfernt oder semantisch geändert. Migrationstool erforderlich.
 

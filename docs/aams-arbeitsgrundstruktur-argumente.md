@@ -49,8 +49,8 @@ Das Kreis-Modell regelt hervorragend **Wer–Wer**: wer koppelt wen, wer trägt 
 |---|---|
 | **Tool-agnostisch** (AAMS beschreibt, schreibt nichts vor — Manifest-Prinzip) | Jeder Kreis, jede Person, jeder Agent nutzt sein eigenes Tool (Claude, OpenCode, Cursor, lokale LLMs). Die Gemeinsamkeit ist die *Struktur*, nicht ein Vendor. |
 | **Lokal lauffähig** (eine Datei `.agent.json`, Markdown-only, zero-dependency) | Läuft über lokale Proxys und lokale Modelle — **keine Cloud-Pflicht, keine Datenabflüsse**. Data-Sovereignty für das ganze Netzwerk. |
-| **Drop-in & idempotent** (eine Datei + eine Leseregel) | Neuer Kreis, neues Repo, neue Gruppe: Grundstruktur steht in Minuten. Kein Zentral-System, kein Server, keine Berechtigungs-Hierarchie. |
-| **Dezentrale Einhaltung** (Guard-Pattern: AAMS sagt *was*, das Tool erzwingt *wie*) | Jeder Kreis erzwingt denselben Vertrag mit seinen eigenen Mitteln — gemeinsame Regel ohne zentrale Instanz. Passt exakt zu „Kopplung statt Befehl". |
+| **Drop-in & idempotent** (eine Datei + eine Lese-Konvention) | Neuer Kreis, neues Repo, neue Gruppe: Grundstruktur steht in Minuten. Kein Zentral-System, kein Server, keine Berechtigungs-Hierarchie. |
+| **Dezentrale Einhaltung** (Guard-Pattern: AAMS sagt *was*, das Tool erzwingt *wie*) | Jeder Kreis erzwingt denselben Vertrag mit seinen eigenen Mitteln — gemeinsame Konvention ohne zentrale Instanz. Passt exakt zu „Kopplung statt Befehl". |
 
 ### 3. Autonomie mit Ordnung — keine Chaos-Schwemme
 
@@ -95,7 +95,7 @@ Menschen koppeln über Anwesenheit. **Agenten koppeln über Dateien** — sie te
 |---|---|
 | *Overhead: Struktur kostet Zeit und Tokens pro Session.* | Bootstrap ist minimal und idempotent (eine Datei, Markdown-only). Und: die Kosten der Struktur sind klein gegen die Kosten *verlorener* Entscheidungen — das ist in der Praxis dieses Repos seit Februar 2026 nachweislich. |
 | *Disziplin: Agenten und Menschen halten Verträge nicht zuverlässig ein.* | Genau dafür gibt es das Guard-Pattern: Werkzeuge dürfen erst schreiben, nachdem der Vertrag gelesen wurde und ein Arbeitsdokument geöffnet ist. Der Rest ist Beobachtung über die abgelegten Dokumente. |
-| *Zwei Agenten schreiben gleichzeitig.* | Eine Regel: ein Schreibender pro Dokument; Git als neutraler Schlichter; „in Diskussion" = Status „beobachten". |
+| *Zwei Agenten schreiben gleichzeitig.* | Ein Prinzip: ein Schreibender pro Dokument; Git als neutraler Schlichter; „in Diskussion" = Status „beobachten". |
 | *Zu viel für kleine Aufgaben.* | AAMS skaliert runter: kleine Aufgabe = kurzes Dokument. Die Schichten sind Konvention, kein Zwang. |
 
 ---
@@ -103,11 +103,11 @@ Menschen koppeln über Anwesenheit. **Agenten koppeln über Dateien** — sie te
 ## Die 10-Minuten-Erklärung (für die Runde)
 
 1. **Ein Satz:** „Jeder arbeitet eigenständig — aber die Wahrheit liegt auf der Festplatte, nicht im Chat."
-2. **Eine Datei:** `.agent.json` + eine Leseregel = der Vertrag. Drop-in, kein Vendor, kein Server.
+2. **Eine Datei:** `.agent.json` + eine Lese-Konvention = der Vertrag. Drop-in, kein Vendor, kein Server.
 3. **Vier Schichten:** Arbeitsdokument (*jetzt*) · Whitepaper (*Wahrheit*) · Diary (*wann*) · Memory (*gelernt*).
-4. **Eine Regel gegen Verlust:** keine Entscheidung stirbt im Context — sie wird in die stabile Schicht gehoben.
-5. **Eine Regel gegen Chaos:** Lebenszyklen + Index + Max-5 — begrenzter, überblickbarer Raum.
-6. **Eine Regel gegen Widerspruch:** vor neuer Arbeit wird geprüft, ob eine alte Entscheidung dagegensteht.
+4. **Ein Prinzip gegen Verlust:** keine Entscheidung stirbt im Context — sie wird in die stabile Schicht gehoben.
+5. **Ein Prinzip gegen Chaos:** Lebenszyklen + Index + Max-5 — begrenzter, überblickbarer Raum.
+6. **Ein Prinzip gegen Widerspruch:** vor neuer Arbeit wird geprüft, ob eine alte Entscheidung dagegensteht.
 7. **Souveränität:** tool-agnostisch, lokal lauffähig, keine Cloud-Pflicht, Secrets-Policy.
 8. **Beweis aus der Praxis:** dieses AAMS-Repo selbst — 10 Whitepapers, 66+ Arbeitsdokumente, 150 Memory-Einträge, automatischer Health-Check, Upgrade-System 2.4.0 — alles auditierbar, nichts verloren.
 9. **Für euer Modell konkret:** Eure Leitplanken (Kein Durchgriff, freier Exit, Kopplung statt Befehl) bleiben unangetastet. AAMS liefert nur, was fehlt: das Gedächtnis — und für autonome Agenten die *einzige* Kopplungsgrundlage.

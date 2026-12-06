@@ -103,7 +103,7 @@ WORKING/TOOLS/skills/<tool-name>/
 └── ...
 ```
 
-**Regeln:**
+**Konventionen:**
 
 - Jeder Skill hat ein Datum (Erstellung + letztes Update)
 - Jeder Skill hat eine Version (semver oder Datum)

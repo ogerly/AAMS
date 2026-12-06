@@ -26,7 +26,7 @@ Alle READMEs, READ-AGENT.md, INDEX.md, CHANGELOG.md aktualisieren.
 
 ## Sprachquelle (DE = Quelle, EN/ZH = Übersetzung)
 
-Entscheidung (WP-017 D5, User-Regel bindend 2026-09-24):
+Entscheidung (WP-017 D5, User-Vorgabe bindend 2026-09-24):
 
 - **`README.md` (DE) ist die Quelle der Wahrheit.**
 - `README.en.md` und `README.zh.md` sind **vollständige Übersetzungen** der DE-README — keine eigenständigen Dokumente.

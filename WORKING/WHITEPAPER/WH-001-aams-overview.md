@@ -56,7 +56,7 @@ Komplettes Manifest mit allen Sektionen:
 - `memory` — Short-term / Long-term / Session
 - `session` — Workpaper-Erstellung, Logging, Audit
 - `tools` — externe Tools und API-Bindings
-- `workspace` — Struktur, Onboarding, Regeln, Code-Hygiene
+- `workspace` — Struktur, Onboarding, Konventionen, Code-Hygiene
 - `governance` — Contract-Version, Validierung, Review-Intervall
 
 ### Minimal: `.agent.json`
@@ -185,7 +185,7 @@ Langfristiges Ziel: AAMS wird zu einem **de-facto Standard** den jedes Agenten-F
 
 1. **Deklarativ** — Manifest beschreibt Struktur, Agent handelt
 2. **Idempotent** — mehrfaches Lesen ändert nichts
-3. **Nie löschen** — Bootstrap-Regeln erzeugen nur, vernichten nie
+3. **Nie löschen** — Bootstrap-Abläufe erzeugen nur, vernichten nie
 4. **Secret-frei** — keine Credentials in Manifesten, Workpapers oder LTM
 5. **Local-first** — funktioniert ohne Cloud, ohne externe Dienste
 6. **Portabel** — eine Datei, funktioniert in jedem Repo

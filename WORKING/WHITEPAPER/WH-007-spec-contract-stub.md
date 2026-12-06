@@ -14,7 +14,7 @@ Bei der AAMS/2.0-Reorientation (Spec→Contract, 2026-04-29) wurde `SPEC.md` zu 
 
 | Datei | Rolle | Inhalt |
 |---|---|---|
-| `reference/SPEC.md` | **Vollständige Spezifikation (kanonisch)** | 900+ Zeilen: Philosophy, Sections (`identity`, `runtime`, `permissions`, `memory`, `session`, `tools`, `workspace`), Compliance, Integration Patterns, LTM-Regeln. Trägt oben Canonical- + Naming-Banner (2026-10-17). |
+| `reference/SPEC.md` | **Vollständige Spezifikation (kanonisch)** | 900+ Zeilen: Philosophy, Sections (`identity`, `runtime`, `permissions`, `memory`, `session`, `tools`, `workspace`), Compliance, Integration Patterns, LTM-Konventionen. Trägt oben Canonical- + Naming-Banner (2026-10-17). |
 | `reference/CONTRACT.md` | **Redirect-Stub (Eintrittspunkt)** | 21 Zeilen: Umbenennungs-Banner + Verweis auf `reference/SPEC.md` + AAMS-Footer. |
 | `README.md` / `AGENTS.md` | Referenz | Verweisen auf `reference/CONTRACT.md` (neuer Name). |
 

@@ -233,7 +233,7 @@ Du möchtest AAMS in einem deiner Projekte einsetzen, hast Fragen oder eine Idee
 | `reference/AGENT_SCHEMA.json` | JSON-Schema mit **2 Profilen** (minimal/full) — validiert beide |
 | `reference/SPEC.md` | Vollständige Spezifikation |
 | `reference/CONTRACT.md` | Kompatibilitäts-Stub (Redirect von SPEC.md) |
-| `READ-AGENT.md` | AAMS-Kern — Session-Regeln (bei AAMS-Updates aktualisierbar) |
+| `READ-AGENT.md` | AAMS-Kern — Session-Konventionen (bei AAMS-Updates aktualisierbar) |
 | `PROJEKT-READ.md` | **Projektbereich** — projekteigene Anweisungen (bei Updates **nie** angetastet) |
 
 **Home-Repo vs. Adopter-Repo:** In diesem Repo (AAMS-Home) wird AAMS gebaut **und** eingesetzt — Updates sind Entwicklung (editieren → Version bumpen → Push) und werden auf sich selbst angewendet (Dogfooding). In Adopter-Repos: `.agent.json` per `curl` holen + `on_update` ausführen — dabei bleiben Projektdateien **100% unberührt** (nur fehlende Pfade werden angelegt).

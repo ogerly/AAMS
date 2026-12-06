@@ -176,7 +176,7 @@ AAMS intentionally does not prescribe a single enforcement mechanism — impleme
     ├── docs/          # Whitepapers (architecture, decisions, standards)
     ├── WORKPAPER/     # Active work sessions
     │   └── close/     # Archived sessions
-    ├── GUIDELINES/    # Coding standards, architecture rules
+    ├── GUIDELINES/    # Coding standards, architecture conventions
     ├── TOOLS/         # Project-specific helper scripts
     ├── DATABASE/      # Migrations, scripts, schema definitions
     └── AGENT-MEMORY/  # LTM vector store (e.g. ChromaDB)
@@ -352,7 +352,7 @@ These can conflict. For example:
 - `skills.capabilities` lists `"shell_execution"` (the agent has the skill)
 - `permissions.process.shell_execution` is `false` (the agent is not allowed to use it)
 
-**Resolution rule: Permissions are authoritative.**
+**Resolution principle: Permissions are authoritative.**
 
 1. A capability without the corresponding permission is **effectively disabled**. The agent declares it can do X, but the manifest forbids it.
 2. A permission without a matching capability is valid — the permission grants access, the agent simply may not have the skill to use it.
@@ -434,7 +434,7 @@ All path templates (`workpaper_path`, `naming_pattern`) support the following pl
 | `{agent}` | kebab-case   | `identity.name`, lowercased, spaces → hyphens       | `my-agent`     |
 | `{topic}` | kebab-case   | Session topic, set at workpaper creation time       | `fix-auth-bug` |
 
-**Rules:**
+**Conventions:**
 - `session.workpaper_path` MUST contain `{date}` and `{agent}` (enforced by schema `pattern`). `{topic}` is optional — use it for the fallback filename only when no topic is known yet.
 - `workspace.workpaper_rules.naming_pattern` SHOULD contain all three: `{date}`, `{agent}`, `{topic}`.
 - Custom placeholders (e.g. `{project}`) are permitted and resolved by the implementing runtime.
@@ -523,7 +523,7 @@ When an agent clones a repository and finds `AGENT.json`:
 1. Reads `workspace` → immediately knows what to do
 2. Creates the structure automatically (`auto_create: true`)
 3. Executes onboarding steps
-4. Begins working according to the rules
+4. Begins working according to the manifest
 
 #### Base Fields
 
@@ -544,14 +544,14 @@ The `workspace.discovery` object enables an optional container layer for monorep
 | `detection` | string | Pseudo-code: if `container_dir/WORKING/` exists, use it as effective root |
 | `fallback` | string | Fallback when container is absent (default: value of `workspace.root`) |
 
-**Rule:** If `./WORKSPACE/WORKING/` exists at repo root, the agent MUST use `WORKSPACE/WORKING/` as the effective root for all `workspace.structure` paths. Otherwise, `./WORKING/` is used directly. The `entry_point` always stays at repo root.
+**Principle:** If `./WORKSPACE/WORKING/` exists at repo root, the agent MUST use `WORKSPACE/WORKING/` as the effective root for all `workspace.structure` paths. Otherwise, `./WORKING/` is used directly. The `entry_point` always stays at repo root.
 
 This is backward-compatible: repos without a `WORKSPACE/` directory are unaffected.
 | `onboarding`        | object  | ⬜        | Steps for initial setup |
-| `workpaper_rules`   | object  | ⬜        | Rules for workpaper creation and closing |
-| `code_hygiene`      | object  | ⬜        | Rules for clean code and clean repos |
-| `secrets_policy`    | object  | ⬜        | Rules for handling credentials and secrets |
-| `ltm_triggers`      | array   | ⬜        | Rules for when long-term memory must be used |
+| `workpaper_rules`   | object  | ⬜        | Conventions for workpaper creation and closing |
+| `code_hygiene`      | object  | ⬜        | Conventions for clean code and clean repos |
+| `secrets_policy`    | object  | ⬜        | Conventions for handling credentials and secrets |
+| `ltm_triggers`      | array   | ⬜        | Triggers for when long-term memory must be used |
 | `gitignore_patterns`| string[]| ⬜        | Patterns for .gitignore |
 | `diary_path`        | string  | ⬜        | Path to the Diary folder (Temporal Context Layer) — default: `./WORKING/DIARY` |
 
@@ -562,7 +562,7 @@ This is backward-compatible: repos without a `WORKSPACE/` directory are unaffect
 | `whitepapers`       | `./WORKING/WHITEPAPER`        | Long-term documentation: architecture, decisions, standards |
 | `workpapers`        | `./WORKING/WORKPAPER`         | Active work sessions |
 | `workpapers_closed` | `./WORKING/WORKPAPER/closed`  | Archived, completed sessions |
-| `guidelines`        | `./WORKING/GUIDELINES`        | Coding standards, architecture rules, conventions |
+| `guidelines`        | `./WORKING/GUIDELINES`        | Coding standards, architecture conventions |
 | `tools`             | `./WORKING/TOOLS`             | Project-specific helper scripts and tools |
 | `database`          | `./WORKING/DATABASE`          | Migrations, scripts, schema definitions |
 | `memory`            | `./WORKING/MEMORY`            | LTM index or vector store (e.g. ChromaDB) |
@@ -576,7 +576,7 @@ Additional roles can be freely defined (the schema allows arbitrary string keys)
 
 - **Whitepaper Index:** Projects with more than a handful of whitepapers SHOULD maintain a `Whitepaper-Index.md` in the whitepapers folder. It serves as a table of contents with categories, status, and a suggested reading order. Without an index, agents cannot efficiently navigate 20+ documents. A template is provided at `templates/whitepaper-index-template.md`.
 
-- **Guidelines content:** The `guidelines` folder typically contains coding standards (naming conventions, auth patterns, data access rules), architecture rules, and framework-specific conventions. These documents are project-specific and written by humans or derived by the agent during onboarding. Example: a `DEV-Coding-Standards.md` that defines auth patterns, repository patterns, API conventions, and a checklist for code reviews.
+- **Guidelines content:** The `guidelines` folder typically contains coding standards (naming conventions, auth patterns, data access conventions), architecture rules, and framework-specific conventions. These documents are project-specific and written by humans or derived by the agent during onboarding. Example: a `DEV-Coding-Standards.md` that defines auth patterns, repository patterns, API conventions, and a checklist for code reviews.
 
 #### `onboarding` — Initial Setup
 
@@ -693,7 +693,7 @@ Both strategies are valid. The spec defines **what** is produced, not **when** t
 
 #### `workpaper_rules` — Session Hygiene
 
-Every workpaper follows strict rules. This is the result of real-world experience: without systematic file tracking, orphaned files, old code, and unresolved cleanup decisions remain after sessions.
+Every workpaper follows a fixed format. This is the result of real-world experience: without systematic file tracking, orphaned files, old code, and unresolved cleanup decisions remain after sessions.
 
 | Field                | Type    | Description |
 |----------------------|---------|-------------|
@@ -701,7 +701,7 @@ Every workpaper follows strict rules. This is the result of real-world experienc
 | `template_file`      | string  | Path to Markdown template for new workpapers (full version) |
 | `template_file_quick`| string  | Path to a short template for minor fixes and small tasks |
 | `required_sections`  | string[]| Required sections (see below) |
-| `file_tracking`      | object  | File protocol rules |
+| `file_tracking`      | object  | File protocol conventions |
 | `closing_checklist`  | string[]| Checklist items to verify before closing (see Standard Items below) |
 | `on_close`           | enum    | `move_to_closed` · `archive` · `delete` |
 
@@ -817,7 +817,7 @@ Defines **what** to scan for before writing any workpaper, whitepaper, or docume
 >
 > **Recommended enforcement path:** A `git pre-commit` hook that reads `forbidden_patterns` from `AGENT.json` and blocks commits containing matches. This works independently of any agent framework.
 
-#### `ltm_triggers` — Long-Term Memory Rules
+#### `ltm_triggers` — Long-Term Memory Triggers
 
 Without mandatory triggers, LTM gets forgotten. Therefore AAMS defines explicit triggers:
 
@@ -867,7 +867,7 @@ YYYY-MM-DD | WP: {workpaper-filename} | WH: {whitepaper if updated} | {other fil
 2. **Weekly rollup** — which documents/TOPICs were active this week
 3. **Monthly summary** — focus themes, activity volume
 
-**Rules:**
+**Conventions:**
 1. No content duplication — if it's in a Workpaper or Whitepaper, don't repeat it
 2. Every chain link must add unique value — Diary's value is the time axis
 3. Follow the pointer for details — Diary answers "when", Workpaper answers "what" and "how"
@@ -897,11 +897,11 @@ memory.long_term.path       → WHERE the LTM resides (derived from workspace.st
 session.workpaper_path      → WHERE workpapers reside (derived from workspace.structure.workpapers)
 ```
 
-#### Path Redundancy Rule (SSOT)
+#### Path Redundancy Principle (SSOT)
 
 `workspace.structure` is the **Single Source of Truth** for all paths. Fields in other sections (`memory.long_term.path`, `session.workpaper_path`, `memory.session.path`) may contain the same paths but must be consistent.
 
-**Conflict resolution rules:**
+**Conflict precedence:**
 1. `workspace.structure` takes precedence
 2. Paths in `memory` and `session` are treated as derived values
 3. Validators MUST warn when paths diverge between `workspace.structure` and derived fields (`memory.long_term.path`, `session.workpaper_path`, `memory.session.path`)
@@ -957,7 +957,7 @@ Projects adopting AAMS onto **existing structures** may not be able to follow ev
 ]
 ```
 
-**Rules:**
+**Conventions:**
 - `convention_path` — the default as defined in this spec
 - `actual_path` — what the project actually uses
 - `reason` — why (legacy, team preference, historical consistency)
@@ -984,7 +984,7 @@ AAMS uses `_`-prefixed fields as machine-ignored, human-readable annotations. Ev
 | `_migration`             | Migration history entry | `"Migrated from lancedb on 2026-02-22"` |
 | `_restricted_write_doc`  | Documents why a path is in `restricted_write` | `"Protected to prevent accidental mass-delete"` |
 
-**Rules:**
+**Conventions:**
 - `_`-prefixed fields have **no semantic effect**. Validators MUST ignore them for compliance checking.
 - They are preserved during `aams-migrate` — never stripped automatically.
 - Custom `_`-prefixed keys are permitted. Use a namespace prefix to avoid future collisions: `"_myapp_note": "..."` rather than `"_note": ".."`.
@@ -1096,7 +1096,7 @@ check-jsonschema --schemafile AGENT_SCHEMA.json AGENT.json
 
 The JSON Schema enforces the following beyond basic type checking:
 
-| Rule | Effect |
+| Provision | Effect |
 |------|--------|
 | Per-profile `additionalProperties: false` (full profile; the minimal profile is permissive on purpose — N1) | In the full profile, misspelled top-level keys (e.g. `"idntity"`) cause a validation error. Only declared sections and `_`-prefixed annotations are allowed. The minimal profile allows additional descriptive sections so adopting repos can extend the contract. |
 | `endpoint` conditionally required | For tool types `http`, `cli`, `python`, `shell`, the `endpoint` field is required. For `mcp`, it is optional (discovery-based). |
@@ -1110,7 +1110,7 @@ The JSON Schema enforces the following beyond basic type checking:
 
 Every `AGENT.json` identifies its version via `_spec: "AAMS/1.0"`.
 
-**Compatibility rules:**
+**Compatibility provisions:**
 - **Minor updates** (e.g. 1.0 → 1.1): Additive changes — new optional fields. Existing AGENT.json files remain valid.
 - **Major updates** (e.g. 1.x → 2.0): Breaking changes possible — fields renamed, removed, or semantically changed. Migration tool required.
 
