@@ -190,30 +190,22 @@
     },
 
     "security": {
-      "_doc": "Optional security metadata. Describes the security posture of the agent and its environment. All fields optional.",
-      "last_scan": "2026-04-29",
-      "scan_type": "dependency-vulnerability",
+      "_doc": "Optional security metadata (trust portability: the security history travels with the agent). All fields optional. All values MUST be your own real measurements — AAMS ships this structure EMPTY: fill in what applies to your environment, leave null / [] where it does not apply.",
+      "last_scan": null,
+      "scan_type": null,
       "findings": {
-        "_doc": "Security findings categorized by severity.",
-        "critical": 0,
-        "high": 0,
-        "medium": 1,
-        "low": 3
+        "_doc": "Security findings categorized by severity (your own scan results).",
+        "critical": null,
+        "high": null,
+        "medium": null,
+        "low": null
       },
-      "deployed_services": [
-        {
-          "_doc": "Services deployed by this agent.",
-          "name": "my-service",
-          "type": "api",
-          "version": "1.0.0",
-          "last_audit": "2026-04-29"
-        }
-      ],
+      "deployed_services": [],
       "behavioral_signals": {
-        "_doc": "Behavioral indicators of agent trustworthiness.",
-        "sessions_without_incident": 48,
+        "_doc": "Behavioral indicators of agent trustworthiness (measured, not assumed).",
+        "sessions_without_incident": null,
         "last_violation": null,
-        "trust_score": 0.97
+        "trust_score": null
       }
     },
 

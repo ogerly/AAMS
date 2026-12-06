@@ -456,7 +456,8 @@
   },
 
   "security": {
-    "_doc": "Optional security metadata. Describes the security posture of the agent and its environment. Trust-portability: security history travels with the agent.",
+    "_doc": "Optional security metadata. Describes the security posture of the agent and its environment. Trust-portability: security history travels with the agent. All fields optional. NOTE: all values below are EXAMPLES (this file is the full-shape reference) — never copy them into an adopted contract unmarked; the root .agent.json ships this block EMPTY.",
+    "_example": true,
     "last_scan": "2026-04-29",
     "scan_type": "dependency-vulnerability",
     "findings": {
