@@ -513,11 +513,7 @@
       "no_authorship": "GUARD-VERSTOSS: Kein Authorship-Header (BY:) im aktiven Workpaper. Erkennung: tool_detection + Runtime-Konfiguration — keine Eingabe nötig."
     },
     "implementation": {
-      "_doc": "Tool-specific implementations are local adaptations. See WORKING/TOOLS/ for reference implementations.",
-      "opencode": "WORKING/TOOLS/aams-guard-opencode.ts",
-      "cursor": "WORKING/TOOLS/aams-guard-cursor.md",
-      "claude": "WORKING/TOOLS/aams-guard-claude.md",
-      "copilot": "WORKING/TOOLS/aams-guard-copilot.md"
+      "_doc": "Tool-specific implementations are local adaptations: AAMS defines the gates (WHAT), each tool adapts locally (HOW). Any tool name is a valid key; values are local file paths. Reference implementations: WORKING/TOOLS/."
     },
     "status": "descriptive_only"
   },

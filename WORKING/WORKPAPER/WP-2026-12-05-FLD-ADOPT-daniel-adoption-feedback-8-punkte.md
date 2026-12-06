@@ -19,7 +19,7 @@
 | # | Punkt Daniel | Evidenz im Repo | Urteil | Fix (Vorschlag) |
 |---|---|---|---|---|
 | **1** | Feedback standardmäßig an | `.agent.json` → `agent_conventions.feedback.enabled: true` + `target_repo: ogerly/AAMS`; `on_update` Schritt 19: „FEEDBACK: Erstelle anonymisierten Upgrade-Report als GitHub Issue …" (nur an `GITHUB_TOKEN`-Anwesenheit gebunden, **nicht** an den Schalter); `UPGRADE.md` Schritt m ebenso | ✅ **Recht** — Schalter existiert, Text folgt ihm nicht („Modell folgt dem Satz, nicht dem Schalter") | `enabled: false` als Default; Schritt 19 + UPGRADE-m an den Schalter binden („nur wenn `feedback.enabled: true` **und** GITHUB_TOKEN vorhanden") |
-| **2** | Fehlende Guard-Dateien | `.agent.json` → `workspace.guard.implementation` nennt 4 Dateien (`opencode`, `cursor`, `claude`, `copilot`); in `WORKING/TOOLS/` existiert **nur** `aams-guard-opencode.ts` | ✅ **Recht** | **D2-Entscheidung:** (a) 3 kurze Referenz-Guards anlegen (je ~30 Zeilen, WH-009-Idiom: WHAT nicht HOW) oder (b) Mapping auf die 1 bestehende Referenz reduzieren + Satz „sonstige Tools: lokale Anpassung" (Vorschlag: **a**) |
+| **2** | Fehlende Guard-Dateien | `.agent.json` → `workspace.guard.implementation` nennt 4 Dateien (`opencode`, `cursor`, `claude`, `copilot`); in `WORKING/TOOLS/` existiert **nur** `aams-guard-opencode.ts` | ✅ **Recht** | **D2 ✅ (User-Entscheidung 2026-12-06):** Vendor-Keys aus Vertrag + Vollvariante + **Schema** entfernt (dort waren `opencode/cursor/claude/copilot` mit `additionalProperties: false` hartkodiert) → `implementation` ist jetzt eine offene Tool-Map (beliebige Tool-Namen), `_doc` toolneutral. Begründung: N1 (toolneutral, keine Vendor-Abhängigkeit; es gibt >3 Tools) — Daniels eigene Option „aus der Liste nehmen". 3 Dateien: **nicht** angelegt (User-Veto) |
 | **3** | „No confirmation needed" | `AGENTS.md:9` „Execute now. No confirmation needed."; `READ-AGENT.md:14` + `:211` „Start immediately. No confirmation needed." | ✅ **Recht** — und: **der Schalter existiert schon!** `.agent.json` → `workspace.bootstrap_rules.create_if_missing: true` (`idempotent`, `never_delete`) | Text an den Schalter binden: bei `create_if_missing: false` → „vorschlagen statt anlegen". Kein neuer Key nötig (Spec bleibt schlank) |
 | **4** | Upgrade behält Schalter nicht sicher | `UPGRADE.md` Schritt c: „behalte lokale Anpassungen (z.B. identity, runtime, permissions)" — `feedback` + `bootstrap_rules` fehlen | ✅ **Recht** (Liste nicht abschließend) | `agent_conventions.feedback` + `workspace.bootstrap_rules` ausdrücklich in die Liste aufnehmen (1 Zeile) |
 | **5** | **Schema und Datei passen nicht zusammen** | Schema `reference/AGENT_SCHEMA.json` `required: [_contract, identity, runtime, skills, permissions, memory, session, tools, workspace]`; **Wurzel-`.agent.json`** hat davon nur `workspace` (+`agent_conventions`, `team`, `_`-Felder); `reference/AGENT.json` erfüllt das Schema (alle Keys + `governance`, `file_safety`, `tool_detection`, `security`, `guard`, …). Beide tragen `_contract: AAMS/2.6.0` | ✅ **Recht — Kernbefund:** Zwei Manifest-Varianten derselben Version koexistieren; das Schema validiert nur die **Vollvariante** → die adoptierte Minimal-Datei ist nach unserem eigenen Schema „ungültig". `_selfcheck.py` validiert genau dieses Paar (und ist zudem kaputt, s. WP-023 F2) | **Spec-Integritäts-Fix #1:** Rollen klären (Wurzel = Minimal-Vertrag; reference = Vollvariante/Erweiterungs-Beispiel) + **Schema in zwei Profile** (minimal: `required: [_contract, workspace, agent_conventions]`, Erweiterungs-Keys optional) + README-Satz „welche Datei ist der Vertrag" + `_selfcheck.py` entsprechend |
@@ -40,7 +40,7 @@
 | 🔴 2 | **P7** | `security`-Block in Wurzel-`.agent.json` als Beispiel markieren (`_example` + Platzhalter) oder auslagern | klein | **Vertrauen** (Bestätigung WP-023 F7) |
 | 🔴 3 | **P1** | `feedback.enabled: false` + Text-Schalter-Bindung (on_update 19, UPGRADE m) | klein | **Verhalten/Erwartung** fremder Repos |
 | 🟠 4 | **P8b** | 4 veraltete Namens-Zeilen in READ-AGENT.md (76, 81, 235, 373) | winzig | Konsistenz |
-| 🟠 5 | **P2** | 3 Guard-Referenzdateien anlegen **oder** Mapping ehrlich machen (D2) | klein–mittel | Vollständigkeit `guard.implementation` |
+| ✅ 5 | **P2** | ~~3 Guard-Referenzdateien anlegen~~ → **Vendor-Keys entfernt, Schema → offene Tool-Map (D2 ✅, 2026-12-06)** | erledigt | Vollständigkeit `guard.implementation` |
 | 🟡 6 | **P3** | AGENTS.md/READ-AGENT-Text an `bootstrap_rules.create_if_missing` binden | winzig | Erwartungs-Kontrolle |
 | 🟠 7 | **P4** | UPGRADE Schritt c: `feedback` + `bootstrap_rules` in „lokale Anpassungen" | winzig | Upgrade-Korrektheit |
 | 🟡 8 | **P6** | Schema: `runtime.provider` + `null`/`"unset"` | winzig | Adoption (Vollvariante) |
@@ -75,7 +75,7 @@
 ## 5. Decisions (alle Vorschläge — User-Freigabe ausstehend)
 
 - **D1** — P1: `feedback.enabled: false` (Default) + Schalter-Bindung in `on_update` (Schritt 19) + `UPGRADE.md` (Schritt m). → *Vorschlag: ja.*
-- **D2** — P2: **3 Guard-Referenzdateien anlegen** (`aams-guard-cursor.md`, `aams-guard-claude.md`, `aams-guard-copilot.md`, je ~30 Zeilen) — Alternative: Mapping auf nur OpenCode + „lokale Anpassung"-Hinweis. → *Vorschlag: anlegen.*
+- **D2** ✅ — P2: **Vendor-Keys „aus der Liste genommen"** (User-Entscheidung 2026-12-06, Veto gegen „anlegen"): `.agent.json` + `reference/AGENT.json`: `guard.implementation` = nur `_doc` (toolneutral, WHAT/HOW-Satz + `WORKING/TOOLS/`-Pointer); `reference/AGENT_SCHEMA.json`: `implementation` von geschlossener 4-Tool-Liste (`additionalProperties: false`) → **offene Tool-Map** (`additionalProperties: {type: string}`). Begründung: N1 toolneutral — keine Abhängigkeit zu Frontier-Tools; >3 Tools existieren; die 3 Pfade zeigten auf **nicht existierende** Dateien und existieren in adoptierenden Repos ohnehin nicht. Verifiziert: beide JSONs parsebar, Vollvariante validiert gegen neues Schema, Probe-Key `gemini-cli` akzeptiert, `validate_tools` 0 ERROR. ⚠️ Abweichung zur bereits gesendeten Daniel-Antwort („legen an") → Issue #68 Punkt 2 korrigiert, Kurz-Korrekturtext für Daniel siehe §7.
 - **D3** — P3: AGENTS.md/READ-AGENT.md-Texte an `bootstrap_rules.create_if_missing` binden (Modus „vorschlagen statt anlegen"). → *Vorschlag: ja.*
 - **D4** — P4: UPGRADE.md Schritt c: `feedback` + `bootstrap_rules` in „lokale Anpassungen". → *Vorschlag: ja.*
 - **D5** — P5: **Schema → 2 Profile** (minimal/voll) + Rollen-Klärung (README + Header) + `_selfcheck.py`-Reparatur (gemeinsam mit WP-023 D2). → *Vorschlag: ja — Spec-Integrität, Top-Priorität.*
@@ -96,15 +96,18 @@
 | UPDATE | `WORKING/WORKPAPER/INDEX.md` (WP-019 → observe, WP-024 → offen, Fußzeile) | ✅ |
 | UPDATE | `WORKING/MEMORY/ltm-index.md` (#173) + `WORKING/DIARY/2026-12.md` ((13)) | ✅ |
 | CREATE (extern, D9 ✅) | **GitHub [Issue #68](https://github.com/ogerly/AAMS/issues/68)** — „Adoption-Feedback (labs.ooo): 8 Punkte aus Stand b1c5af4 — Status & Fix-Plan", Labels `spec` + `field-report`, 8 Checkpoints (je mit Evidenz + Fix) + Top-3 + Daniel-Invite „Ergänzt gerne, was fehlt" | ✅ |
+| UPDATE (D2 ✅, 2026-12-06) | `.agent.json` + `reference/AGENT.json` (`guard.implementation` → toolneutral `_doc`, Vendor-Keys raus) · `reference/AGENT_SCHEMA.json` (`implementation` → offene Tool-Map) — Proof: JSON-Parity, `jsonschema` ✅, Probe `gemini-cli` ✅, `validate_tools` 0 ERROR | ✅ |
+| UPDATE (extern, D2 ✅) | **GitHub Issue #68** — Punkt 2: Fix „anlegen" → „aus der Liste genommen" (toolneutral), Status ✅ | ✅ |
 | (alle Repo-Fixes aus §3 ausstehend — D1–D8 User-Freigabe) | — | ⏸ |
 
 ## 7. Nächste Schritte
 
-1. **User:** D1–D8 + D10 freigeben (v. a. D5 Schema-Profile + D7 Beispielwerte) — **D9 ✅ erledigt (Issue #68)**, Antwort an Daniel vom User gesendet.
+1. **User:** D1, D3–D8 + D10 freigeben (v. a. D5 Schema-Profile + D7 Beispielwerte) — **D2 ✅ + D9 ✅ erledigt**, Antwort an Daniel vom User gesendet.
+1a. **User (optional, höflich):** Kurz-Korrektur zu Punkt 2 an Daniel senden (Antwort wurde vor der D2-Entscheidung gesendet): *„Kurz zu Punkt 2: nach eurem Feedback haben wir die vier Tool-Dateien nicht angelegt, sondern aus der Liste genommen — der Vertrag ist jetzt toolneutral (beliebiges Tool darf seinen eigenen Guard local definieren). Das Schema erlaubt das jetzt ebenfalls. Issue #68 habe ich entsprechend aktualisiert."* (liegt im Rahmen seiner eigenen Option „anlegen **oder** aus der Liste nehmen")
 2. Nach Freigabe (1 Session): §3-Dringlichkeitsliste abarbeiten (🔴1–3 zuerst), `wiki_lint` + `validate_tools` + reparierter `_selfcheck` als Abschluss-Proof (0 ERROR), Antwort an Daniel versenden (Entwurf §4) + Issue-Link.
 3. **Verbindung WP-023:** D7 (Beispielwerte) ist Teil von WH-013/„Kette der Wahrheit" (T3-Beispiel) — bei WH-013 als erledigt vermerken; D5 (Schema) liefert die „Verifizierbarkeit" (T1/T2-Basis) für WH-013.
 4. **Adoption-Tracking:** labs.ooo als erstes externes Adopter-Repo notieren (SHOWCASE-Kandidat nach deren Go).
 
 ---
 
-> **Letztes Update:** 2026-12-05 — Erzeugung (Check + Antwort-Entwurf + Dringlichkeitsliste; alle D-Vorschläge ausstehend).
+> **Letztes Update:** 2026-12-06 — **D2 ✅** (User-Entscheidung: Vendor-Keys aus Vertrag/Vollvariante/Schema entfernt, `implementation` → offene Tool-Map; Issue #68 Punkt 2 ✅; Proof: jsonschema + validate_tools). Offen: D1, D3–D8, D10.

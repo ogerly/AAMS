@@ -509,16 +509,8 @@
         },
         "implementation": {
           "type": "object",
-          "description": "Tool-specific implementations are local adaptations. See WORKING/TOOLS/ for reference implementations.",
-          "properties": {
-            "_doc":        { "type": "string" },
-            "opencode":    { "type": "string" },
-            "cursor":      { "type": "string" },
-            "claude":      { "type": "string" },
-            "copilot":     { "type": "string" }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
+          "description": "Tool-specific implementations are local adaptations. Keys are tool names (arbitrary); values are local file paths. Reference implementations: WORKING/TOOLS/.",
+          "additionalProperties": { "type": "string" }
         },
         "status": {
           "type": "string",
