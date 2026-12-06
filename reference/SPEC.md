@@ -1080,6 +1080,8 @@ A single leak is sufficient for full compromise.
 
 ## Validation
 
+> **Two profiles, one version.** AAMS defines two manifest profiles of the same version: `minimal` (the adoptable contract — root `.agent.json`) and `full` (the extended variant — `reference/AGENT.json`). The schema ships both as named profiles (`$defs.minimal`, `$defs.full`); a document is valid if it satisfies at least one (`anyOf`). For precise errors, validate a file against its named profile.
+
 ```bash
 # With ajv (Node.js)
 npm install -g ajv-cli
@@ -1096,7 +1098,7 @@ The JSON Schema enforces the following beyond basic type checking:
 
 | Rule | Effect |
 |------|--------|
-| Root-level `additionalProperties: false` | Misspelled top-level keys (e.g. `"idntity"`) cause a validation error. Only declared sections and `_`-prefixed annotations are allowed. |
+| Per-profile `additionalProperties: false` (full profile; the minimal profile is permissive on purpose — N1) | In the full profile, misspelled top-level keys (e.g. `"idntity"`) cause a validation error. Only declared sections and `_`-prefixed annotations are allowed. The minimal profile allows additional descriptive sections so adopting repos can extend the contract. |
 | `endpoint` conditionally required | For tool types `http`, `cli`, `python`, `shell`, the `endpoint` field is required. For `mcp`, it is optional (discovery-based). |
 | `workpaper_path` pattern | Must contain `{date}` and `{agent}` placeholders (`pattern: ".*\\{date\\}.*\\{agent\\}.*"`). |
 | `on_close: "move_to_closed"` dependency | When `workpaper_rules.on_close` is `"move_to_closed"`, `workspace.structure.workpapers_closed` becomes required. Without a defined archive path, the close behavior is undefined. |

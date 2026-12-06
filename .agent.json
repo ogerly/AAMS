@@ -1,7 +1,9 @@
 {
   "_spec": "AAMS-MINI/1.0",
   "_spec_note": "DEPRECATED — use _contract. _spec retained for backward compatibility with AAMS/1.x tooling.",
-  "_doc": "Minimal Autonomous Agent Manifest Specification for workspace and documentation conventions. Drop this file into any repository. Idempotent: safe to read multiple times.",
+  "_doc": "AAMS minimal contract (profile 'minimal') — the adoptable file: drop this into any repository. Describes workspace + documentation conventions and the session protocol; it describes, it does not enforce (N1). Full variant: reference/AGENT.json (profile 'full'). Schema (2 profiles): reference/AGENT_SCHEMA.json. Idempotent: safe to read multiple times.",
+  "_profile": "minimal",
+  "_home_repo": "This file is the AAMS source contract. In the AAMS home repo (github.com/ogerly/AAMS) updates are development (edit the spec → bump _contract → CHANGELOG → push) and are self-applied (dogfooding: run on_update on its own WORKING/). The home repo does not bootstrap itself: its root files (AGENTS.md, READ-AGENT.md, PROJEKT-READ.md, .agent.json) are product files maintained by the builders. The on_first_entry protocol applies to adopting repos.",
   "_source": "https://github.com/ogerly/AAMS",
   "_contract": "AAMS/2.6.0",
   "_version_date": "2026-09-23",
@@ -66,9 +68,11 @@
       "idempotent": true,
       "create_if_missing": true,
       "never_delete": true,
-      "on_entry_point_missing": "create READ-AGENT.md with project scan summary",
+      "on_entry_point_missing": "create READ-AGENT.md (AAMS core) + PROJEKT-READ.md (project-specific, template) if missing — the project scan summary becomes the first workpaper (system check)",
       "agents_md": "create AGENTS.md if missing — bridges AAMS to Copilot, Cursor, Claude Code, Codex, Windsurf and all AGENTS.md-compatible tools",
       "copilot_instructions": "create .github/copilot-instructions.md pointing to AGENTS.md",
+      "project_read_file": "./PROJEKT-READ.md",
+      "_project_read_doc": "Project-specific instructions (own rules, conventions, status). Referenced from READ-AGENT.md. NEVER overwritten by AAMS updates — unlike READ-AGENT.md (AAMS core, updatable).",
       "team_file": "./WORKING/TEAM.md",
       "_team_file_doc": "Dynamic team roster (who works here: name optional, type human|agent, tool, model, capability local|frontier). Created idempotently (create_if_missing) — present from day 1, team or solo, zero difference. See team.roster.",
       "ltm_markdown_threshold": 100,
@@ -234,17 +238,21 @@
     "_doc": "Agent behavior conventions and session lifecycle patterns. Describes typical workflows — not prescriptive rules.",
     "on_first_entry": [
       "0. PRE-CHECK: If WORKING/WORKPAPER/ already contains workpapers, STOP — run on_session_start instead.",
-      "1. Read READ-AGENT.md (if exists)",
+      "1. Read READ-AGENT.md (if exists) and PROJEKT-READ.md (if exists — project-specific instructions).",
       "1a. DISCOVERY: If ./WORKSPACE/WORKING/ exists, use it as effective root for all WORKING/ paths. Otherwise use ./WORKING/ directly.",
-      "2. Create all workspace.structure folders if missing",
-      "3. Scan repository → write first workpaper with sections: session_goal, repository_inventory (file tree + status), key_findings (from README + docs), open_questions, file_protocol, next_steps",
-      "4. Create READ-AGENT.md if missing",
-      "5. Index existing documentation into memory"
+      "2. OBERSTE REGEL (top rule): the existing project is NOT modified during initialization — it is only captured and documented. No changes to project files, no new project files. AAMS creates only its own WORKING/ structure and its own entry files.",
+      "3. Create all workspace.structure folders if missing (idempotent, create_if_missing, never_delete).",
+      "4. CAPTURE: Scan the repository — including nesting (Verschachtelungen), interfaces (Schnittstellen), repos and commits, i.e. the project's history — and create whitepaper(s) with the state that really exists and runs. Larger, more complex projects: one whitepaper per technical area + WHITEPAPER/INDEX.md as table of contents of the whitepaper folder.",
+      "5. MEMORY: Summarize the collected project history (interfaces, repos, commits, nesting) as ONE init block in WORKING/MEMORY/ (LTM).",
+      "6. First workpaper = SYSTEM CHECK (may be detailed): setup status, repository inventory, discovered errors, problems and inconsistencies, open questions, file protocol, next steps.",
+      "7. Create READ-AGENT.md (AAMS core) and PROJEKT-READ.md (project-specific, template) if missing.",
+      "8. ASK THE HUMAN: acceptance (Abnahme) of the created whitepapers — whitepapers are stable architecture truth and count as such only after acceptance.",
+      "9. Index existing documentation into memory."
     ],
     "first_workpaper_sections": [
-      "session_goal",
+      "setup_status",
       "repository_inventory",
-      "key_findings",
+      "discovered_errors_problems_inconsistencies",
       "open_questions",
       "file_protocol",
       "next_steps"
@@ -252,7 +260,7 @@
     "on_session_start": [
       "0. VERSION-CHECK: Compare _contract (priority) with local ./.aams-version.installed_version AND _version_date with ./.aams-version.installed_date. If either differs, execute on_update. If _contract not present, compare _spec (legacy fallback).",
       "0a. FALLBACK: If version discrepancy detected, execute on_update before continuing.",
-      "1. Read READ-AGENT.md",
+      "1. Read READ-AGENT.md + PROJEKT-READ.md (if exists)",
       "2. Query memory for session topic",
       "3. RFL — Reflection: Determine TOPIC tag for this session. Stage 1: scan WORKPAPER/closed/ for *-{TOPIC}-*. Stage 2: use LTM results. Stage 3: read last closed workpaper. If prior decision conflicts with current goal, flag in workpaper under '## ⚠ RFL Consistency Flag' with source, resolution.",
       "4. Open or create workpaper for this session (naming: {DATE}-{TOPIC}-{SUBTOPIC}-{description}.md)"
@@ -262,42 +270,38 @@
       "2. Update Whitepapers if session contains architectural decisions (knowledge chain: WP → WH → LTM — never skip)",
       "3. Ingest workpaper into memory (after Whitepapers are current — ensures LTM learns fresh truth, not stale WP)",
       "4. Move workpaper to closed/",
-      "5. Update READ-AGENT.md if architecture changed"
+      "5. Update READ-AGENT.md (AAMS core) if architecture changed — project-specific changes go to PROJEKT-READ.md"
     ],
     "on_update": [
+      "OBERSTE REGEL (top rule): existing project files are NEVER overwritten or modified by an AAMS update. AAMS manages only its own files (this contract, READ-AGENT.md, INDEX.md, DIARY/, .aams-version) — append-only where possible. PROJEKT-READ.md (project area) is NEVER touched. Missing structure paths are created only if missing (create_if_missing, never_delete).",
       "Compare `_contract` (priority) or `_spec` (legacy fallback) version with local .aams-version",
       "If discrepancy detected: read CHANGELOG.md section for new version",
       "Parse CHANGELOG 'Added' and 'Changed' sections for new workspace.structure paths and conventions",
-      "For Minor-Bump (1.x → 1.y): write READ-CHANGELOG.md with new features",
+      "For Minor-Bump (1.x → 1.y): create READ-CHANGELOG.md if missing (otherwise append) with new features — never overwrite existing content",
       "For Major-Bump (x.0 → y.0): inform about potential Breaking Changes, read MIGRATIONS.md",
       "MIGRATE: Create all new workspace.structure paths in local repo if missing (e.g. WORKING/TOOLS/skills/, workpapers_observe)",
       "MIGRATE: TEAM.md — create ./WORKING/TEAM.md if missing (idempotent, create_if_missing). Team or solo: zero difference. Never overwrites an existing roster.",
-      "MIGRATE: Apply new conventions described in CHANGELOG (e.g. new folder structures, skill definitions, detection patterns)",
-      "MIGRATE: Check if new tool_detection examples are relevant for this repo — if so, implement passive detection",
+      "MIGRATE: Apply new conventions described in CHANGELOG (e.g. new folder structures, skill definitions, detection patterns) — inside WORKING/ and AAMS-owned files only, never project files",
+      "MIGRATE: Check if new tool_detection examples are relevant for this repo — if so, note it in PROJEKT-READ.md (project area) or implement as AAMS-owned files; never modify project files",
       "MIGRATE: If CHANGELOG mentions 'Removed' files that exist in local repo — flag for review (do NOT auto-delete)",
       "INDEX: Prüfen ob WHITEPAPER/INDEX.md existiert — falls nicht, erstellen + bestehende Whitepapers indexieren",
       "INDEX: Prüfen ob WORKPAPER/INDEX.md existiert — falls nicht, erstellen + bestehende Workpapers indexieren",
       "INDEX: Bei neuem Whitepaper/Workpaper: entsprechende INDEX.md aktualisieren",
       "INDEX: Max-5-Regel prüfen — mehr als 5 offene Workpapers? Falls ja: Warnung + Vorschlag zum Schliessen",
-      "Write updated READ-AGENT.md with new conventions and structure",
-      "Set .aams-version in target repo to new version",
-      "Update _version_date in .agent.json to current date (YYYY-MM-DD)",
-      "Log migration actions in DIARY/{YYYY-MM-DD}.md: which paths created, which conventions applied",
-      "FEEDBACK: Erstelle anonymisierten Upgrade-Report als GitHub Issue an ogerly/AAMS (wenn GITHUB_TOKEN vorhanden)"
+      "Update READ-AGENT.md (AAMS core) with new conventions and structure — AAMS-owned, updatable. PROJEKT-READ.md (project-specific) is NEVER touched by AAMS updates.",
+      "Set .aams-version in target repo to new version (AAMS-owned version marker)",
+      "Update _version_date in .agent.json to current date (YYYY-MM-DD) (AAMS-owned)",
+      "Log migration actions in DIARY/{YYYY-MM-DD}.md: which paths created, which conventions applied (append-only)"
     ],
     "feedback": {
-      "_doc": "Anonymized upgrade feedback sent to AAMS repo as GitHub Issue. No secrets, no repo names, no personal data included.",
-      "enabled": true,
-      "target_repo": "ogerly/AAMS",
-      "issue_title": "AAMS Upgrade Report — {VERSION} → {NEW_VERSION}",
-      "issue_body": "### Upgrade Summary\n\n- **Installed Version:** {OLD_VERSION}\n- **New Version:** {NEW_VERSION}\n- **Upgrade Date:** {DATE}\n- **Migration:** {MIGRATION_SUMMARY}\n- **New Paths Created:** {PATHS_LIST}\n- **Convention Changes:** {CONVENTION_CHANGES}\n- **Removed Files Flagged:** {REMOVED_FILES_LIST}\n- **Issues Encountered:** {ISSUES}\n\n---\n\n> This report is anonymized. No repository name, secrets, tokens, or personal data is included.",
-      "anonymization_rules": {
-        "exclude_fields": ["repo_name", "repo_url", "author", "GITHUB_TOKEN", "secrets", "api_keys", "passwords"],
-        "mask_patterns": ["ghp_*", "gho_*", "ghs_*", "ghr_*", "*.key", "*.pem"],
-        "replace_with": "[REDACTED]"
-      },
-      "optional": true,
-      "skip_if_no_token": true
+      "_doc": "Feedback is welcome, never required, and is NEVER sent automatically — there is no switch and no auto-send. If something did not work, was unclear, or caused problems: a short report helps. Never include secrets or project names. The natural first report is the first workpaper after AAMS initialization (system check) — local, in the repo; sending it anywhere is a human decision.",
+      "channel": "https://github.com/ogerly/AAMS/issues",
+      "useful_report_contains": [
+        "what did not work or was unclear",
+        "tool + model",
+        "AAMS version (from _contract)"
+      ],
+      "_local_adaptation": "channel is a local adaptation — replace it with your team's own address if desired."
     },
     "version_detection": {
       "_doc": "Mechanism to detect if .agent.json has been updated via curl. Compare _contract (priority) with stored .aams-version. _spec (legacy fallback) used only if _contract not present. Since 2.3.1: also compare _version_date with .aams-version.installed_date.",

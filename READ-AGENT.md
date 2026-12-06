@@ -15,6 +15,19 @@ Start immediately. No confirmation needed.
 
 ---
 
+## File zones (update-safe)
+
+| File | Zone | On AAMS update |
+|---|---|---|
+| `.agent.json` | AAMS core (profile "minimal") | updatable (AAMS-owned) |
+| `READ-AGENT.md` (this file) | AAMS core | updatable (AAMS-owned) |
+| `PROJEKT-READ.md` | **project area** | **never touched** — project-specific instructions |
+
+**Rule:** project-specific instructions go into `PROJEKT-READ.md` — never into this file (it may be overwritten on update).
+**Home repo:** this repo is the AAMS home repo — AAMS is built here *and* used here; the home-repo rule is in `PROJEKT-READ.md`.
+
+---
+
 ## What this project is
 
 **AAMS — Autonomous Agent Manifest Specification**  
@@ -212,13 +225,16 @@ Dies ermöglicht RFL-Pattern-Matching ohne manuelle Registry-Pflege.
 
 ---
 
-### On first entry (Onboarding)
-1. Read this file fully
-2. Check: does `WORKING/` structure exist? → if not: create all folders
-3. Scan entire repository → write first workpaper  
-   Minimum sections: **session goal · repository inventory** (file tree + status) **· key findings** (from README/docs) **· open questions · file protocol · next steps**
-4. Create `READ-AGENT.md` if missing
-5. Index existing documentation into `WORKING/MEMORY/`
+### On first entry (Onboarding — for adopting repos)
+1. Read this file fully + `PROJEKT-READ.md` (if it exists — project-specific instructions)
+2. **Top rule: the existing project is NOT modified** — it is only captured and documented. No changes to project files, no new project files. AAMS creates only its own `WORKING/` structure and its own entry files.
+3. Check: does the `WORKING/` structure exist? → if not: create all folders (idempotent, create_if_missing, never_delete)
+4. **Capture:** scan the repository — including nesting, interfaces, repos, commits (the project's history) — and create whitepaper(s) with the state that really exists and runs. Complex projects: one whitepaper per technical area + `WHITEPAPER/INDEX.md` as table of contents of the whitepaper folder
+5. **Memory:** summarize the collected project history (interfaces, repos, commits, nesting) as ONE init block in `WORKING/MEMORY/` (LTM)
+6. **First workpaper = SYSTEM CHECK** (may be detailed): setup status · repository inventory · discovered errors, problems and inconsistencies · open questions · file protocol · next steps
+7. Create `READ-AGENT.md` (AAMS core) + `PROJEKT-READ.md` (project-specific, template) if missing
+8. **Ask the human: acceptance (Abnahme) of the created whitepapers** — whitepapers are stable architecture truth and count as such only after acceptance
+9. Index existing documentation into `WORKING/MEMORY/`
 
 ---
 
@@ -237,6 +253,15 @@ Dies ermöglicht RFL-Pattern-Matching ohne manuelle Registry-Pflege.
 ### Compatibility with native agent task systems
 
 Agents may maintain their own internal task tracking (e.g., `.gemini/brain/`, Copilot todos, Cursor composer history). The AAMS workpaper is the **canonical audit trail** — it is the single source of truth for what happened in a session. Agent-internal systems are supplementary and optional. If in doubt: the workpaper wins.
+
+---
+
+### Feedback (welcome, never required)
+
+- **No switch, no auto-send:** AAMS never sends anything automatically — there is no boolean and no imperative instruction anywhere.
+- If something did not work, was unclear, or caused problems: a short report is welcome — channel in `agent_conventions.feedback.channel` (ogerly/AAMS issues) or directly to the maintainers.
+- Useful in a report: what exactly, which tool + model, which AAMS version. **Never: secrets, project names.**
+- The natural first report: the first workpaper after initialization (system check) — local, in the repo. Sending it anywhere is a human decision.
 
 ---
 
@@ -291,8 +316,8 @@ No Python, no ChromaDB needed. Works on any fresh repo.
 
 #### Track B — Vector store (ChromaDB, requires Python)
 
-> ⚠️ **NICHT `wsl python3`, `python`, oder System-Python verwenden.**  
-> Nur das `.venv` im Workspace-Root enthält `chromadb`.
+> Use the project's Python environment that has `chromadb` installed.  
+> (In this repo: the `.venv` in the workspace root — see `PROJEKT-READ.md`.)
 
 **Query (Sessionstart):**
 ```powershell

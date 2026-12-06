@@ -35,7 +35,7 @@ WORKING/            → Arbeitsstruktur (angelegt nach AGENT.json)
 - **Workspace-getrieben** — ein Agent bekommt eine definierte Arbeitsstruktur, nicht nur Regeln
 - **Kontinuität** — Langzeitgedächtnis, Workpapers und Audit-Trails sichern den Kontext über Sessions hinweg
 - **Local-first** — lokale Agenten zuerst; Cloud- und Mesh-Erweiterungen kommen in separaten Profilen
-- **Maschinenlesbar** — JSON als Primärformat, validierbar per JSON-Schema
+- **Maschinenlesbar** — JSON als Primärformat, validierbar per JSON-Schema mit **2 Profilen** (`minimal` = Root-Vertrag `.agent.json` · `full` = Vollvariante `reference/AGENT.json` — siehe `reference/AGENT_SCHEMA.json`)
 - **Versionierbar** — jede AGENT.json trägt `_spec: AAMS/1.0`
 - **Erweiterbar** — Custom Skills und Tool-Registries sind möglich ohne den Kern zu brechen
 

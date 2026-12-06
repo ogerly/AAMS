@@ -1,933 +1,1719 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ogerly/AAMS/schema/v2.6.0/AGENT_SCHEMA.json",
-  "title": "AAMS — Autonomous Agent Manifest Specification",
-  "description": "JSON Schema for validating AGENT.json files (Version 2.6.0, local-first).",
+  "title": "AAMS — Autonomous Agent Manifest Specification (2 profiles)",
+  "description": "JSON Schema for AAMS manifests (Version 2.6.0, local-first). Two profiles of the SAME version: 'minimal' = the adoptable contract (root .agent.json); 'full' = the extended variant (reference/AGENT.json). A document is valid if it satisfies at least one profile (anyOf). For precise errors, validate a file against its named profile: $defs.minimal / $defs.full. AAMS describes, it does not enforce (N1).",
   "version": "2.6.0",
-  "type": "object",
-  "required": ["_contract", "identity", "runtime", "skills", "permissions", "memory", "session", "tools", "workspace"],
-
-  "properties": {
-
-    "_spec": {
-      "type": "string",
-      "const": "AAMS-MINI/1.0",
-      "description": "DEPRECATED — use _contract. Retained for backward compatibility with AAMS/1.x tooling."
-    },
-
-    "_contract": {
-      "type": "string",
-      "description": "Primary version identifier. Identifies the AAMS manifest version."
-    },
-
-    "identity": {
+  "$defs": {
+    "minimal": {
       "type": "object",
-      "required": ["name", "version", "type"],
+      "description": "AAMS minimal contract (profile 'minimal') — the adoptable file (root .agent.json). Descriptive by design (N1): requires the version identity (_contract), the workspace (root + structure) and the session protocol (agent_conventions). Everything else is descriptive metadata; the profile is permissive on purpose, so adopting repos may extend the contract with their own descriptive sections.",
+      "required": [
+        "_contract",
+        "workspace",
+        "agent_conventions"
+      ],
       "properties": {
-        "name":        { "type": "string", "minLength": 1 },
-        "version":     { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
-        "description": { "type": "string" },
-        "type": {
+        "_contract": {
           "type": "string",
-          "enum": ["assistant", "worker", "orchestrator", "gateway", "monitor"]
+          "description": "Primary version identifier (e.g. AAMS/2.6.0)."
         },
-        "author":      { "type": "string" },
-        "license":     { "type": "string" },
-        "created":     { "type": "string", "format": "date" },
-        "tags":        { "type": "array", "items": { "type": "string" } }
-      },
-      "patternProperties": { "^_": true },
-      "additionalProperties": false
-    },
-
-    "runtime": {
-      "type": "object",
-      "required": ["model", "provider", "local"],
-      "properties": {
-        "model":               { "type": "string" },
-        "provider": {
-          "type": "string",
-          "enum": ["ollama", "lm-studio", "llamacpp", "openai", "anthropic", "custom"]
-        },
-        "endpoint":            { "type": "string", "format": "uri" },
-        "local":               { "type": "boolean" },
-        "context_window":      { "type": "integer", "minimum": 512 },
-        "temperature":         { "type": "number", "minimum": 0, "maximum": 2 },
-        "max_tokens":          { "type": "integer", "minimum": 1 },
-        "system_prompt_file":  { "type": "string" },
-        "fallback_providers": {
-          "type": "array",
-          "description": "Ordered fallback provider list. Index 0 = highest priority. Used when primary provider is unavailable. Each entry overrides 'provider' and 'model' for that fallback slot.",
-          "items": {
-            "type": "object",
-            "required": ["provider", "model"],
-            "properties": {
-              "provider": { "type": "string", "enum": ["ollama", "lm-studio", "llamacpp", "openai", "anthropic", "custom"] },
-              "model":    { "type": "string" },
-              "endpoint": { "type": "string", "format": "uri" }
-            },
-            "additionalProperties": false
-          }
-        }
-      },
-      "patternProperties": { "^_": true },
-      "additionalProperties": false
-    },
-
-    "skills": {
-      "type": "object",
-      "description": "Declared capabilities of the agent (capabilities, custom_skills) + optional skill pool (global_pool, local_adaptation, issue_suggestion, relationship). AAMS is neutral and standardless: describes WHAT a skill CAN be, not HOW to implement it.",
-      "required": ["capabilities"],
-      "properties": {
-        "capabilities": {
-          "type": "array",
-          "items": { "type": "string" },
-          "minItems": 0,
-          "uniqueItems": true
-        },
-        "custom_skills": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["name", "description"],
-            "properties": {
-              "name":          { "type": "string" },
-              "description":   { "type": "string" },
-              "input_schema":  { "type": "object" },
-              "output_schema": { "type": "object" }
-            }
-          }
-        },
-        "global_pool": {
+        "workspace": {
           "type": "object",
+          "description": "The workspace: root folder + named structure. The minimal contract is descriptive — additional descriptive sections (bootstrap_rules, guard, security, skills, …) are allowed.",
+          "required": [
+            "root",
+            "structure"
+          ],
           "properties": {
-            "reference":   { "type": "string" }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
-        },
-        "local_adaptation": {
-          "type": "object",
-          "properties": {
-            "storage":     { "type": "string" }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
-        },
-        "issue_suggestion": {
-          "type": "object",
-          "properties": {
-            "enabled":     { "type": "boolean" },
-            "format":      { "type": "string" }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
-        },
-        "relationship": {
-          "type": "object",
-          "properties": {
-            "_doc":        { "type": "string" }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
-        }
-      },
-      "patternProperties": { "^_": true },
-      "additionalProperties": false
-    },
-
-    "permissions": {
-      "type": "object",
-      "required": ["filesystem", "network", "process", "data"],
-      "properties": {
-        "filesystem": {
-          "type": "object",
-          "properties": {
-            "read":             { "type": "array", "items": { "type": "string" } },
-            "write":            { "type": "array", "items": { "type": "string" } },
-            "forbidden":        { "type": "array", "items": { "type": "string" } },
-            "restricted_write": {
-              "type": "array",
-              "items": { "type": "string" },
-              "description": "Files the agent may only modify with explicit user confirmation (e.g. .gitignore). Overrides 'write'. Requires user approval before each write."
-            }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
-        },
-        "network": {
-          "type": "object",
-          "properties": {
-            "allowed":   { "type": "array", "items": { "type": "string" } },
-            "forbidden": { "type": "array", "items": { "type": "string" } }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
-        },
-        "process": {
-          "type": "object",
-          "properties": {
-            "shell_execution": { "type": "boolean" },
-            "sudo":            { "type": "boolean" },
-            "spawn_agents":    { "type": "boolean" }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
-        },
-        "data": {
-          "type": "object",
-          "properties": {
-            "can_read_secrets":  { "type": "boolean" },
-            "can_exfiltrate":    { "type": "boolean" },
-            "pii_handling": {
+            "root": {
               "type": "string",
-              "enum": ["forbidden", "anonymized", "allowed"]
+              "description": "Workspace root folder (e.g. ./WORKING)."
             },
-            "env_access": {
-              "type": "string",
-              "enum": ["none", "read_non_secret", "read_all"],
-              "description": "Access to environment variables. 'none' = no access, 'read_non_secret' = non-sensitive variables only, 'read_all' = full .env access."
+            "structure": {
+              "type": "object",
+              "description": "Named workspace folders (whitepapers, workpapers, diary, memory, …)."
             }
           },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
+          "patternProperties": {
+            "^_": true
+          },
+          "additionalProperties": true
+        },
+        "agent_conventions": {
+          "type": "object",
+          "description": "Session protocol: on_first_entry, on_session_start, on_session_end, on_update, feedback, version_detection. Descriptive — describes typical workflows, not prescriptive rules (N1)."
+        },
+        "team": {
+          "type": "object",
+          "description": "Optional team/collaboration metadata. Descriptive, nothing required. TEAM or SOLO: SAME STRUCTURE, ZERO DIFFERENCE."
         }
       },
-      "patternProperties": { "^_": true },
-      "additionalProperties": false
-    },
-
-    "memory": {
-      "type": "object",
-      "required": ["short_term", "long_term"],
-      "properties": {
-        "short_term": {
-          "type": "object",
-          "required": ["backend"],
-          "properties": {
-            "backend":      { "type": "string", "enum": ["in-memory", "redis", "sqlite"] },
-            "ttl_seconds":  { "type": "integer", "minimum": 0 }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
-        },
-        "long_term": {
-          "type": "object",
-          "required": ["backend"],
-          "properties": {
-            "backend": { "type": "string", "enum": ["none", "lancedb", "chroma", "sqlite", "pgvector"] },
-            "path":    { "type": "string" }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
-        },
-        "session": {
-          "type": "object",
-          "properties": {
-            "persist": { "type": "boolean" },
-            "path":    { "type": "string" }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
-        }
+      "patternProperties": {
+        "^_": true
       },
-      "patternProperties": { "^_": true },
-      "additionalProperties": false
-    },
-
-    "session": {
-      "type": "object",
-      "required": ["log_actions"],
-      "properties": {
-        "create_workpaper":   { "type": "boolean" },
-        "workpaper_path":     {
-          "type": "string",
-          "pattern": ".*\\{date\\}.*\\{agent\\}.*",
-          "description": "Path template for auto-created workpapers. Must contain {date} and {agent} placeholders. Used as fallback when no topic is known; see workspace.workpaper_rules.naming_pattern for topic-based naming."
-        },
-        "log_actions":        { "type": "boolean" },
-        "log_path":           { "type": "string" },
-        "log_level": {
-          "type": "string",
-          "enum": ["debug", "info", "warn", "error"]
-        },
-        "audit_trail":        { "type": "boolean" }
-      },
-      "patternProperties": { "^_": true },
-      "additionalProperties": false
-    },
-
-    "tools": {
-      "type": "object",
-      "required": ["enabled"],
-      "properties": {
-        "enabled": {
-          "type": "array",
-          "items": { "type": "string" }
-        },
-        "registry": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["name", "type", "description"],
-            "properties": {
-              "name":            { "type": "string" },
-              "type":            { "type": "string", "enum": ["http", "mcp", "cli", "python", "shell"] },
-              "endpoint":        { "type": "string" },
-              "auth":            { "type": "string", "enum": ["none", "bearer", "api_key", "basic"] },
-              "description":     { "type": "string" },
-              "allowed_methods": { "type": "array", "items": { "type": "string" } },
-              "timeout_seconds": { "type": "integer", "minimum": 1 }
-            },
-            "allOf": [
-              {
-                "if": { "properties": { "type": { "enum": ["http", "cli", "python", "shell"] } } },
-                "then": { "required": ["endpoint"] }
-              }
-            ],
-            "patternProperties": { "^_": true },
-            "additionalProperties": false
-          }
-        }
-      },
-      "patternProperties": { "^_": true },
-      "additionalProperties": false
-    },
-
-    "governance": {
-      "type": "object",
-      "properties": {
-        "contract_version":      { "type": "string" },
-        "spec_version":          { "type": "string" },
-        "contract_url":          { "type": "string", "format": "uri" },
-        "spec_url":              { "type": "string", "format": "uri" },
-        "validated_with":        { "type": "string" },
-        "last_reviewed":         { "type": "string", "format": "date" },
-        "review_interval_days":  { "type": "integer", "minimum": 1 },
-        "contact":               { "type": "string" }
-      },
-      "patternProperties": { "^_": true },
-      "additionalProperties": false
-    },
-
-    "metadata": {
-      "type": "object",
-      "description": "Free-form field for provider-specific extensions, experimental features, and project-specific data. No fixed schema — anything allowed.",
       "additionalProperties": true
     },
-
-    "_deviations": {
-      "type": "array",
-      "description": "Intentional deviations from the AAMS conventions. Allows projects adopting AAMS on existing structures to formally document where and why they differ from convention defaults. Self-documents the manifest when standard paths are overridden.",
-      "items": {
-        "type": "object",
-        "required": ["convention_path", "actual_path", "reason"],
-        "properties": {
-          "convention_path":   { "type": "string", "description": "The path, value, or convention as defined in the AAMS conventions." },
-          "actual_path": { "type": "string", "description": "The path, value, or convention actually used in this project." },
-          "reason":      { "type": "string", "description": "Why this deviation exists (e.g. pre-AAMS naming, historical consistency, team preference)." }
+    "full": {
+      "type": "object",
+      "description": "AAMS full variant (profile 'full') — the extended manifest (reference/AGENT.json) with identity, runtime, skills, permissions, memory, session, tools and the optional extensions (governance, file_safety, tool_detection, security, guard, team, metadata).",
+      "required": [
+        "_contract",
+        "identity",
+        "runtime",
+        "skills",
+        "permissions",
+        "memory",
+        "session",
+        "tools",
+        "workspace"
+      ],
+      "properties": {
+        "_spec": {
+          "type": "string",
+          "const": "AAMS-MINI/1.0",
+          "description": "DEPRECATED — use _contract. Retained for backward compatibility with AAMS/1.x tooling."
         },
-        "additionalProperties": false
-      }
-    },
-
-    "topic_registry": {
-      "type": "object",
-      "description": "Official TOPIC tags for workpaper naming. Used for RFL pattern-matching. Extensible.",
-      "properties": {
-        "tags":        { "type": "array", "items": { "type": "string" } },
-        "extensible":  { "type": "boolean" }
-      },
-      "patternProperties": { "^_": true },
-      "additionalProperties": false
-    },
-
-    "file_safety": {
-      "type": "object",
-      "description": "Optional file safety guidance. Describes how agents may handle file deletions outside the workspace. All fields optional.",
-      "properties": {
-        "outside_workspace": {
-          "type": "object",
-          "properties": {
-            "_doc":        { "type": "string" },
-            "check_git_history": { "type": "string" },
-            "if_history_found":  { "type": "string" },
-            "if_no_history":     { "type": "string" },
-            "manual_rm_rf":      { "type": "string" }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
-        }
-      },
-      "patternProperties": { "^_": true },
-      "additionalProperties": false
-    },
-
-    "tool_detection": {
-      "type": "object",
-      "description": "AAMS detects the calling agent/tool at runtime. This enables tool-specific skill recommendations. Detection method depends on the tool. AAMS does NOT prescribe how detection happens — only: if you CAN detect, use it.",
-      "properties": {
-        "_doc": { "type": "string" },
-        "_doc_local_llm": { "type": "string", "description": "Documentation about local LLM support. AAMS fully supports local LLMs. Our setup: LM Studio + qwen/qwen3.6-35b-a3b. Sometimes Ollama, sometimes llama.cpp directly. You decide which tool and which model. AAMS is neutral." },
-        "mechanism": { "type": "string" },
-        "priority": { "type": "string" },
-        "examples": {
-          "type": "object",
-          "properties": {
-            "opencode": { "type": "string" },
-            "cursor": { "type": "string" },
-            "claude-code": { "type": "string" },
-            "copilot": { "type": "string" },
-            "windsurf": { "type": "string" },
-            "aider": { "type": "string" },
-            "lm-studio": { "type": "string", "description": "LM Studio running on localhost (default port 1234), OpenAI-compatible endpoint" },
-            "ollama": { "type": "string", "description": "ollama serve running on localhost (default port 11434)" },
-            "llama.cpp": { "type": "string", "description": "llama-server or llama.cpp binary running, GGUF model loaded" },
-            "openai-proxy": { "type": "string", "description": "OpenAI-compatible API endpoint configured (any provider)" }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": { "type": "string" }
-        }
-      },
-      "patternProperties": { "^_": true },
-      "additionalProperties": false
-    },
-
-    "security": {
-      "type": "object",
-      "description": "Optional security metadata. Describes the security posture of the agent and its environment. All fields optional.",
-      "properties": {
-        "last_scan":       { "type": "string", "format": "date" },
-        "scan_type":       { "type": "string" },
-        "findings": {
-          "type": "object",
-          "properties": {
-            "_doc":        { "type": "string" },
-            "critical":    { "type": "integer" },
-            "high":        { "type": "integer" },
-            "medium":      { "type": "integer" },
-            "low":         { "type": "integer" }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
+        "_contract": {
+          "type": "string",
+          "description": "Primary version identifier. Identifies the AAMS manifest version."
         },
-        "deployed_services": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "_doc":        { "type": "string" },
-              "name":        { "type": "string" },
-              "type":        { "type": "string" },
-              "version":     { "type": "string" },
-              "last_audit":  { "type": "string", "format": "date" }
-            },
-            "patternProperties": { "^_": true },
-            "additionalProperties": false
-          }
-        },
-        "behavioral_signals": {
+        "identity": {
           "type": "object",
+          "required": [
+            "name",
+            "version",
+            "type"
+          ],
           "properties": {
-            "_doc":            { "type": "string" },
-            "sessions_without_incident": { "type": "integer" },
-            "last_violation":  { "type": ["string", "null"], "format": "date" },
-            "trust_score":     { "type": "number", "minimum": 0, "maximum": 1 }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
-        }
-      },
-      "patternProperties": { "^_": true },
-      "additionalProperties": false
-    },
-
-    "guard": {
-      "type": "object",
-      "description": "Optional guard configuration for contract enforcement. Describes WHAT to check, not HOW. Each tool implements differently. All fields optional.",
-      "properties": {
-        "_doc": { "type": "string" },
-        "checks": {
-          "type": "object",
-          "properties": {
-            "manifest_read": {
-              "type": "object",
-              "properties": {
-                "_doc":        { "type": "string" },
-                "required_reads": { "type": "array", "items": { "type": "string" } },
-                "description": { "type": "string" }
-              },
-              "patternProperties": { "^_": true },
-              "additionalProperties": false
+            "name": {
+              "type": "string",
+              "minLength": 1
             },
-            "workpaper_open": {
-              "type": "object",
-              "properties": {
-                "_doc":        { "type": "string" },
-                "check":       { "type": "string" },
-                "description": { "type": "string" }
-              },
-              "patternProperties": { "^_": true },
-              "additionalProperties": false
+            "version": {
+              "type": "string",
+              "pattern": "^\\d+\\.\\d+\\.\\d+$"
             },
-            "authorship_present": {
-              "type": "object",
-              "description": "Optional check before write/edit: the active workpaper carries a BY:-header (who + with what). Populated via passive detection — never asked from a human.",
-              "properties": {
-                "_doc":        { "type": "string" },
-                "check":       { "type": "string" },
-                "order":       { "type": "string" },
-                "description": { "type": "string" }
-              },
-              "patternProperties": { "^_": true },
-              "additionalProperties": false
+            "description": {
+              "type": "string"
             },
-            "tools_gated": {
-              "type": "object",
-              "properties": {
-                "_doc":        { "type": "string" },
-                "gated_tools": { "type": "array", "items": { "type": "string" } }
-              },
-              "patternProperties": { "^_": true },
-              "additionalProperties": false
+            "type": {
+              "type": "string",
+              "enum": [
+                "assistant",
+                "worker",
+                "orchestrator",
+                "gateway",
+                "monitor"
+              ]
+            },
+            "author": {
+              "type": "string"
+            },
+            "license": {
+              "type": "string"
+            },
+            "created": {
+              "type": "string",
+              "format": "date"
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
-        },
-        "error_format": {
-          "type": "object",
-          "description": "Error messages describe the state, not the command. Descriptive, not imperative.",
-          "properties": {
-            "_doc":            { "type": "string" },
-            "manifest_not_read": { "type": "string" },
-            "no_workpaper":    { "type": "string" },
-            "no_authorship":   { "type": "string" }
+          "patternProperties": {
+            "^_": true
           },
-          "patternProperties": { "^_": true },
           "additionalProperties": false
         },
-        "implementation": {
+        "runtime": {
           "type": "object",
-          "description": "Tool-specific implementations are local adaptations. Keys are tool names (arbitrary); values are local file paths. Reference implementations: WORKING/TOOLS/.",
-          "additionalProperties": { "type": "string" }
-        },
-        "status": {
-          "type": "string",
-          "enum": ["descriptive_only", "enforced"],
-          "description": "Whether the guard is descriptive only or actively enforced by the tool."
-        }
-      },
-      "patternProperties": { "^_": true },
-      "additionalProperties": false
-    },
-
-    "team": {
-      "type": "object",
-      "description": "Optional team/collaboration metadata. Descriptive, nothing required. TEAM or SOLO: SAME STRUCTURE, ZERO DIFFERENCE.",
-      "properties": {
-        "roster": {
-          "type": "object",
-          "description": "Dynamic roster in the workspace (e.g. WORKING/TEAM.md) — NOT a static list in the manifest. Bootstrap creates it idempotently, present from day 1, even solo.",
+          "required": [
+            "model",
+            "provider",
+            "local"
+          ],
           "properties": {
-            "path":          { "type": "string" },
-            "bootstrap":     { "type": "string", "enum": ["create_if_missing", "skip"] },
-            "entry_fields":  { "type": "array", "items": { "type": "string" } }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
-        },
-        "authorship": {
-          "type": "object",
-          "description": "Authorship format for workpapers, diary and LTM. Whitepapers stay author-free (Wahrheit-in-Zeit).",
-          "properties": {
-            "workpaper_header":     { "type": "string" },
-            "example":              { "type": "string" },
-            "diary_format":         { "type": "string" },
-            "ltm_columns":          { "type": "string" },
-            "whitepaper_authorship": { "type": "string" }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
-        },
-        "authorship_detection": {
-          "type": "object",
-          "description": "Authorship is PASSIVELY DETECTED from the tech stack (tool_detection + runtime configuration + endpoint), never asked from a human.",
-          "properties": {
-            "tool":        { "type": "string" },
-            "model":       { "type": "string" },
-            "capability":  { "type": "string" },
-            "name":        { "type": "string" }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
-        },
-        "handover": {
-          "type": "object",
-          "description": "Continuation protocol: continued_from, waiting (observe/ status), single writer per workpaper.",
-          "properties": {
-            "continued_from": { "type": "string" },
-            "waiting":        { "type": "string" },
-            "single_writer":  { "type": "string" }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
-        },
-        "guard_check": {
-          "type": "object",
-          "description": "Optional guard check: authorship_present (BY:-header in the active workpaper).",
-          "properties": {
-            "authorship_present": {
-              "type": "object",
-              "properties": {
-                "order":        { "type": "string" },
-                "error_format": { "type": "string" }
-              },
-              "patternProperties": { "^_": true },
-              "additionalProperties": false
+            "model": {
+              "type": "string"
             },
-            "status": { "type": "string" }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": false
-        },
-        "status": { "type": "string" }
-      },
-      "patternProperties": { "^_": true },
-      "additionalProperties": false
-    },
-
-    "bootstrap_rules": {
-      "type": "object",
-      "description": "LTM configuration and bootstrap behaviour for the minimal .agent.json manifest. All fields optional.",
-      "properties": {
-        "ltm_markdown_threshold": {
-          "type": "integer",
-          "description": "Entry count at which the agent switches to load_last_n_only fallback behaviour.",
-          "minimum": 1
-        },
-        "ltm_warning_at": {
-          "type": "integer",
-          "description": "Entry count at which the agent emits a developer warning that LTM is approaching threshold.",
-          "minimum": 1
-        },
-        "ltm_exceeded_behavior": {
-          "type": "string",
-          "description": "Behaviour when ltm_markdown_threshold is exceeded without a vector store.",
-          "enum": ["load_last_20_only", "load_last_n_only", "warn_only", "block"]
-        },
-        "ltm_store": {
-          "type": "string",
-          "description": "Path to the LTM vector store directory (e.g. ChromaDB)."
-        },
-        "ltm_store_backend_recommended": {
-          "type": "string",
-          "description": "OPTIONAL. Recommended vector store backend. .agent.json is zero-dependency by design — this is a hint, not a requirement."
-        },
-        "ltm_store_setup": {
-          "type": "string",
-          "description": "Human-readable setup instruction for the recommended backend (e.g. pip install chromadb)."
-        },
-        "ltm_audit_log": {
-          "type": "string",
-          "description": "Path to the human-readable LTM audit log (markdown). Works without any vector store."
-        },
-        "team_file": {
-          "type": "string",
-          "description": "Path to the dynamic team roster (WORKING/TEAM.md). Created idempotently (create_if_missing) — present from day 1, team or solo, zero difference."
-        }
-      },
-      "patternProperties": { "^_": true },
-      "additionalProperties": false
-    },
-
-    "workspace": {
-      "type": "object",
-      "required": ["root", "entry_point", "auto_create", "structure"],
-      "properties": {
-        "project_analysis_path": {
-          "type": "string",
-          "description": "Path to the project analysis document (filled before writing AGENT.json). If present, the agent reads this as Step 0 of onboarding.",
-          "default": "./PROJECT-ANALYSIS.md"
-        },
-        "root": {
-          "type": "string",
-          "description": "Root directory of the workspace structure created by the agent."
-        },
-        "entry_point": {
-          "type": "string",
-          "description": "File the agent must read first to obtain project context."
-        },
-        "auto_create": {
-          "type": "boolean",
-          "description": "If true (default), the agent MUST create the entire structure automatically if missing. If false, the agent works with existing structure only (read-only mode)."
-        },
-        "structure": {
-          "type": "object",
-          "description": "Folder structure that the agent creates.",
-          "properties": {
-            "whitepapers":       { "type": "string", "description": "Long-term documentation (architecture, decisions, standards)." },
-            "workpapers":        { "type": "string", "description": "Active work sessions." },
-            "workpapers_closed": { "type": "string", "description": "Completed work sessions (archive)." },
-            "guidelines":        { "type": "string", "description": "Coding standards, architecture rules, conventions." },
-            "tools":             { "type": "string", "description": "Project-specific helper scripts and tools." },
-            "database":          { "type": "string", "description": "Migrations, scripts, schema definitions." },
-            "memory":            { "type": "string", "description": "LTM vector store (e.g. ChromaDB)." },
-            "diary":             { "type": "string", "description": "Temporal Context Layer — mandatory 4th documentation layer. Chronological decision and thought log. Monthly files." }
-          },
-          "patternProperties": { "^_": true },
-          "additionalProperties": { "type": "string" }
-        },
-        "onboarding": {
-          "type": "object",
-          "description": "Steps the agent executes during initial workspace setup.",
-          "properties": {
-            "steps": {
+            "provider": {
+              "type": "string",
+              "enum": [
+                "ollama",
+                "lm-studio",
+                "llamacpp",
+                "openai",
+                "anthropic",
+                "custom"
+              ]
+            },
+            "endpoint": {
+              "type": "string",
+              "format": "uri"
+            },
+            "local": {
+              "type": "boolean"
+            },
+            "context_window": {
+              "type": "integer",
+              "minimum": 512
+            },
+            "temperature": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "max_tokens": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "system_prompt_file": {
+              "type": "string"
+            },
+            "fallback_providers": {
               "type": "array",
-              "description": "Ordered list of setup actions.",
+              "description": "Ordered fallback provider list. Index 0 = highest priority. Used when primary provider is unavailable. Each entry overrides 'provider' and 'model' for that fallback slot.",
               "items": {
                 "type": "object",
-                "required": ["action", "description"],
+                "required": [
+                  "provider",
+                  "model"
+                ],
                 "properties": {
-                  "action": {
+                  "provider": {
                     "type": "string",
-                    "enum": ["read_project_analysis", "read_entry_point", "create_structure", "scan_repository", "index_ltm", "create_entry_point", "create_guidelines", "create_first_workpaper", "custom"],
-                    "description": "Type of action. 'read_project_analysis' = Step 0, read PROJECT-ANALYSIS.md if present. All other values are standard onboarding actions."
+                    "enum": [
+                      "ollama",
+                      "lm-studio",
+                      "llamacpp",
+                      "openai",
+                      "anthropic",
+                      "custom"
+                    ]
                   },
-                  "description": { "type": "string" },
-                  "target": { "type": "string", "description": "Target path or file for the action." },
-                  "condition": {
+                  "model": {
+                    "type": "string"
+                  },
+                  "endpoint": {
                     "type": "string",
-                    "enum": ["always", "file_missing", "file_exists", "directory_empty"],
-                    "description": "Condition for execution. 'always' (default), 'file_missing' — only if target does not exist, 'file_exists' — only if target exists (e.g. read_project_analysis), 'directory_empty' — only if target directory has no files."
-                  },
-                  "priority": {
-                    "type": "string",
-                    "enum": ["mandatory", "recommended", "optional", "mandatory_if_present"],
-                    "description": "Binding level of this step. 'mandatory_if_present' = must execute when condition is met, must not block when condition is not met."
-                  },
-                  "output_format": {
-                    "type": "object",
-                    "description": "Defines what results this step produces. Especially relevant for scan_repository.",
-                    "properties": {
-                      "sections": {
-                        "type": "array",
-                        "items": { "type": "string" },
-                        "description": "Required sections in scan results."
-                      },
-                      "write_to": {
-                        "type": "string",
-                        "description": "Where the result is written (e.g. first workpaper, READ-AGENT.md)."
-                      }
-                    },
-                    "patternProperties": { "^_": true },
-                    "additionalProperties": false
+                    "format": "uri"
                   }
                 },
-                "patternProperties": { "^_": true },
                 "additionalProperties": false
               }
             }
           },
-          "patternProperties": { "^_": true },
+          "patternProperties": {
+            "^_": true
+          },
           "additionalProperties": false
         },
-        "workpaper_rules": {
+        "skills": {
           "type": "object",
-          "description": "Rules for workpaper creation and closing.",
+          "description": "Declared capabilities of the agent (capabilities, custom_skills) + optional skill pool (global_pool, local_adaptation, issue_suggestion, relationship). AAMS is neutral and standardless: describes WHAT a skill CAN be, not HOW to implement it.",
+          "required": [
+            "capabilities"
+          ],
           "properties": {
-            "naming_pattern": {
-              "type": "string",
-              "description": "Filename template with placeholders like {date}, {agent}, {topic}."
-            },
-            "required_sections": {
+            "capabilities": {
               "type": "array",
-              "items": { "type": "string" },
-              "description": "Required sections in every workpaper (e.g. 'Session Scope', 'File Protocol')."
-            },
-            "file_tracking": {
-              "type": "object",
-              "description": "File protocol rules: what must be recorded in the workpaper.",
-              "properties": {
-                "track_created":    { "type": "boolean", "description": "Record newly created files." },
-                "track_modified":   { "type": "boolean", "description": "Record modified files." },
-                "track_moved":      { "type": "boolean", "description": "Record moved files (from, to, why)." },
-                "track_archived":   { "type": "boolean", "description": "Record archived files." },
-                "track_deleted":    { "type": "boolean", "description": "Record deleted files." },
-                "track_leftover":   { "type": "boolean", "description": "Document known leftovers (why not cleaned up, who is responsible)." },
-                "track_during_session": { "type": "boolean", "description": "Maintain continuously, not just at the end." }
+              "items": {
+                "type": "string"
               },
-              "patternProperties": { "^_": true },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "custom_skills": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "description"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "input_schema": {
+                    "type": "object"
+                  },
+                  "output_schema": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "global_pool": {
+              "type": "object",
+              "properties": {
+                "reference": {
+                  "type": "string"
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
               "additionalProperties": false
             },
-            "closing_checklist": {
-              "type": "array",
-              "items": { "type": "string" },
-              "description": "Checklist that must be completed before closing a workpaper."
+            "local_adaptation": {
+              "type": "object",
+              "properties": {
+                "storage": {
+                  "type": "string"
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
             },
-            "on_close": {
-              "type": "string",
-              "enum": ["move_to_closed", "archive", "delete"],
-              "description": "What happens to the workpaper after closing."
+            "issue_suggestion": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "format": {
+                  "type": "string"
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
             },
-            "template_file": {
-              "type": "string",
-              "description": "Path to a Markdown template for new workpapers (full version)."
-            },
-            "template_file_quick": {
-              "type": "string",
-              "description": "Path to a short template for minor fixes and small tasks."
+            "relationship": {
+              "type": "object",
+              "properties": {
+                "_doc": {
+                  "type": "string"
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
             }
           },
-          "patternProperties": { "^_": true },
+          "patternProperties": {
+            "^_": true
+          },
           "additionalProperties": false
         },
-        "code_hygiene": {
+        "permissions": {
           "type": "object",
-          "description": "Rules for clean code and clean repos during agent work.",
+          "required": [
+            "filesystem",
+            "network",
+            "process",
+            "data"
+          ],
           "properties": {
-            "forbidden_patterns": {
-              "type": "array",
-              "items": { "type": "string" },
-              "description": "Filename patterns that must not be in the repo (e.g. 'test-*', 'debug-*', 'temp-*')."
+            "filesystem": {
+              "type": "object",
+              "properties": {
+                "read": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "write": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "forbidden": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "restricted_write": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Files the agent may only modify with explicit user confirmation (e.g. .gitignore). Overrides 'write'. Requires user approval before each write."
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
             },
-            "no_commented_code": {
-              "type": "boolean",
-              "description": "No commented-out code blocks without explanation."
+            "network": {
+              "type": "object",
+              "properties": {
+                "allowed": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "forbidden": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
             },
-            "no_todo_remnants": {
-              "type": "boolean",
-              "description": "No forgotten TODO/FIXME/HACK markers without associated workpaper entry."
+            "process": {
+              "type": "object",
+              "properties": {
+                "shell_execution": {
+                  "type": "boolean"
+                },
+                "sudo": {
+                  "type": "boolean"
+                },
+                "spawn_agents": {
+                  "type": "boolean"
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
             },
-            "abandoned_branches": {
-              "type": "string",
-              "enum": ["mark_and_document", "delete_immediately", "move_to_archive"],
-              "description": "What happens to discarded work branches."
-            },
-            "verify_deletions": {
-              "type": "boolean",
-              "description": "Deleted files must be marked as verified in the file protocol."
-            },
-            "cleanup_leftovers": {
-              "type": "boolean",
-              "description": "Known leftovers from previous sessions must be named and scheduled."
+            "data": {
+              "type": "object",
+              "properties": {
+                "can_read_secrets": {
+                  "type": "boolean"
+                },
+                "can_exfiltrate": {
+                  "type": "boolean"
+                },
+                "pii_handling": {
+                  "type": "string",
+                  "enum": [
+                    "forbidden",
+                    "anonymized",
+                    "allowed"
+                  ]
+                },
+                "env_access": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "read_non_secret",
+                    "read_all"
+                  ],
+                  "description": "Access to environment variables. 'none' = no access, 'read_non_secret' = non-sensitive variables only, 'read_all' = full .env access."
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
             }
           },
-          "patternProperties": { "^_": true },
+          "patternProperties": {
+            "^_": true
+          },
           "additionalProperties": false
         },
-        "secrets_policy": {
+        "memory": {
           "type": "object",
-          "description": "Rules for handling secrets, credentials, and sensitive data.",
+          "required": [
+            "short_term",
+            "long_term"
+          ],
           "properties": {
-            "never_in_workpapers": {
-              "type": "boolean",
-              "description": "Never put passwords, tokens, or API keys in plain text in workpapers."
+            "short_term": {
+              "type": "object",
+              "required": [
+                "backend"
+              ],
+              "properties": {
+                "backend": {
+                  "type": "string",
+                  "enum": [
+                    "in-memory",
+                    "redis",
+                    "sqlite"
+                  ]
+                },
+                "ttl_seconds": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
             },
-            "never_in_code": {
-              "type": "boolean",
-              "description": "Never hardcode secrets in code."
+            "long_term": {
+              "type": "object",
+              "required": [
+                "backend"
+              ],
+              "properties": {
+                "backend": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "lancedb",
+                    "chroma",
+                    "sqlite",
+                    "pgvector"
+                  ]
+                },
+                "path": {
+                  "type": "string"
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
             },
-            "reference_method": {
-              "type": "string",
-              "enum": ["env_file", "secret_manager", "vault", "custom"],
-              "description": "How secrets are referenced instead of written."
-            },
-            "env_example_required": {
-              "type": "boolean",
-              "description": "When adding new environment variables, .env.example must be updated."
+            "session": {
+              "type": "object",
+              "properties": {
+                "persist": {
+                  "type": "boolean"
+                },
+                "path": {
+                  "type": "string"
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
             }
           },
-          "patternProperties": { "^_": true },
+          "patternProperties": {
+            "^_": true
+          },
           "additionalProperties": false
         },
-        "output_validation": {
+        "session": {
           "type": "object",
-          "description": "Declarative secret scan policy. Defines WHAT to scan for and WHAT to do on match. Enforcement requires a compliant runtime or pre-commit hook.",
+          "required": [
+            "log_actions"
+          ],
           "properties": {
-            "scan_before_write": {
-              "type": "boolean",
-              "description": "Scan content of any workpaper, whitepaper, or documentation file before writing to disk."
+            "create_workpaper": {
+              "type": "boolean"
             },
-            "forbidden_patterns": {
-              "type": "array",
-              "description": "Regex patterns that must not appear in any output file. Matches block the write.",
-              "items": { "type": "string" }
-            },
-            "on_match": {
+            "workpaper_path": {
               "type": "string",
-              "enum": ["block_and_log", "block_and_alert", "warn_only"],
-              "description": "What happens when a forbidden pattern is found."
+              "pattern": ".*\\{date\\}.*\\{agent\\}.*",
+              "description": "Path template for auto-created workpapers. Must contain {date} and {agent} placeholders. Used as fallback when no topic is known; see workspace.workpaper_rules.naming_pattern for topic-based naming."
+            },
+            "log_actions": {
+              "type": "boolean"
+            },
+            "log_path": {
+              "type": "string"
+            },
+            "log_level": {
+              "type": "string",
+              "enum": [
+                "debug",
+                "info",
+                "warn",
+                "error"
+              ]
+            },
+            "audit_trail": {
+              "type": "boolean"
             }
           },
-          "patternProperties": { "^_": true },
+          "patternProperties": {
+            "^_": true
+          },
           "additionalProperties": false
         },
-        "ltm_triggers": {
+        "tools": {
+          "type": "object",
+          "required": [
+            "enabled"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "registry": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "type",
+                  "description"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "http",
+                      "mcp",
+                      "cli",
+                      "python",
+                      "shell"
+                    ]
+                  },
+                  "endpoint": {
+                    "type": "string"
+                  },
+                  "auth": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "bearer",
+                      "api_key",
+                      "basic"
+                    ]
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "allowed_methods": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "timeout_seconds": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "type": {
+                          "enum": [
+                            "http",
+                            "cli",
+                            "python",
+                            "shell"
+                          ]
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "endpoint"
+                      ]
+                    }
+                  }
+                ],
+                "patternProperties": {
+                  "^_": true
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "patternProperties": {
+            "^_": true
+          },
+          "additionalProperties": false
+        },
+        "governance": {
+          "type": "object",
+          "properties": {
+            "contract_version": {
+              "type": "string"
+            },
+            "spec_version": {
+              "type": "string"
+            },
+            "contract_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "spec_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "validated_with": {
+              "type": "string"
+            },
+            "last_reviewed": {
+              "type": "string",
+              "format": "date"
+            },
+            "review_interval_days": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "contact": {
+              "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^_": true
+          },
+          "additionalProperties": false
+        },
+        "metadata": {
+          "type": "object",
+          "description": "Free-form field for provider-specific extensions, experimental features, and project-specific data. No fixed schema — anything allowed.",
+          "additionalProperties": true
+        },
+        "_deviations": {
           "type": "array",
-          "description": "Rules that define WHEN long-term memory must be used.",
+          "description": "Intentional deviations from the AAMS conventions. Allows projects adopting AAMS on existing structures to formally document where and why they differ from convention defaults. Self-documents the manifest when standard paths are overridden.",
           "items": {
             "type": "object",
-            "required": ["event", "action", "priority"],
+            "required": [
+              "convention_path",
+              "actual_path",
+              "reason"
+            ],
             "properties": {
-              "event": {
+              "convention_path": {
                 "type": "string",
-                "description": "Trigger event (e.g. 'new_workpaper', 'session_start', 'context_limit_reached')."
+                "description": "The path, value, or convention as defined in the AAMS conventions."
               },
-              "action": {
+              "actual_path": {
                 "type": "string",
-                "enum": ["query", "ingest", "query_and_ingest", "scan_secrets", "notify_developer", "load_last_n_only"],
-                "description": "What happens. 'notify_developer' = alert that LTM threshold is approaching. 'load_last_n_only' = fallback when no vector store is present and audit log exceeds threshold."
+                "description": "The path, value, or convention actually used in this project."
               },
-              "priority": {
+              "reason": {
                 "type": "string",
-                "enum": ["mandatory", "recommended", "optional"],
-                "description": "Binding level of the trigger."
-              },
-              "threshold": {
-                "type": "integer",
-                "description": "Entry count threshold that triggers this rule (used with notify_developer and load_last_n_only)."
-              },
-              "load_last_n": {
-                "type": "integer",
-                "description": "Number of most recent LTM entries to load when full index is too large (used with load_last_n_only)."
-              },
-              "on_match": {
-                "type": "string",
-                "enum": ["block_and_log", "block_and_alert", "warn_only"],
-                "description": "Reaction when a scan_secrets trigger finds a forbidden pattern."
-              },
-              "description": { "type": "string" }
+                "description": "Why this deviation exists (e.g. pre-AAMS naming, historical consistency, team preference)."
+              }
             },
-            "patternProperties": { "^_": true },
             "additionalProperties": false
           }
         },
-        "gitignore_patterns": {
-          "type": "array",
-          "items": { "type": "string" },
-          "description": "Patterns the agent should add to .gitignore (e.g. LTM database)."
-        }
-      },
-      "if": {
-        "properties": {
-          "workpaper_rules": {
-            "properties": { "on_close": { "const": "move_to_closed" } },
-            "required": ["on_close"]
-          }
+        "topic_registry": {
+          "type": "object",
+          "description": "Official TOPIC tags for workpaper naming. Used for RFL pattern-matching. Extensible.",
+          "properties": {
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "extensible": {
+              "type": "boolean"
+            }
+          },
+          "patternProperties": {
+            "^_": true
+          },
+          "additionalProperties": false
         },
-        "required": ["workpaper_rules"]
-      },
-      "then": {
-        "properties": {
-          "structure": { "required": ["workpapers_closed"] }
+        "file_safety": {
+          "type": "object",
+          "description": "Optional file safety guidance. Describes how agents may handle file deletions outside the workspace. All fields optional.",
+          "properties": {
+            "outside_workspace": {
+              "type": "object",
+              "properties": {
+                "_doc": {
+                  "type": "string"
+                },
+                "check_git_history": {
+                  "type": "string"
+                },
+                "if_history_found": {
+                  "type": "string"
+                },
+                "if_no_history": {
+                  "type": "string"
+                },
+                "manual_rm_rf": {
+                  "type": "string"
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
+            }
+          },
+          "patternProperties": {
+            "^_": true
+          },
+          "additionalProperties": false
+        },
+        "tool_detection": {
+          "type": "object",
+          "description": "AAMS detects the calling agent/tool at runtime. This enables tool-specific skill recommendations. Detection method depends on the tool. AAMS does NOT prescribe how detection happens — only: if you CAN detect, use it.",
+          "properties": {
+            "_doc": {
+              "type": "string"
+            },
+            "_doc_local_llm": {
+              "type": "string",
+              "description": "Documentation about local LLM support. AAMS fully supports local LLMs. Our setup: LM Studio + qwen/qwen3.6-35b-a3b. Sometimes Ollama, sometimes llama.cpp directly. You decide which tool and which model. AAMS is neutral."
+            },
+            "mechanism": {
+              "type": "string"
+            },
+            "priority": {
+              "type": "string"
+            },
+            "examples": {
+              "type": "object",
+              "properties": {
+                "opencode": {
+                  "type": "string"
+                },
+                "cursor": {
+                  "type": "string"
+                },
+                "claude-code": {
+                  "type": "string"
+                },
+                "copilot": {
+                  "type": "string"
+                },
+                "windsurf": {
+                  "type": "string"
+                },
+                "aider": {
+                  "type": "string"
+                },
+                "lm-studio": {
+                  "type": "string",
+                  "description": "LM Studio running on localhost (default port 1234), OpenAI-compatible endpoint"
+                },
+                "ollama": {
+                  "type": "string",
+                  "description": "ollama serve running on localhost (default port 11434)"
+                },
+                "llama.cpp": {
+                  "type": "string",
+                  "description": "llama-server or llama.cpp binary running, GGUF model loaded"
+                },
+                "openai-proxy": {
+                  "type": "string",
+                  "description": "OpenAI-compatible API endpoint configured (any provider)"
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          },
+          "patternProperties": {
+            "^_": true
+          },
+          "additionalProperties": false
+        },
+        "security": {
+          "type": "object",
+          "description": "Optional security metadata. Describes the security posture of the agent and its environment. All fields optional.",
+          "properties": {
+            "last_scan": {
+              "type": "string",
+              "format": "date"
+            },
+            "scan_type": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "object",
+              "properties": {
+                "_doc": {
+                  "type": "string"
+                },
+                "critical": {
+                  "type": "integer"
+                },
+                "high": {
+                  "type": "integer"
+                },
+                "medium": {
+                  "type": "integer"
+                },
+                "low": {
+                  "type": "integer"
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
+            },
+            "deployed_services": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "_doc": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "string"
+                  },
+                  "last_audit": {
+                    "type": "string",
+                    "format": "date"
+                  }
+                },
+                "patternProperties": {
+                  "^_": true
+                },
+                "additionalProperties": false
+              }
+            },
+            "behavioral_signals": {
+              "type": "object",
+              "properties": {
+                "_doc": {
+                  "type": "string"
+                },
+                "sessions_without_incident": {
+                  "type": "integer"
+                },
+                "last_violation": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date"
+                },
+                "trust_score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
+            }
+          },
+          "patternProperties": {
+            "^_": true
+          },
+          "additionalProperties": false
+        },
+        "guard": {
+          "type": "object",
+          "description": "Optional guard configuration for contract enforcement. Describes WHAT to check, not HOW. Each tool implements differently. All fields optional.",
+          "properties": {
+            "_doc": {
+              "type": "string"
+            },
+            "checks": {
+              "type": "object",
+              "properties": {
+                "manifest_read": {
+                  "type": "object",
+                  "properties": {
+                    "_doc": {
+                      "type": "string"
+                    },
+                    "required_reads": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  },
+                  "patternProperties": {
+                    "^_": true
+                  },
+                  "additionalProperties": false
+                },
+                "workpaper_open": {
+                  "type": "object",
+                  "properties": {
+                    "_doc": {
+                      "type": "string"
+                    },
+                    "check": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  },
+                  "patternProperties": {
+                    "^_": true
+                  },
+                  "additionalProperties": false
+                },
+                "authorship_present": {
+                  "type": "object",
+                  "description": "Optional check before write/edit: the active workpaper carries a BY:-header (who + with what). Populated via passive detection — never asked from a human.",
+                  "properties": {
+                    "_doc": {
+                      "type": "string"
+                    },
+                    "check": {
+                      "type": "string"
+                    },
+                    "order": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  },
+                  "patternProperties": {
+                    "^_": true
+                  },
+                  "additionalProperties": false
+                },
+                "tools_gated": {
+                  "type": "object",
+                  "properties": {
+                    "_doc": {
+                      "type": "string"
+                    },
+                    "gated_tools": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "patternProperties": {
+                    "^_": true
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
+            },
+            "error_format": {
+              "type": "object",
+              "description": "Error messages describe the state, not the command. Descriptive, not imperative.",
+              "properties": {
+                "_doc": {
+                  "type": "string"
+                },
+                "manifest_not_read": {
+                  "type": "string"
+                },
+                "no_workpaper": {
+                  "type": "string"
+                },
+                "no_authorship": {
+                  "type": "string"
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
+            },
+            "implementation": {
+              "type": "object",
+              "description": "Tool-specific implementations are local adaptations. Keys are tool names (arbitrary); values are local file paths. Reference implementations: WORKING/TOOLS/.",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "descriptive_only",
+                "enforced"
+              ],
+              "description": "Whether the guard is descriptive only or actively enforced by the tool."
+            }
+          },
+          "patternProperties": {
+            "^_": true
+          },
+          "additionalProperties": false
+        },
+        "team": {
+          "type": "object",
+          "description": "Optional team/collaboration metadata. Descriptive, nothing required. TEAM or SOLO: SAME STRUCTURE, ZERO DIFFERENCE.",
+          "properties": {
+            "roster": {
+              "type": "object",
+              "description": "Dynamic roster in the workspace (e.g. WORKING/TEAM.md) — NOT a static list in the manifest. Bootstrap creates it idempotently, present from day 1, even solo.",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "bootstrap": {
+                  "type": "string",
+                  "enum": [
+                    "create_if_missing",
+                    "skip"
+                  ]
+                },
+                "entry_fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
+            },
+            "authorship": {
+              "type": "object",
+              "description": "Authorship format for workpapers, diary and LTM. Whitepapers stay author-free (Wahrheit-in-Zeit).",
+              "properties": {
+                "workpaper_header": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "string"
+                },
+                "diary_format": {
+                  "type": "string"
+                },
+                "ltm_columns": {
+                  "type": "string"
+                },
+                "whitepaper_authorship": {
+                  "type": "string"
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
+            },
+            "authorship_detection": {
+              "type": "object",
+              "description": "Authorship is PASSIVELY DETECTED from the tech stack (tool_detection + runtime configuration + endpoint), never asked from a human.",
+              "properties": {
+                "tool": {
+                  "type": "string"
+                },
+                "model": {
+                  "type": "string"
+                },
+                "capability": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
+            },
+            "handover": {
+              "type": "object",
+              "description": "Continuation protocol: continued_from, waiting (observe/ status), single writer per workpaper.",
+              "properties": {
+                "continued_from": {
+                  "type": "string"
+                },
+                "waiting": {
+                  "type": "string"
+                },
+                "single_writer": {
+                  "type": "string"
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
+            },
+            "guard_check": {
+              "type": "object",
+              "description": "Optional guard check: authorship_present (BY:-header in the active workpaper).",
+              "properties": {
+                "authorship_present": {
+                  "type": "object",
+                  "properties": {
+                    "order": {
+                      "type": "string"
+                    },
+                    "error_format": {
+                      "type": "string"
+                    }
+                  },
+                  "patternProperties": {
+                    "^_": true
+                  },
+                  "additionalProperties": false
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^_": true
+          },
+          "additionalProperties": false
+        },
+        "bootstrap_rules": {
+          "type": "object",
+          "description": "LTM configuration and bootstrap behaviour for the minimal .agent.json manifest. All fields optional.",
+          "properties": {
+            "ltm_markdown_threshold": {
+              "type": "integer",
+              "description": "Entry count at which the agent switches to load_last_n_only fallback behaviour.",
+              "minimum": 1
+            },
+            "ltm_warning_at": {
+              "type": "integer",
+              "description": "Entry count at which the agent emits a developer warning that LTM is approaching threshold.",
+              "minimum": 1
+            },
+            "ltm_exceeded_behavior": {
+              "type": "string",
+              "description": "Behaviour when ltm_markdown_threshold is exceeded without a vector store.",
+              "enum": [
+                "load_last_20_only",
+                "load_last_n_only",
+                "warn_only",
+                "block"
+              ]
+            },
+            "ltm_store": {
+              "type": "string",
+              "description": "Path to the LTM vector store directory (e.g. ChromaDB)."
+            },
+            "ltm_store_backend_recommended": {
+              "type": "string",
+              "description": "OPTIONAL. Recommended vector store backend. .agent.json is zero-dependency by design — this is a hint, not a requirement."
+            },
+            "ltm_store_setup": {
+              "type": "string",
+              "description": "Human-readable setup instruction for the recommended backend (e.g. pip install chromadb)."
+            },
+            "ltm_audit_log": {
+              "type": "string",
+              "description": "Path to the human-readable LTM audit log (markdown). Works without any vector store."
+            },
+            "team_file": {
+              "type": "string",
+              "description": "Path to the dynamic team roster (WORKING/TEAM.md). Created idempotently (create_if_missing) — present from day 1, team or solo, zero difference."
+            }
+          },
+          "patternProperties": {
+            "^_": true
+          },
+          "additionalProperties": false
+        },
+        "workspace": {
+          "type": "object",
+          "required": [
+            "root",
+            "entry_point",
+            "auto_create",
+            "structure"
+          ],
+          "properties": {
+            "project_analysis_path": {
+              "type": "string",
+              "description": "Path to the project analysis document (filled before writing AGENT.json). If present, the agent reads this as Step 0 of onboarding.",
+              "default": "./PROJECT-ANALYSIS.md"
+            },
+            "root": {
+              "type": "string",
+              "description": "Root directory of the workspace structure created by the agent."
+            },
+            "entry_point": {
+              "type": "string",
+              "description": "File the agent must read first to obtain project context."
+            },
+            "auto_create": {
+              "type": "boolean",
+              "description": "If true (default), the agent MUST create the entire structure automatically if missing. If false, the agent works with existing structure only (read-only mode)."
+            },
+            "structure": {
+              "type": "object",
+              "description": "Folder structure that the agent creates.",
+              "properties": {
+                "whitepapers": {
+                  "type": "string",
+                  "description": "Long-term documentation (architecture, decisions, standards)."
+                },
+                "workpapers": {
+                  "type": "string",
+                  "description": "Active work sessions."
+                },
+                "workpapers_closed": {
+                  "type": "string",
+                  "description": "Completed work sessions (archive)."
+                },
+                "guidelines": {
+                  "type": "string",
+                  "description": "Coding standards, architecture rules, conventions."
+                },
+                "tools": {
+                  "type": "string",
+                  "description": "Project-specific helper scripts and tools."
+                },
+                "database": {
+                  "type": "string",
+                  "description": "Migrations, scripts, schema definitions."
+                },
+                "memory": {
+                  "type": "string",
+                  "description": "LTM vector store (e.g. ChromaDB)."
+                },
+                "diary": {
+                  "type": "string",
+                  "description": "Temporal Context Layer — mandatory 4th documentation layer. Chronological decision and thought log. Monthly files."
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "onboarding": {
+              "type": "object",
+              "description": "Steps the agent executes during initial workspace setup.",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "description": "Ordered list of setup actions.",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "action",
+                      "description"
+                    ],
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "enum": [
+                          "read_project_analysis",
+                          "read_entry_point",
+                          "create_structure",
+                          "scan_repository",
+                          "index_ltm",
+                          "create_entry_point",
+                          "create_guidelines",
+                          "create_first_workpaper",
+                          "custom"
+                        ],
+                        "description": "Type of action. 'read_project_analysis' = Step 0, read PROJECT-ANALYSIS.md if present. All other values are standard onboarding actions."
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "target": {
+                        "type": "string",
+                        "description": "Target path or file for the action."
+                      },
+                      "condition": {
+                        "type": "string",
+                        "enum": [
+                          "always",
+                          "file_missing",
+                          "file_exists",
+                          "directory_empty"
+                        ],
+                        "description": "Condition for execution. 'always' (default), 'file_missing' — only if target does not exist, 'file_exists' — only if target exists (e.g. read_project_analysis), 'directory_empty' — only if target directory has no files."
+                      },
+                      "priority": {
+                        "type": "string",
+                        "enum": [
+                          "mandatory",
+                          "recommended",
+                          "optional",
+                          "mandatory_if_present"
+                        ],
+                        "description": "Binding level of this step. 'mandatory_if_present' = must execute when condition is met, must not block when condition is not met."
+                      },
+                      "output_format": {
+                        "type": "object",
+                        "description": "Defines what results this step produces. Especially relevant for scan_repository.",
+                        "properties": {
+                          "sections": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Required sections in scan results."
+                          },
+                          "write_to": {
+                            "type": "string",
+                            "description": "Where the result is written (e.g. first workpaper, READ-AGENT.md)."
+                          }
+                        },
+                        "patternProperties": {
+                          "^_": true
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "patternProperties": {
+                      "^_": true
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
+            },
+            "workpaper_rules": {
+              "type": "object",
+              "description": "Rules for workpaper creation and closing.",
+              "properties": {
+                "naming_pattern": {
+                  "type": "string",
+                  "description": "Filename template with placeholders like {date}, {agent}, {topic}."
+                },
+                "required_sections": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Required sections in every workpaper (e.g. 'Session Scope', 'File Protocol')."
+                },
+                "file_tracking": {
+                  "type": "object",
+                  "description": "File protocol rules: what must be recorded in the workpaper.",
+                  "properties": {
+                    "track_created": {
+                      "type": "boolean",
+                      "description": "Record newly created files."
+                    },
+                    "track_modified": {
+                      "type": "boolean",
+                      "description": "Record modified files."
+                    },
+                    "track_moved": {
+                      "type": "boolean",
+                      "description": "Record moved files (from, to, why)."
+                    },
+                    "track_archived": {
+                      "type": "boolean",
+                      "description": "Record archived files."
+                    },
+                    "track_deleted": {
+                      "type": "boolean",
+                      "description": "Record deleted files."
+                    },
+                    "track_leftover": {
+                      "type": "boolean",
+                      "description": "Document known leftovers (why not cleaned up, who is responsible)."
+                    },
+                    "track_during_session": {
+                      "type": "boolean",
+                      "description": "Maintain continuously, not just at the end."
+                    }
+                  },
+                  "patternProperties": {
+                    "^_": true
+                  },
+                  "additionalProperties": false
+                },
+                "closing_checklist": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Checklist that must be completed before closing a workpaper."
+                },
+                "on_close": {
+                  "type": "string",
+                  "enum": [
+                    "move_to_closed",
+                    "archive",
+                    "delete"
+                  ],
+                  "description": "What happens to the workpaper after closing."
+                },
+                "template_file": {
+                  "type": "string",
+                  "description": "Path to a Markdown template for new workpapers (full version)."
+                },
+                "template_file_quick": {
+                  "type": "string",
+                  "description": "Path to a short template for minor fixes and small tasks."
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
+            },
+            "code_hygiene": {
+              "type": "object",
+              "description": "Rules for clean code and clean repos during agent work.",
+              "properties": {
+                "forbidden_patterns": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Filename patterns that must not be in the repo (e.g. 'test-*', 'debug-*', 'temp-*')."
+                },
+                "no_commented_code": {
+                  "type": "boolean",
+                  "description": "No commented-out code blocks without explanation."
+                },
+                "no_todo_remnants": {
+                  "type": "boolean",
+                  "description": "No forgotten TODO/FIXME/HACK markers without associated workpaper entry."
+                },
+                "abandoned_branches": {
+                  "type": "string",
+                  "enum": [
+                    "mark_and_document",
+                    "delete_immediately",
+                    "move_to_archive"
+                  ],
+                  "description": "What happens to discarded work branches."
+                },
+                "verify_deletions": {
+                  "type": "boolean",
+                  "description": "Deleted files must be marked as verified in the file protocol."
+                },
+                "cleanup_leftovers": {
+                  "type": "boolean",
+                  "description": "Known leftovers from previous sessions must be named and scheduled."
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
+            },
+            "secrets_policy": {
+              "type": "object",
+              "description": "Rules for handling secrets, credentials, and sensitive data.",
+              "properties": {
+                "never_in_workpapers": {
+                  "type": "boolean",
+                  "description": "Never put passwords, tokens, or API keys in plain text in workpapers."
+                },
+                "never_in_code": {
+                  "type": "boolean",
+                  "description": "Never hardcode secrets in code."
+                },
+                "reference_method": {
+                  "type": "string",
+                  "enum": [
+                    "env_file",
+                    "secret_manager",
+                    "vault",
+                    "custom"
+                  ],
+                  "description": "How secrets are referenced instead of written."
+                },
+                "env_example_required": {
+                  "type": "boolean",
+                  "description": "When adding new environment variables, .env.example must be updated."
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
+            },
+            "output_validation": {
+              "type": "object",
+              "description": "Declarative secret scan policy. Defines WHAT to scan for and WHAT to do on match. Enforcement requires a compliant runtime or pre-commit hook.",
+              "properties": {
+                "scan_before_write": {
+                  "type": "boolean",
+                  "description": "Scan content of any workpaper, whitepaper, or documentation file before writing to disk."
+                },
+                "forbidden_patterns": {
+                  "type": "array",
+                  "description": "Regex patterns that must not appear in any output file. Matches block the write.",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "on_match": {
+                  "type": "string",
+                  "enum": [
+                    "block_and_log",
+                    "block_and_alert",
+                    "warn_only"
+                  ],
+                  "description": "What happens when a forbidden pattern is found."
+                }
+              },
+              "patternProperties": {
+                "^_": true
+              },
+              "additionalProperties": false
+            },
+            "ltm_triggers": {
+              "type": "array",
+              "description": "Rules that define WHEN long-term memory must be used.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "event",
+                  "action",
+                  "priority"
+                ],
+                "properties": {
+                  "event": {
+                    "type": "string",
+                    "description": "Trigger event (e.g. 'new_workpaper', 'session_start', 'context_limit_reached')."
+                  },
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "query",
+                      "ingest",
+                      "query_and_ingest",
+                      "scan_secrets",
+                      "notify_developer",
+                      "load_last_n_only"
+                    ],
+                    "description": "What happens. 'notify_developer' = alert that LTM threshold is approaching. 'load_last_n_only' = fallback when no vector store is present and audit log exceeds threshold."
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "mandatory",
+                      "recommended",
+                      "optional"
+                    ],
+                    "description": "Binding level of the trigger."
+                  },
+                  "threshold": {
+                    "type": "integer",
+                    "description": "Entry count threshold that triggers this rule (used with notify_developer and load_last_n_only)."
+                  },
+                  "load_last_n": {
+                    "type": "integer",
+                    "description": "Number of most recent LTM entries to load when full index is too large (used with load_last_n_only)."
+                  },
+                  "on_match": {
+                    "type": "string",
+                    "enum": [
+                      "block_and_log",
+                      "block_and_alert",
+                      "warn_only"
+                    ],
+                    "description": "Reaction when a scan_secrets trigger finds a forbidden pattern."
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                },
+                "patternProperties": {
+                  "^_": true
+                },
+                "additionalProperties": false
+              }
+            },
+            "gitignore_patterns": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Patterns the agent should add to .gitignore (e.g. LTM database)."
+            }
+          },
+          "if": {
+            "properties": {
+              "workpaper_rules": {
+                "properties": {
+                  "on_close": {
+                    "const": "move_to_closed"
+                  }
+                },
+                "required": [
+                  "on_close"
+                ]
+              }
+            },
+            "required": [
+              "workpaper_rules"
+            ]
+          },
+          "then": {
+            "properties": {
+              "structure": {
+                "required": [
+                  "workpapers_closed"
+                ]
+              }
+            }
+          },
+          "patternProperties": {
+            "^_": true
+          },
+          "additionalProperties": false
+        },
+        "agent_conventions": {
+          "type": "object",
+          "description": "Agent behavior conventions and session lifecycle (on_first_entry, on_session_start, on_session_end, on_update, feedback, version_detection). Descriptive — describes typical workflows, not prescriptive rules (N1).",
+          "patternProperties": {
+            "^_": true
+          },
+          "additionalProperties": false
         }
       },
-      "patternProperties": { "^_": true },
+      "patternProperties": {
+        "^_": true
+      },
       "additionalProperties": false
     }
   },
-
-  "patternProperties": { "^_": true },
-  "additionalProperties": false
+  "anyOf": [
+    {
+      "$ref": "#/$defs/minimal"
+    },
+    {
+      "$ref": "#/$defs/full"
+    }
+  ]
 }

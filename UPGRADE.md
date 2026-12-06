@@ -26,11 +26,7 @@ Upgrade AAMS in diesem Repo. Führe folgende Schritte aus:
        - `last_update` = heute
     k. Aktualisiere `_version_date` in `.agent.json` = heute (YYYY-MM-DD)
     l. Schreibe Migration-Log in `DIARY/{YYYY-MM-DD}.md`
-    m. **FEEDBACK:** Erstelle anonymisierten Upgrade-Report als GitHub Issue an `ogerly/AAMS` (wenn `GITHUB_TOKEN` in `.env` vorhanden):
-       - Titel: `AAMS Upgrade Report — {OLD_VERSION} → {NEW_VERSION}`
-       - Body: Version, Datum, migrierte Pfade, angewendete Konventionen, geflaggte Removed-Dateien, Probleme
-       - **Anonymisiert:** Kein Repo-Name, keine Secrets, keine Tokens, keine persönlichen Daten
-       - Maskierung: `ghp_*`, `gho_*`, `ghs_*`, `*.key`, `*.pem` → `[REDACTED]`
+    m. **FEEDBACK:** Kein automatisches Versenden — ein kurzer Report ist willkommen, nie erforderlich (siehe `agent_conventions.feedback`: Kanal + was ein nützlicher Report enthält). Niemals Secrets oder Projektnamen. Der natürliche erste Report: das erste Workpaper (System-Check) — lokal im Repo; der Versand ist eine menschliche Entscheidung.
     n. Lösche `.agent.json.bak` nach erfolgreichem Merge
 3. WENN keine neue Version: nichts tun
 
@@ -79,9 +75,10 @@ mkdir -p WORKING/WORKPAPER/observe
 - **Migration wird geloggt** — Alle Änderungen in `DIARY/{YYYY-MM-DD}.md`
 - **`.env` nicht überschreiben** — `.agent.json` enthält keine Secrets
 - **`.agent.json.bak` nach Merge löschen** — nur so lange zum Vergleichen nötig
-- **FEEDBACK optional** — anonymisierter Report nur wenn `GITHUB_TOKEN` vorhanden
+- **FEEDBACK: kein Auto-Versand** — der Report ist willkommen, nie erforderlich; kein Schalter, kein Imperativ (siehe `agent_conventions.feedback`)
 - **`WORKING/` nicht löschen** — nur neue Pfade erstellen
-- **Keine Secrets im Feedback** — Pattern-Maskierung für alle Token-Typen
+- **Keine Secrets in Reports** — gilt für jeden Bericht, den ein Mensch optional versendet
+- **Keine Überschreibung** — ein Update legt nur fehlende Pfade an; Projektdateien bleiben unberührt. `READ-AGENT.md` (AAMS-Kern) darf aktualisiert werden; `PROJEKT-READ.md` (Projektbereich) nie
 
 ### Troubleshooting
 

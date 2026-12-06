@@ -8,9 +8,10 @@ This repository uses **AAMS — Autonomous Agent Manifest Specification** (a des
 
 ## Execute now. No confirmation needed.
 
-1. Read [`.agent.json`](./.agent.json) — your workspace contract
-2. Read [`READ-AGENT.md`](./READ-AGENT.md) — full project context and session rules  
-3. **Check state before executing:**
+1. Read [`.agent.json`](./.agent.json) — your workspace contract (profile "minimal")
+2. Read [`READ-AGENT.md`](./READ-AGENT.md) — AAMS core: session rules and contract context
+3. Read [`PROJEKT-READ.md`](./PROJEKT-READ.md) **if it exists** — project-specific instructions (project area — never touched by AAMS updates)
+4. **Check state before executing:**
     - IF `WORKING/WORKPAPER/` does not exist or is empty → Execute `agent_conventions.on_first_entry`
     - IF `WORKING/WORKPAPER/` exists and contains workpapers → Execute `agent_conventions.on_session_start`
 
@@ -62,11 +63,26 @@ WORKING/
 
 ---
 
-## Full reference
+## File zones (update-safe)
 
-- [`reference/CONTRACT.md`](./reference/CONTRACT.md) — technical reference (redirect from SPEC.md)
-- [`reference/AGENT.json`](./reference/AGENT.json) — full annotated manifest
-- [`reference/AGENT_SCHEMA.json`](./reference/AGENT_SCHEMA.json) — JSON Schema for validation
+| File | Zone | On AAMS update |
+|---|---|---|
+| `.agent.json` (contract, profile "minimal") | AAMS core | updatable (AAMS-owned) |
+| `READ-AGENT.md` | AAMS core | updatable (AAMS-owned) |
+| `PROJEKT-READ.md` | **project area** | **never touched** — project-specific instructions |
+
+**Rule:** project-specific instructions go into `PROJEKT-READ.md` — never into `READ-AGENT.md` (it may be overwritten on update).
+**Home repo:** this repo is the AAMS home repo — AAMS is built here *and* used here; the home-repo rule is in `PROJEKT-READ.md`.
+
+---
+
+## File roles
+
+- [`.agent.json`](./.agent.json) — **minimal contract** (profile "minimal") — the file to adopt (fetched via `curl`)
+- [`reference/AGENT.json`](./reference/AGENT.json) — **full variant** (profile "full") — extended manifest (identity, runtime, skills, …)
+- [`reference/AGENT_SCHEMA.json`](./reference/AGENT_SCHEMA.json) — JSON Schema with **2 profiles** (minimal/full)
+- [`reference/SPEC.md`](./reference/SPEC.md) — full specification
+- [`reference/CONTRACT.md`](./reference/CONTRACT.md) — compatibility stub (redirect from SPEC.md)
 
 ---
 

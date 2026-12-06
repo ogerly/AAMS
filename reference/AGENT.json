@@ -3,7 +3,8 @@
   "_spec_note": "DEPRECATED — use _contract.",
   "_contract": "AAMS/2.6.0",
   "_version_date": "2026-09-23",
-  "_doc": "Autonomous Agent Manifest Specification — https://github.com/ogerly/AAMS",
+  "_doc": "AAMS full variant (profile 'full') — the extended manifest (identity, runtime, skills, permissions, memory, session, tools + optional extensions). Reference for the full shape; the adoptable minimal contract is the root .agent.json (profile 'minimal'). Both carry the same AAMS version. — https://github.com/ogerly/AAMS",
+  "_profile": "full",
   "_focus": "local-first",
 
   "identity": {
