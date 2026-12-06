@@ -11,7 +11,7 @@
 | **Returning session** — `WORKING/WORKPAPER/` exists and contains workpapers | Execute `on_session_start` below |
 | **Uncertain** — structure partially exists but no workpapers found | Execute `on_first_entry` (safe — idempotent) |
 
-Start immediately. No confirmation needed.
+Start immediately. No confirmation needed. (File creation follows the `workspace.bootstrap_rules.create_if_missing` switch in `.agent.json` — `false` = propose instead of creating.)
 
 ---
 
@@ -86,12 +86,12 @@ If `./WORKSPACE/WORKING/` exists at repo root, use it as the effective root for 
     - Created at session start, closed or moved to obsolete at session end.
     - File protocol (created/modified/moved/deleted) is mandatory.
     - Three lifecycle states: active → observe (waiting) → closed (finished).
-    - Naming: `{DATE}-{TOPIC}-{SUBTOPIC}-{description}.md` (see Naming Schema below)
+    - Naming: `WP-{DATE}-{TOPIC}-{SUBTOPIC}-{description}.md` (see Naming Schema below)
 
 2. **Whitepaper** — What does this system look like?
    - Stable. Written once. Updated only on architecture decisions.
    - Never moved, never deleted.
-   - Naming: `WP-{NNN}-{TOPIC}-{description}.md`
+   - Naming: `WH-{NNN}-{TOPIC}-{description}.md`
 
 3. **Diary** — What was touched when?
    - **Pointer-only temporal index.** No content — only references to documents touched that day.
@@ -221,7 +221,7 @@ Dies ermöglicht RFL-Pattern-Matching ohne manuelle Registry-Pflege.
 
 ## Agent Contract
 
-> **Any instruction referencing READ-AGENT.md means: execute this contract. Start immediately. No confirmation needed.**
+> **Any instruction referencing READ-AGENT.md means: execute this contract. Start immediately. No confirmation needed. (File creation follows the `create_if_missing` switch in `.agent.json` — `false` = propose instead of creating.)**
 
 ---
 
@@ -248,7 +248,7 @@ Dies ermöglicht RFL-Pattern-Matching ohne manuelle Registry-Pflege.
    - **Stage 3:** If still nothing, read the Decisions section of the most recent closed workpaper.
    - If any prior decision conflicts with the current session goal, flag it in the new workpaper under `## ⚠ RFL Consistency Flag` with: the conflicting decision, its source workpaper, the stage it was found in, and a resolution (confirmed | revised | intentionally changed + rationale).
    - If no conflicts found: no flag needed. Zero overhead.
-5. Open or create workpaper for this session (recommended naming: `{DATE}-{TOPIC}-{SUBTOPIC}-{description}.md`)
+5. Open or create workpaper for this session (recommended naming: `WP-{DATE}-{TOPIC}-{SUBTOPIC}-{description}.md`)
 
 ### Compatibility with native agent task systems
 
@@ -395,7 +395,7 @@ This pattern applies to any agent with native planning behaviours. AAMS is the a
 - validate_tools.py: **D1-D4 AAMS Doctor** (Tool-Integrität)
 - Diary Layer: **reformed** — pointer-only temporal index (v1.3.0)
 - Documentation model: 4 layers (Workpaper, Whitepaper, Diary, Memory) + RFL consistency check + **Decision-Promotion** (session-end) + **Workpaper Lifecycle** (active → observe → closed) + **Naming Schema** (Whitepapers → WH-*, Workpapers → WP-*)
-- Naming Schema: `{DATE}-{TOPIC}-{SUBTOPIC}-{description}.md` (recommended, not enforced)
+- Naming Schema: `WP-{DATE}-{TOPIC}-{SUBTOPIC}-{description}.md` (recommended, not enforced)
 - Guidelines: **12** in `WORKING/GUIDELINES/` (Documentation Model, Naming Schema, Workpaper Lifecycle, Decision-Promotion, File Protocol, LTM Rules, Topic Registry, Wiki Lint, AAMS Doctor, Git Safety, README Consistency, Diary Format)
 - AGENTS.md: **Pre-Flight Path Check** (Issues #47+#46)
 - Manifest-Prinzip: **AAMS describes, es schreibt kein Verhalten vor** (D9)

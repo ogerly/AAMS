@@ -13,7 +13,7 @@ Upgrade AAMS in diesem Repo. Führe folgende Schritte aus:
 2. WENN Version unterschiedlich:
    a. **Backup:** Kopiere `.agent.json` nach `.agent.json.bak`
    b. **Lade Remote:** `curl -sO https://raw.githubusercontent.com/ogerly/AAMS/main/.agent.json`
-   c. **Merge:** Vergleiche `.agent.json.bak` mit neuer `.agent.json` — behalte lokale Anpassungen (z.B. identity, runtime, permissions)
+   c. **Merge:** Vergleiche `.agent.json.bak` mit neuer `.agent.json` — behalte lokale Anpassungen (z.B. identity, runtime, permissions, feedback, bootstrap_rules)
     d. Lies CHANGELOG.md von AAMS (Remote: `https://raw.githubusercontent.com/ogerly/AAMS/main/CHANGELOG.md`)
     e. Finde den Abschnitt für die neue Version
     f. Parse "Added" und "Changed" Sektionen für neue workspace.structure-Pfade

@@ -8,6 +8,8 @@ This repository uses **AAMS — Autonomous Agent Manifest Specification** (a des
 
 ## Execute now. No confirmation needed.
 
+> **File creation follows the switch:** `workspace.bootstrap_rules.create_if_missing` in `.agent.json` — `true` = missing paths are created idempotently; `false` = propose what would be created, create only after approval.
+
 1. Read [`.agent.json`](./.agent.json) — your workspace contract (profile "minimal")
 2. Read [`READ-AGENT.md`](./READ-AGENT.md) — AAMS core: session rules and contract context
 3. Read [`PROJEKT-READ.md`](./PROJEKT-READ.md) **if it exists** — project-specific instructions (project area — never touched by AAMS updates)
@@ -82,7 +84,7 @@ WORKING/
 - [`reference/AGENT.json`](./reference/AGENT.json) — **full variant** (profile "full") — extended manifest (identity, runtime, skills, …)
 - [`reference/AGENT_SCHEMA.json`](./reference/AGENT_SCHEMA.json) — JSON Schema with **2 profiles** (minimal/full)
 - [`reference/SPEC.md`](./reference/SPEC.md) — full specification
-- [`reference/CONTRACT.md`](./reference/CONTRACT.md) — compatibility stub (redirect from SPEC.md)
+- [`reference/CONTRACT.md`](./reference/CONTRACT.md) — legacy stub (old links only — **use [`reference/SPEC.md`](./reference/SPEC.md)**)
 
 ---
 
