@@ -10,7 +10,7 @@
 
 ---
 
-> **AAMS/2.6.0 — Autonomous Agent Manifest Specification**
+> **AAMS/2.7.0 — Autonomous Agent Manifest Specification**
 > AAMS beschreibt Workspace- und Dokumentationskonventionen. Es schreibt Agenten kein Verhalten vor.
 > Includes optional `file_safety` guidance for safe file deletion outside WORKING/ (Issue #50).
 > Includes optional `skills` guidance for community knowledge reuse (Issue #51).

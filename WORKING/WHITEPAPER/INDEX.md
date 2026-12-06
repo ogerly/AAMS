@@ -43,7 +43,7 @@ WH-014 ←→ WH-009: Zwei-Ebenen-Modell — Spezifikation beschreibt (WHAT), lo
 | Bereich | Status | Tracking |
 |---|---|---|
 | "Spezifikation" → "Agent Manifest" | ✅ **Phase 1 + Phase 2 RFCT abgeschlossen:** `.agent.json` + AGENT_SCHEMA.json + AGENT.json + CHANGELOG.md + READ-AGENT.md + INDEX.md + MIGRATION.md + CONTRACT.md + SPEC.md (Stub) + AGENTS.md + copilot-instructions.md. **WP-001, WP-002, WP-003, WP-004 aktualisiert — "Agent Manifest" überall.** | [STRAT](../WORKPAPER/closed/2026-04-10-AAMS-STRAT-reorientation-spec-vs-contract.md) + [RFCT](../WORKPAPER/closed/2026-04-10-AAMS-RFCT-spec-to-contract-refactor-plan.md), Issue #43 |
-| Versioning / CHANGELOG | ⚠️ CHANGELOG.md ✅, `.aams-version` ❌, Tags ❌, MIGRATION.md ✅ | Issue #49 |
+| Versioning / CHANGELOG | ✅ CHANGELOG.md · `.aams-version` · Git-Tags (v2.7.0, 2026-12-06) · MIGRATION.md | Issue #49 (v2.7.0 released 2026-12-06) |
 | Decision-Promotion | ✅ Checklist in READ-AGENT.md ✅, wiki_lint.py L4b ✅ | Issue #48 |
 | Manifest-Prinzip (D9) | ✅ **AAMS beschreibt, es schreibt kein Verhalten vor.** Imperative "MUST"-Sprache entfernt. | Workpaper `2026-04-29-projekt-analyse.md` |
 | WH-001 INDEX vs. Inhalt | ✅ INDEX + WH-001 Text konsistent — "Agent Manifest" | #48 + #43 |

@@ -88,4 +88,4 @@ WORKING/
 
 ---
 
-*AAMS/2.6.0 — One file. Every repo. No more starting from zero.*
+*AAMS/2.7.0 — One file. Every repo. No more starting from zero.*

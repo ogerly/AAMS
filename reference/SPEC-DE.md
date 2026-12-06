@@ -1,5 +1,5 @@
 # AAMS — Autonomous Agent Manifest Specification
-## Version 1.0 · local-first · 2026-02-18
+## Version 2.7.0 · local-first · 2026-12-06
 
 > **Repository:** https://github.com/aams-spec/aams  
 > **Status:** Draft  

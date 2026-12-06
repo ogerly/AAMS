@@ -5,8 +5,8 @@
   "_profile": "minimal",
   "_home_repo": "This file is the AAMS source contract. In the AAMS home repo (github.com/ogerly/AAMS) updates are development (edit the spec → bump _contract → CHANGELOG → push) and are self-applied (dogfooding: run on_update on its own WORKING/). The home repo does not bootstrap itself: its root files (AGENTS.md, READ-AGENT.md, PROJEKT-READ.md, .agent.json) are product files maintained by the builders. The on_first_entry protocol applies to adopting repos.",
   "_source": "https://github.com/ogerly/AAMS",
-  "_contract": "AAMS/2.6.0",
-  "_version_date": "2026-09-23",
+  "_contract": "AAMS/2.7.0",
+  "_version_date": "2026-12-06",
 
   "workspace": {
     "root": "./WORKING",

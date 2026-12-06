@@ -198,7 +198,7 @@ READ-AGENT.md  ←  项目上下文和代理合约
 > **让它属于你：** 在 `WORKING/` 下创建一个对你重要的新文件夹，只需在 `.agent.json` 或 `READ-AGENT.md` 中记录它 — 代理就知道去哪里找。所有东西都保留在一个文件夹里。
 
 **当前状态：**
-- 清单版本: **AAMS/2.6.0**（最新 release: **v2.6.0**，2026-09-23）
+- 清单版本: **AAMS/2.7.0**（最新 release: **v2.7.0**，2026-12-06）
 - 团队署名: **自 AAMS/2.6.0**（可选 — 谁 + 用什么，被动识别）
 - 白皮书: **12** + INDEX.md → WH-001..WH-012
 - 已关闭工作简报: **70** 份，位于 `WORKING/WORKPAPER/closed/`
@@ -239,4 +239,4 @@ MIT — 参见 [LICENSE](LICENSE)
 ---
 
 <p align="center"><strong>你项目的隐形秩序。</strong></p>
-<p align="center">每个代理。一个文件。 — AAMS/2.6.0 · Autonomous Agent Manifest Specification</p>
+<p align="center">每个代理。一个文件。 — AAMS/2.7.0 · Autonomous Agent Manifest Specification</p>

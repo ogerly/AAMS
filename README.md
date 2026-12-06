@@ -198,7 +198,7 @@ Ja. Jedes Arbeitsdokument trägt, wer daran gearbeitet hat und womit (Tool, Mode
 > **Passend machen:** Legst du im `WORKING/`-Ordner einen neuen, für dich wichtigen Ordner an, dokumentierst du das einfach in `.agent.json` bzw. `READ-AGENT.md` — dann weiß der Agent, wo er hinmuss. So bleibt alles in einem Ordner beisammen.
 
 **Current Status:**
-- Manifest version: **AAMS/2.6.0** (Last release: **v2.6.0**, 2026-09-23)
+- Manifest version: **AAMS/2.7.0** (Last release: **v2.7.0**, 2026-12-06)
 - Team-Authorship: **seit AAMS/2.6.0** (optional — wer + womit, passiv erkannt)
 - Whitepapers: **12** + INDEX.md → WH-001..WH-012
 - Closed workpapers: **70** in `WORKING/WORKPAPER/closed/`
@@ -247,4 +247,4 @@ MIT — siehe [LICENSE](LICENSE)
 ---
 
 <p align="center"><strong>Die unsichtbare Ordnung für deine Projekte.</strong></p>
-<p align="center">Every agent. One file. — AAMS/2.6.0 · Autonomous Agent Manifest Specification</p>
+<p align="center">Every agent. One file. — AAMS/2.7.0 · Autonomous Agent Manifest Specification</p>

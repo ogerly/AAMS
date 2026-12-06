@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ogerly/AAMS/schema/v2.6.0/AGENT_SCHEMA.json",
+  "$id": "https://github.com/ogerly/AAMS/schema/v2.7.0/AGENT_SCHEMA.json",
   "title": "AAMS — Autonomous Agent Manifest Specification (2 profiles)",
-  "description": "JSON Schema for AAMS manifests (Version 2.6.0, local-first). Two profiles of the SAME version: 'minimal' = the adoptable contract (root .agent.json); 'full' = the extended variant (reference/AGENT.json). A document is valid if it satisfies at least one profile (anyOf). For precise errors, validate a file against its named profile: $defs.minimal / $defs.full. AAMS describes, it does not enforce (N1).",
-  "version": "2.6.0",
+  "description": "JSON Schema for AAMS manifests (Version 2.7.0, local-first). Two profiles of the SAME version: 'minimal' = the adoptable contract (root .agent.json); 'full' = the extended variant (reference/AGENT.json). A document is valid if it satisfies at least one profile (anyOf). For precise errors, validate a file against its named profile: $defs.minimal / $defs.full. AAMS describes, it does not enforce (N1).",
+  "version": "2.7.0",
   "$defs": {
     "minimal": {
       "type": "object",
@@ -16,7 +16,7 @@
       "properties": {
         "_contract": {
           "type": "string",
-          "description": "Primary version identifier (e.g. AAMS/2.6.0)."
+          "description": "Primary version identifier (e.g. AAMS/2.7.0)."
         },
         "workspace": {
           "type": "object",

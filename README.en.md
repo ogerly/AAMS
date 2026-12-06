@@ -198,7 +198,7 @@ Yes. Every work document carries who worked on it and with what (tool, model, lo
 > **Make it yours:** Create a new, important folder under `WORKING/` and just document it in `.agent.json` or `READ-AGENT.md` — then the agent knows where to look. Everything stays in one folder.
 
 **Current Status:**
-- Manifest version: **AAMS/2.6.0** (Last release: **v2.6.0**, 2026-09-23)
+- Manifest version: **AAMS/2.7.0** (Last release: **v2.7.0**, 2026-12-06)
 - Team-Authorship: **since AAMS/2.6.0** (optional — who + with what, passively detected)
 - Whitepapers: **12** + INDEX.md → WH-001..WH-012
 - Closed workpapers: **70** in `WORKING/WORKPAPER/closed/`
@@ -239,4 +239,4 @@ MIT — see [LICENSE](LICENSE)
 ---
 
 <p align="center"><strong>The invisible order for your projects.</strong></p>
-<p align="center">Every agent. One file. — AAMS/2.6.0 · Autonomous Agent Manifest Specification</p>
+<p align="center">Every agent. One file. — AAMS/2.7.0 · Autonomous Agent Manifest Specification</p>

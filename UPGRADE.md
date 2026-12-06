@@ -58,6 +58,7 @@ curl -s https://raw.githubusercontent.com/ogerly/AAMS/main/CHANGELOG.md | head -
 #    v2.1.0:  WORKING/WORKPAPER/observe/
 #    v2.5.0:  WORKING/WHITEPAPER/INDEX.md, WORKING/WORKPAPER/INDEX.md
 #    v2.6.0:  WORKING/TEAM.md
+#    v2.7.0:  — (keine neuen Strukturpfade; Semantik-Klärungen, s. CHANGELOG)
 mkdir -p WORKING/TOOLS/skills
 mkdir -p WORKING/WORKPAPER/observe
 [ -f WORKING/TEAM.md ] || echo "# Team-Roster — Wer arbeitet hier? (Team oder Solo: gleiche Struktur, null Unterschied)" > WORKING/TEAM.md

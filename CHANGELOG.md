@@ -9,6 +9,41 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [2.7.0] — 2026-12-06
+
+**AAMS-Härtung** — nach externem Adoptions-Feedback (labs.ooo, Issue #68, 8/8 Punkte) + Whitepaper-Promotion (WH-014 neu, WH-011/WH-001). Alles additive, backward-kompatibel: alte Manifests validieren gegen das neue Schema weiter.
+
+### Added
+
+- **`feedback`-Block (deskriptiv)** — Einladung + Kanal + was ein guter Report enthält. Der Versand ist eine menschliche Entscheidung (kein Schalter, kein Auto-Versand)
+- **Onboarding-Protokoll** — `on_first_entry`: Aufnahme statt Veränderung (Capture-only, nur die eigene `WORKING/`-Struktur wird angelegt); das erste Workpaper ist ein ausführlicher System-Check; Whitepapers gelten erst nach Abnahme durch Menschen
+- **Update-Garantie** — `on_update`: 100 % keine Überschreibung bestehender Projektdateien; `PROJEKT-READ.md` = Projektzone, bei AAMS-Updates nie angetastet
+- **Zwei Schema-Profile in einem Schema** — `minimal` (permissiv, die adoptierbare Datei) + `full` (strict, Shape-Referenz); Beispielwerte nur in der Shape-Referenz, dort explizit `_example: true`
+- **`_selfcheck.py` (repariert)** — validiert beide Profile gegen das Schema (0 ERROR)
+- **WH-014 (neu)** — Onboarding- & Update-Protokoll als Whitepaper der stabilen Schicht
+
+### Changed
+
+- **`feedback`** — war: `enabled`-Schalter + Auto-Versand als GitHub-Issue. Jetzt: rein deskriptiv (Einladung, nie Pflicht); der natürliche erste Report ist das erste Workpaper (System-Check)
+- **`guard.implementation`** — war: feste 4-Tool-Liste (`additionalProperties: false`). Jetzt: offene Tool-Map — jedes Tool definiert seinen eigenen Guard lokal; toolneutral
+- **`runtime.provider`** — war: Enum (6 feste Werte). Jetzt: freier String + `local: boolean` als semantischer Anker — beliebige lokale Runtime oder Cloud
+- **`workspace.security`** — Root-Vertrag: leere Struktur (`null`/`[]`) statt Beispielwerten; in der Vollvariante ist der `security`-Block explizit `_example: true` (Issue #26: geschlossen)
+- **„No confirmation"-Texte** — folgen jetzt dem `create_if_missing`-Schalter (`false` = vorschlagen statt anlegen)
+- **`on_update`-Merge** — „lokale Anpassungen" vollständig: identity, runtime, permissions, feedback, bootstrap_rules
+- **Vendor-/Provider-Neutralisierung** — 0 Vendor-/Provider-Namen im Spec-Kern; konkrete Erkennungs-Patterns sind lokale Anpassung des Repos (z. B. `PROJEKT-READ.md`)
+- **Home-Repo-Prinzip** — AAMS-Home = gebaut + eingesetzt (Dogfooding), kein Self-Bootstrap; `on_first_entry` gilt für adoptierende Repos
+- **WH-011** — Feedback-Schicht = Einladung (kein Versand) + neue Sektion „Vertrag & Profile"
+- **WH-001** — neue Prinzipien: Struktur ohne Werte, Provider-neutral, zwei Profile
+
+### Fixed
+
+- **Schema↔Vertrag-Dualität (Kernbefund des Feedbacks)** — die adoptierbare `minimal`-Datei validiert jetzt gegen das eigene Schema (vorher: nur die Vollvariante)
+- **4 Naming-Zeilen in `READ-AGENT.md`** — Kanon-Schema `WP-{DATE}-…` / `WH-{NNN}-…` konsistent
+- **`reference/CONTRACT.md`** — klar als Legacy-Stub gekennzeichnet („use SPEC.md"); Verweise korrigiert
+- **`reference/SPEC-DE.md`** — Versions-Header synchronisiert (war „Version 1.0")
+
+---
+
 ## [2.6.0] — 2026-09-23
 
 ### Added

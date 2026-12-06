@@ -1,5 +1,5 @@
 # AAMS — Autonomous Agent Manifest Specification
-## Version 2.6.0 · local-first · 2026-09-23
+## Version 2.7.0 · local-first · 2026-12-06
 
 > **Canonical specification:** This file (`reference/SPEC.md`) is the full AAMS specification. `reference/CONTRACT.md` is a compatibility stub that redirects here.
 >
@@ -7,7 +7,7 @@
 
 ---
 
-> **AAMS/2.6.0 — Autonomous Agent Manifest Specification**  
+> **AAMS/2.7.0 — Autonomous Agent Manifest Specification**  
 > AAMS describes workspace and documentation conventions. It does not prescribe agent behavior.  
 > [Learn more](https://github.com/ogerly/AAMS)
 
